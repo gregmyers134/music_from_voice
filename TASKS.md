@@ -27,7 +27,7 @@ Status values: Not started, In progress, In review, Approved.
 Things that need the owner.
 
 - [ ] **Send the product requirements** - since 2026-12-04. The spec is written from these.
-- [ ] **Review the proposed repository settings** - since 2026-12-04. Each is a proposal; none has been applied. Approve or decline each one.
+- [ ] **Apply the seven approved repository settings** - approved by the owner on 2026-12-04; none applied yet. A cloud session cannot write repository settings (the session's proxy refuses), so the owner applies all seven in the GitHub settings pages. Afterwards a session can confirm the first four by reading them back; the three Actions settings need a screenshot.
   - **Protect `main`** (Settings → Branches): require a pull request before merging with 0 required approvals, block force pushes and deletion, apply to administrators too. Add "require status checks" once CI exists. Why: turns "nothing goes directly to main" from a convention into a rule GitHub enforces.
   - **Squash merge only** (Settings → General → Pull Requests): leave squash on, turn merge commits and rebase off. Why: one task is one pull request, so `main` reads as one commit per task; the small commits stay visible in the pull request.
   - **Automatically delete head branches** (same place). Why: merged task branches do not pile up.
@@ -57,5 +57,5 @@ is waiting on the owner.
 
 - **Done:** Checked the environment. Wrote the working agreement into `CLAUDE.md`, added this file and the ADR template. The owner made the repository public and confirmed GitHub Actions is enabled. The owner merged pull request 1, which approves phase 0.
 - **Next:** When requirements arrive, propose an autonomy mode for the spec, then write `docs/spec.md` with acceptance criteria and out-of-scope items. No code before the spec is approved.
-- **Waiting on the owner:** the items under "Waiting On": the requirements, the seven proposed repository settings, and the per-task branch question.
+- **Waiting on the owner:** the items under "Waiting On": the requirements, applying the seven approved repository settings, and the per-task branch question.
 - **Note:** this bookkeeping update was made after the merge, so it is on the session branch and not yet on `main`. It goes in with the next pull request.

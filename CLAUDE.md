@@ -114,9 +114,12 @@ changes whenever they would help, and the owner reviews them.
 
 - Propose, do not apply. Give the setting, where it lives, and the reason.
 - List open proposals in `TASKS.md` under "Waiting On" so they are not lost.
-- Apply a setting only after the owner has approved that specific change.
-  Actions settings cannot be changed from a cloud session at all (see
-  "Environment facts"); the owner applies those.
+- A cloud session cannot apply settings: the session's proxy refuses every
+  write to repository settings, branch protection and Actions settings
+  (tried on 2026-12-04, HTTP 403 from the proxy, not from GitHub). The owner
+  applies approved changes in the GitHub settings pages. A session can then
+  confirm merge options, security features and branch protection by reading
+  them back; Actions settings cannot be read either.
 
 ## Quality
 
