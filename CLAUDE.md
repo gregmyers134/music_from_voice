@@ -101,6 +101,10 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 ## Git
 
 - One branch and one pull request per task.
+- Standing permission from the owner (2026-12-04): a session may create and
+  push task-named branches without asking each time. Name them
+  `claude/<short-task-name>`, for example `claude/spec`, and start each from
+  the latest `main`. This permission covers task branches only, never `main`.
 - Small commits. The message says why the change was made, not only what changed.
 - Nothing goes directly to `main`. Everything arrives through a pull request.
 - `main` is protected: GitHub refuses direct pushes, force pushes and
@@ -202,5 +206,7 @@ Checked on 2026-12-04.
 - GitHub Actions is enabled with "Allow all actions and reusable workflows";
   "Require actions to be pinned to a full-length commit SHA" is off. Confirmed
   from the owner's screenshot of the settings page on 2026-12-04.
-- Cloud sessions are given one branch to work on and may not push to others
-  without the owner's permission. In practice: one task per session, or ask.
+- Cloud sessions are given one branch to work on. The owner has given
+  standing permission for further task-named branches (see "Git"). Pushing to
+  a second branch has not been tried yet; if the session refuses it, fall
+  back to one task per session and tell the owner.

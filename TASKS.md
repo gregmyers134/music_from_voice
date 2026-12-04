@@ -29,7 +29,6 @@ Things that need the owner.
 - [ ] **Send the product requirements** - since 2026-12-04. The spec is written from these.
 - [ ] **Confirm the three Actions settings** - since 2026-12-04. Approved: actions pinned to a full commit SHA, default workflow token read-only, approval required for workflows from all outside contributors. A session cannot read these; a screenshot of Settings → Actions → General confirms them.
 - [ ] **Add "require status checks" to the `main` protection rule** - once CI exists (walking skeleton).
-- [ ] **Decide how per-task branches work in cloud sessions** - since 2026-12-04. Each session is given one branch and needs permission to push to any other. Options: one task per session, or standing permission to create task-named branches.
 
 ## Someday
 
@@ -52,5 +51,5 @@ is waiting on the owner.
 
 - **Done:** Checked the environment. Wrote the working agreement into `CLAUDE.md`, added this file and the ADR template. The owner made the repository public and confirmed GitHub Actions is enabled. The owner merged pull request 1, which approves phase 0.
 - **Next:** When requirements arrive, propose an autonomy mode for the spec, then write `docs/spec.md` with acceptance criteria and out-of-scope items. No code before the spec is approved.
-- **Waiting on the owner:** the items under "Waiting On": the requirements, confirmation of the three Actions settings, and the per-task branch question.
+- **Waiting on the owner:** the items under "Waiting On": the requirements, and confirmation of the three Actions settings.
 - **Note:** this bookkeeping update was made after the merge, so it is on the session branch and not yet on `main`. It goes in with the next pull request.
