@@ -10,7 +10,7 @@ Finished tasks move to "Done" as `- [x] ~~Title~~ (date)`.
 
 | # | Phase | Status | Artifact |
 | --- | --- | --- | --- |
-| 0 | Working agreement and scaffolding | In review | `CLAUDE.md`, `TASKS.md`, `docs/adr/` |
+| 0 | Working agreement and scaffolding | Approved (merged 2026-12-04) | `CLAUDE.md`, `TASKS.md`, `docs/adr/` |
 | 1 | Requirements | Not started: waiting on the owner | - |
 | 2 | Spec | Not started | - |
 | 3 | Architecture | Not started | - |
@@ -21,13 +21,11 @@ Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Set up the working agreement** - `CLAUDE.md`, `TASKS.md` skeleton, ADR template. Checkpoint. [Pull request 1](https://github.com/gregmyers134/music_from_voice/pull/1) open, waiting for review.
 
 ## Waiting On
 
 Things that need the owner.
 
-- [ ] **Review and merge the working-agreement pull request** - since 2026-12-04
 - [ ] **Send the product requirements** - since 2026-12-04. The spec is written from these.
 - [ ] **Review the proposed repository settings** - since 2026-12-04. Each is a proposal; none has been applied. Approve or decline each one.
   - **Protect `main`** (Settings → Branches): require a pull request before merging with 0 required approvals, block force pushes and deletion, apply to administrators too. Add "require status checks" once CI exists. Why: turns "nothing goes directly to main" from a convention into a rule GitHub enforces.
@@ -48,6 +46,8 @@ until it is moved to "Active" as a task of its own.
 
 ## Done
 
+- [x] ~~Set up the working agreement~~ (2026-12-04) - `CLAUDE.md`, `TASKS.md`, ADR template. Checkpoint. Merged by the owner in [pull request 1](https://github.com/gregmyers134/music_from_voice/pull/1).
+
 ## Handoff log
 
 Newest first. One note per working session: what was done, what is next, what
@@ -55,6 +55,7 @@ is waiting on the owner.
 
 ### 2026-12-04
 
-- **Done:** Checked the environment. Wrote the working agreement into `CLAUDE.md`. Added this file and the ADR template in `docs/adr/`. Opened a pull request for all three.
-- **Next:** Once the pull request is merged and requirements arrive, propose an autonomy mode for the spec, then write `docs/spec.md` with acceptance criteria and out-of-scope items. No code before the spec is approved.
-- **Waiting on the owner:** the four items under "Waiting On".
+- **Done:** Checked the environment. Wrote the working agreement into `CLAUDE.md`, added this file and the ADR template. The owner made the repository public and confirmed GitHub Actions is enabled. The owner merged pull request 1, which approves phase 0.
+- **Next:** When requirements arrive, propose an autonomy mode for the spec, then write `docs/spec.md` with acceptance criteria and out-of-scope items. No code before the spec is approved.
+- **Waiting on the owner:** the items under "Waiting On": the requirements, the seven proposed repository settings, and the per-task branch question.
+- **Note:** this bookkeeping update was made after the merge, so it is on the session branch and not yet on `main`. It goes in with the next pull request.
