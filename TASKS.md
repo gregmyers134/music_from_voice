@@ -29,7 +29,7 @@ Things that need the owner.
 
 - [ ] **Review and merge the working-agreement pull request** - since 2026-12-04
 - [ ] **Send the product requirements** - since 2026-12-04. The spec is written from these.
-- [ ] **Decide how `main` is protected** - since 2026-12-04. Branch protection is not available for a private repository on the current GitHub plan. Options: upgrade the plan, make the repository public, or rely on convention.
+- [ ] **Turn on branch protection for `main`** - since 2026-12-04. The repository is now public, so protection is available, but none is configured. Suggested: require a pull request before merging now; require CI to pass once CI exists.
 - [ ] **Decide how per-task branches work in cloud sessions** - since 2026-12-04. Each session is given one branch and needs permission to push to any other. Options: one task per session, or standing permission to create task-named branches.
 
 ## Someday

@@ -103,9 +103,9 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 - One branch and one pull request per task.
 - Small commits. The message says why the change was made, not only what changed.
 - Nothing goes directly to `main`. Everything arrives through a pull request.
-- `main` has no branch protection (see "Environment facts"), so this rule is
-  held by discipline, not by GitHub. Do not push to `main` even though it would
-  succeed.
+- `main` has no branch protection yet (see "Environment facts"), so this rule
+  is held by discipline, not by GitHub. Do not push to `main` even though it
+  would succeed.
 
 ## Quality
 
@@ -168,11 +168,17 @@ Checked on 2026-12-04. Check again if something fails; these change.
 
 Checked on 2026-12-04.
 
-- The repository is private, on a GitHub plan that does not offer branch
-  protection or rulesets for private repositories. Protecting `main` needs
-  either a plan upgrade or a public repository; that is the owner's call.
+- The repository is public (changed by the owner on 2026-12-04), so branch
+  protection is available. None is configured yet; turning it on is a
+  repository setting and the owner's call.
 - All three merge methods are enabled. Merged branches are not deleted
   automatically.
 - There is no CI yet. It is created in the walking skeleton.
+- GitHub Actions, read-only, from a cloud session: listing workflows, runs,
+  artifacts and a commit's check runs works (`gh run list`, `gh api
+  repos/{owner}/{repo}/actions/runs`). The session's proxy blocks Actions
+  settings, secrets, variables, caches and runners, so whether Actions is
+  enabled can only be confirmed in the repository's settings page or by a
+  workflow actually running. The GitHub connector has no Actions tools.
 - Cloud sessions are given one branch to work on and may not push to others
   without the owner's permission. In practice: one task per session, or ask.
