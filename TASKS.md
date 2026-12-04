@@ -30,6 +30,7 @@ Things that need the owner.
 - [ ] **Review and merge the working-agreement pull request** - since 2026-12-04
 - [ ] **Send the product requirements** - since 2026-12-04. The spec is written from these.
 - [ ] **Turn on branch protection for `main`** - since 2026-12-04. The repository is now public, so protection is available, but none is configured. Suggested: require a pull request before merging now; require CI to pass once CI exists.
+- [ ] **Decide the GitHub Actions hardening settings before CI lands** - since 2026-12-04. The repository is public, so anyone can open a pull request from a fork. Suggested, under Settings → Actions → General: require actions to be pinned to a full commit SHA, set the default workflow token to read-only, and require approval before workflows run on pull requests from outside contributors.
 - [ ] **Decide how per-task branches work in cloud sessions** - since 2026-12-04. Each session is given one branch and needs permission to push to any other. Options: one task per session, or standing permission to create task-named branches.
 
 ## Someday

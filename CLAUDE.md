@@ -177,8 +177,11 @@ Checked on 2026-12-04.
 - GitHub Actions, read-only, from a cloud session: listing workflows, runs,
   artifacts and a commit's check runs works (`gh run list`, `gh api
   repos/{owner}/{repo}/actions/runs`). The session's proxy blocks Actions
-  settings, secrets, variables, caches and runners, so whether Actions is
-  enabled can only be confirmed in the repository's settings page or by a
-  workflow actually running. The GitHub connector has no Actions tools.
+  settings, secrets, variables, caches and runners, so those can only be
+  seen or changed by the owner in the repository's settings page. The GitHub
+  connector has no Actions tools.
+- GitHub Actions is enabled with "Allow all actions and reusable workflows";
+  "Require actions to be pinned to a full-length commit SHA" is off. Confirmed
+  from the owner's screenshot of the settings page on 2026-12-04.
 - Cloud sessions are given one branch to work on and may not push to others
   without the owner's permission. In practice: one task per session, or ask.
