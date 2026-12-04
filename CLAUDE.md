@@ -1,0 +1,198 @@
+# CLAUDE.md
+
+How work is done in this repository. Read this first, then `TASKS.md` (current
+state and the latest handoff note), then any decision records in `docs/adr/`
+that touch what you are about to do.
+
+The owner is using this project to learn good engineering practice. Whenever you
+recommend something, give the reason in a sentence or two.
+
+## Project
+
+`music_from_voice` turns a person "singing" an instrument part into audio that
+sounds like the real instrument. That one line (from the README) is all that is
+known so far. Requirements, spec and architecture do not exist yet.
+
+**Current phase:** see the "Phase tracker" at the top of `TASKS.md`.
+
+## Not yet decided
+
+Fill these in as the phases produce them. Do not guess or pre-empt them.
+
+| Item | Status |
+| --- | --- |
+| Stack (language, frameworks, runtime) | _TBD: decided in the architecture phase, with an ADR_ |
+| Install / setup command | _TBD_ |
+| Build command | _TBD_ |
+| Run command | _TBD_ |
+| Test command | _TBD_ |
+| Lint / format command | _TBD_ |
+| CI (what runs, where) | _TBD: set up in the walking skeleton_ |
+| Directory layout | _TBD: only `docs/adr/` exists so far_ |
+
+## Phases
+
+Work moves through these phases in order. Each one ends with a written artifact
+committed to the repository, and the next one does not start until the owner
+has approved that artifact.
+
+| # | Phase | Artifact | Planned location |
+| --- | --- | --- | --- |
+| 1 | Requirements | The owner's requirements, captured as given | `docs/requirements.md` |
+| 2 | Spec | Acceptance criteria and explicit out-of-scope items | `docs/spec.md` |
+| 3 | Architecture | Design, stack choice, decision records | `docs/architecture.md`, `docs/adr/` |
+| 4 | Walking skeleton | The thinnest end-to-end slice that runs, with tests and CI | code + CI config |
+| 5 | Milestones | Small tasks grouped into milestones | `TASKS.md` |
+
+When requirements arrive, the first thing to produce is the spec. No code, no
+stack choice, no design before the spec is approved.
+
+## Autonomy: ask once per task
+
+At the start of every task or phase, propose one of the modes below with a
+one-line reason, and let the owner pick. Ask once, at the start, not repeatedly
+during the task.
+
+| Mode | What it means |
+| --- | --- |
+| **Hands-on** | Write a plan. Change nothing until the owner approves it. |
+| **Checkpoint** | Build on a branch, open a pull request, stop for the owner's review before merging. |
+| **Autonomous** | Build, test, review, merge, then report. |
+
+What to recommend:
+
+- **Hands-on** for anything hard to undo: the data model, authentication,
+  external services, anything that costs money, deployment.
+- **Autonomous** for work that is easily reversed.
+- **Checkpoint** for what falls between.
+
+If a task turns out to be riskier than it looked when the mode was chosen, stop
+and ask again rather than carrying on under the old choice.
+
+### Recorded defaults
+
+When the owner picks a mode, record it here so similar work needs fewer
+questions over time. A recorded default still gets stated at the start of the
+task ("using Checkpoint, as for earlier docs work"), so the owner can override.
+
+| Kind of work | Mode | Chosen | Note |
+| --- | --- | --- | --- |
+| Process and docs scaffolding (CLAUDE.md, TASKS.md, ADR template) | Checkpoint | 2026-12-04 | The owner asked directly for a pull request and a stop, rather than picking from a proposal |
+
+## Decisions
+
+- Write a decision record in `docs/adr/` for any choice that would be costly to
+  reverse. Include the alternatives that were considered and why they lost.
+  Use `docs/adr/0000-template.md`.
+- If a requirement is ambiguous in a way that changes the design, ask.
+- If the ambiguity does not change the design, pick a sensible default, carry
+  on, and write the assumption down (in the spec, the pull request, or the
+  task entry, whichever the reader will look at).
+
+## Scope
+
+- Build what the task asks for and nothing more.
+- Ideas, refactors and follow-ups go in `TASKS.md` (under "Someday") instead of
+  being done unasked.
+- Every new dependency needs a stated reason (in the pull request, and in an
+  ADR if it is costly to remove).
+- Keep dependency versions locked: commit the lockfile, pin versions.
+
+## Git
+
+- One branch and one pull request per task.
+- Small commits. The message says why the change was made, not only what changed.
+- Nothing goes directly to `main`. Everything arrives through a pull request.
+- `main` has no branch protection yet (see "Environment facts"), so this rule
+  is held by discipline, not by GitHub. Do not push to `main` even though it
+  would succeed.
+
+## Repository settings
+
+Standing instruction from the owner (2026-12-04): propose GitHub settings
+changes whenever they would help, and the owner reviews them.
+
+- Propose, do not apply. Give the setting, where it lives, and the reason.
+- List open proposals in `TASKS.md` under "Waiting On" so they are not lost.
+- Apply a setting only after the owner has approved that specific change.
+  Actions settings cannot be changed from a cloud session at all (see
+  "Environment facts"); the owner applies those.
+
+## Quality
+
+- Tests are written together with the feature, in the same pull request.
+- A bug fix starts with a test that fails because of the bug.
+- No secrets in the repository: no keys, tokens or passwords in code, config,
+  fixtures or commit history.
+- Run a security review on anything that touches authentication, user data,
+  payments or secrets.
+
+### Definition of done
+
+A task is done only when all of these are true:
+
+1. The acceptance criteria are met.
+2. Tests pass, and CI passes.
+3. The change has been run and seen working, not only tested.
+4. A code review has been run on the branch.
+5. The docs are current (README, `CLAUDE.md`, `TASKS.md`, ADRs as relevant).
+
+## Honest reporting
+
+- Never say something works without having run it.
+- If tests fail, say so plainly and show the output.
+- If a step was skipped or could not be done, say that too, with the reason.
+
+## Continuity
+
+Sessions are temporary and start with no memory of earlier ones. The repository
+is the only memory.
+
+- Keep `TASKS.md`, `CLAUDE.md` and the decision records current as work happens,
+  not at the end. A session can be cut off without warning.
+- Push everything. Unpushed work is lost when the session ends.
+- End every working session with a handoff note in `TASKS.md`: what was done,
+  what is next, what is waiting on the owner.
+
+## Communication
+
+End each task with three things:
+
+1. What changed.
+2. How it was verified (what was run, and what was seen).
+3. What needs the owner's decision.
+
+## Tools available
+
+Checked on 2026-12-04. Check again if something fails; these change.
+
+| Need | Use |
+| --- | --- |
+| Code review | `code-review` skill (bug-focused review of the branch diff) or `engineering:code-review` |
+| Security review | `security-review` skill |
+| Decision records, system design | `engineering:architecture`, `engineering:system-design` |
+| Test planning | `engineering:testing-strategy` |
+| Task tracking | `TASKS.md`. Its section headings follow the `productivity:task-management` skill |
+| GitHub | `gh api` (REST) or the GitHub connector, scoped to this repository |
+
+## Environment facts
+
+Checked on 2026-12-04.
+
+- The repository is public (changed by the owner on 2026-12-04), so branch
+  protection is available. None is configured yet; turning it on is a
+  repository setting and the owner's call.
+- All three merge methods are enabled. Merged branches are not deleted
+  automatically.
+- There is no CI yet. It is created in the walking skeleton.
+- GitHub Actions, read-only, from a cloud session: listing workflows, runs,
+  artifacts and a commit's check runs works (`gh run list`, `gh api
+  repos/{owner}/{repo}/actions/runs`). The session's proxy blocks Actions
+  settings, secrets, variables, caches and runners, so those can only be
+  seen or changed by the owner in the repository's settings page. The GitHub
+  connector has no Actions tools.
+- GitHub Actions is enabled with "Allow all actions and reusable workflows";
+  "Require actions to be pinned to a full-length commit SHA" is off. Confirmed
+  from the owner's screenshot of the settings page on 2026-12-04.
+- Cloud sessions are given one branch to work on and may not push to others
+  without the owner's permission. In practice: one task per session, or ask.
