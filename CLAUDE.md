@@ -190,7 +190,8 @@ Checked on 2026-12-04.
     No required status checks yet; add them once CI exists.
   - Squash merge is the only merge method. Head branches are deleted
     automatically after merge.
-  - Secret scanning is enabled. Push protection is still disabled.
+  - Secret scanning and push protection are both enabled, so GitHub refuses
+    a push that contains a recognised key or token.
 - There is no CI yet. It is created in the walking skeleton.
 - GitHub Actions, read-only, from a cloud session: listing workflows, runs,
   artifacts and a commit's check runs works (`gh run list`, `gh api
