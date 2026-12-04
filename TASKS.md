@@ -21,7 +21,7 @@ Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Set up the working agreement** - `CLAUDE.md`, `TASKS.md` skeleton, ADR template. Checkpoint. Pull request open, waiting for review.
+- [ ] **Set up the working agreement** - `CLAUDE.md`, `TASKS.md` skeleton, ADR template. Checkpoint. [Pull request 1](https://github.com/gregmyers134/music_from_voice/pull/1) open, waiting for review.
 
 ## Waiting On
 
