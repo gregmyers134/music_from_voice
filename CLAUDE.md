@@ -107,6 +107,17 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
   is held by discipline, not by GitHub. Do not push to `main` even though it
   would succeed.
 
+## Repository settings
+
+Standing instruction from the owner (2026-12-04): propose GitHub settings
+changes whenever they would help, and the owner reviews them.
+
+- Propose, do not apply. Give the setting, where it lives, and the reason.
+- List open proposals in `TASKS.md` under "Waiting On" so they are not lost.
+- Apply a setting only after the owner has approved that specific change.
+  Actions settings cannot be changed from a cloud session at all (see
+  "Environment facts"); the owner applies those.
+
 ## Quality
 
 - Tests are written together with the feature, in the same pull request.

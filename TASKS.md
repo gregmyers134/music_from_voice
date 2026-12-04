@@ -29,8 +29,14 @@ Things that need the owner.
 
 - [ ] **Review and merge the working-agreement pull request** - since 2026-12-04
 - [ ] **Send the product requirements** - since 2026-12-04. The spec is written from these.
-- [ ] **Turn on branch protection for `main`** - since 2026-12-04. The repository is now public, so protection is available, but none is configured. Suggested: require a pull request before merging now; require CI to pass once CI exists.
-- [ ] **Decide the GitHub Actions hardening settings before CI lands** - since 2026-12-04. The repository is public, so anyone can open a pull request from a fork. Suggested, under Settings → Actions → General: require actions to be pinned to a full commit SHA, set the default workflow token to read-only, and require approval before workflows run on pull requests from outside contributors.
+- [ ] **Review the proposed repository settings** - since 2026-12-04. Each is a proposal; none has been applied. Approve or decline each one.
+  - **Protect `main`** (Settings → Branches): require a pull request before merging with 0 required approvals, block force pushes and deletion, apply to administrators too. Add "require status checks" once CI exists. Why: turns "nothing goes directly to main" from a convention into a rule GitHub enforces.
+  - **Squash merge only** (Settings → General → Pull Requests): leave squash on, turn merge commits and rebase off. Why: one task is one pull request, so `main` reads as one commit per task; the small commits stay visible in the pull request.
+  - **Automatically delete head branches** (same place). Why: merged task branches do not pile up.
+  - **Secret scanning with push protection** (Settings → Advanced Security). Why: enforces "no secrets in the repository" at push time; free for public repositories.
+  - **Require actions pinned to a full commit SHA** (Settings → Actions → General). Why: a tag can be moved to different code, a SHA cannot.
+  - **Default workflow token read-only** (Settings → Actions → General → Workflow permissions). Why: limits what a faulty or compromised workflow can do.
+  - **Require approval for workflows on pull requests from all outside contributors** (same page). Why: the repository is public, so anyone can open a pull request that would run in CI.
 - [ ] **Decide how per-task branches work in cloud sessions** - since 2026-12-04. Each session is given one branch and needs permission to push to any other. Options: one task per session, or standing permission to create task-named branches.
 
 ## Someday
@@ -39,7 +45,6 @@ Ideas, refactors and follow-ups noticed along the way. Nothing here is done
 until it is moved to "Active" as a task of its own.
 
 - [ ] **Fix the typo in the README** - "instrutents" should be "instruments". Noticed 2026-12-04.
-- [ ] **Turn on "automatically delete head branches"** - a repository setting; keeps merged task branches from piling up.
 
 ## Done
 
