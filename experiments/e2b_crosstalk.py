@@ -1,6 +1,11 @@
 """E2b: cross-talk (TRG-8). (a) Singing fed to trained trigger models: how many
 triggers fire by mistake. (b) Beatboxing fed to the pitch tracker: how many
-notes start by mistake."""
+notes start by mistake.
+
+Scope of (a): the trigger models of participants 1 to 8, each fed the first 12
+singing excerpts. Each excerpt is scaled so that its loud passages (95th
+percentile level) are as loud as that person's typical hit. "No rejection" is
+the figure comparable with E2, whose accuracy figures reject nothing."""
 import sys, os, json, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -23,10 +28,10 @@ for p in people:
     if int(pid) <= 8:
         X, y = [], []
         for c in CLASSES:
-            x, ann = data[c]; on, e = detect(x, thr); pr, ex = match(on, ann)
-            for ai, di in pr[:5]:
-                if di is not None:
-                    X.append(features(x, on[di], L)); y.append(c)
+            x, ann = data[c]; on, e = detect(x, thr)
+            heard = [h for h in (fired(on, w) for w in take_windows(ann, len(x) / SR)) if h]
+            for h in heard[:5]:                       # the first 5 takes in which something was detected
+                X.append(features(x, on[h[0]], L)); y.append(c)
         m = Model(np.array(X), y)
         for x in sing_x:
             g = typ / np.percentile(envelope(x), 95)      # as loud as this person's typical hit
@@ -50,7 +55,7 @@ out = dict(
         triggers_per_min_no_rejection=round(60 * a["detections"] / a["seconds"], 1),
         triggers_per_min_rejecting_unlike_sounds=round(60 * a["after_reject_2_0"] / a["seconds"], 1),
         triggers_per_min_stricter_rejection=round(60 * a["after_reject_1_5"] / a["seconds"], 1),
-        note="rejection levels 2.0 and 1.5 discard 1.3% and 13.8% of genuine hits (E2)"),
+        note="what rejection levels 2.0 and 1.5 cost in genuine hits is in e2_triggers.json, rejection_n5_L10"),
     beatbox_into_pitch={f"confirm_{round(c * 128 / 44.1, 1)}ms": dict(minutes=round(v["seconds"] / 60, 1),
         notes_per_min=round(60 * v["notes"] / v["seconds"], 1),
         hits_followed_by_a_note_pct=round(100 * v["hits_followed_by_note"] / v["hits"], 1)) for c, v in b.items()})

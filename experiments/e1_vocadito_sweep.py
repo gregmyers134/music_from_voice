@@ -1,34 +1,31 @@
 """E1c: what recovers accuracy on real singing? Sweeps confirmation time,
-stickiness/hold, and an oracle key lock with the singer's tuning offset removed.
+stickiness/hold, the singer's tuning offset, and key lock.
+
+Two things here are "oracle": the tuning offset and the key are both worked
+out from the labels of the same recording, which the application could not do.
+So these rows show the most that a perfect tuning setting and a perfectly
+chosen key could give.
+
+The answer key is never snapped to the key. A labelled note outside the key
+stays as labelled, and a key-locked detector cannot get it right. Results are
+also given for the in-key labelled notes alone.
 Caches f0 tracks so the sweep is quick."""
 import sys, os, json, glob, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from scipy.io import wavfile
-from pitch import track, notes_from_track, hz_to_midi, nearest_allowed
+from pitch import track, notes_from_track, hz_to_midi
+from scoring import score, pct
 
 root, cache = sys.argv[1], sys.argv[2]
 os.makedirs(cache, exist_ok=True)
-HOP = 128; PRE, POST = 0.05, 0.10
+HOP = 128
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
+
 
 def load_notes(path):
     return [(float(a), float(a) + float(c), float(b)) for a, b, c in (r for r in csv.reader(open(path)) if len(r) >= 3)]
 
-def score(labels, det, post=POST):
-    """labels: (start, end, midi_int). Spec scoring. Returns counts."""
-    on = np.array([d[0] for d in det]) if det else np.zeros(0)
-    r = dict(n=0, correct=0, missing=0, split=0, wrong=0, late=0, octave=0)
-    for s, e, q in labels:
-        r["n"] += 1
-        idx = np.nonzero((on >= s - PRE) & (on < max(e - 0.02, s + post)))[0]
-        if len(idx) == 0: r["missing"] += 1
-        elif len(idx) > 1: r["split"] += 1
-        elif det[idx[0]][1] != q:
-            r["wrong"] += 1; r["octave"] += ((det[idx[0]][1] - q) % 12 == 0)
-        elif det[idx[0]][0] > s + post: r["late"] += 1
-        else: r["correct"] += 1
-    return r
 
 tracks = []
 for wav in sorted(glob.glob(os.path.join(root, "Audio", "*.wav"))):
@@ -50,30 +47,42 @@ for wav in sorted(glob.glob(os.path.join(root, "Audio", "*.wav"))):
     pcs = np.round(m - tune / 100).astype(int) % 12
     cover = [sum(d[np.isin(pcs, [(r + i) % 12 for i in MAJOR])]) for r in range(12)]
     root_pc = int(np.argmax(cover)); allowed = set((root_pc + i) % 12 for i in MAJOR)
-    tracks.append(dict(tid=tid, z=z, a1=a1, a2=a2, tune=tune, allowed=allowed, key_cover=max(cover) / d.sum()))
+    tracks.append(dict(tid=tid, z=z, a1=a1, a2=a2, tune=tune, allowed=allowed))
 
-def run(name, confirm, stick, hold_ms, lock, tune, post=POST):
-    tot = {}; hum = {}
+
+def add(a, b):
+    for k, v in b.items():
+        a[k] = a.get(k, 0) + v
+
+
+def run(confirm, stick, hold_ms, lock, tune):
+    tot = {r: {} for r in ("spec", "slack")}; hum = {r: {} for r in ("spec", "slack")}
+    inkey = {}; n_out = n_all = 0
     for t in tracks:
         z = t["z"]; rms = z["rms"]; sr = int(z["sr"])
         gate = max(3 * np.percentile(rms, 5), 0.03 * np.percentile(rms, 95))
-        al = t["allowed"] if lock else None; tc = t["tune"] if tune else 0.0
-        lab = lambda notes: [(s, e, nearest_allowed(hz_to_midi(h) - tc / 100, al)) for s, e, h in notes]
+        tc = t["tune"] if tune else 0.0
+        lab = [(s, e, int(round(hz_to_midi(h) - tc / 100))) for s, e, h in t["a1"]]
+        h2 = [[s, int(round(hz_to_midi(h) - tc / 100)), e] for s, e, h in t["a2"]]
         det = notes_from_track(z["f0"], z["dip"], rms, sr, HOP, gate, confirm=confirm, stick=stick,
-                               hold_ms=hold_ms, allowed=al, tune_cents=tc)
-        for k, v in score(lab(t["a1"]), det, post).items(): tot[k] = tot.get(k, 0) + v
-        h = [[s, q, e] for s, e, q in lab(t["a2"])]
-        for k, v in score(lab(t["a1"]), h, post).items(): hum[k] = hum.get(k, 0) + v
-    f = lambda r: {k: round(100 * r[k] / r["n"], 1) for k in ("correct", "missing", "split", "wrong", "late", "octave")}
-    return dict(setting=name, confirm_ms=round(confirm * HOP / 44.1, 1), detector=f(tot), human=f(hum))
+                               hold_ms=hold_ms, allowed=t["allowed"] if lock else None, tune_cents=tc)
+        for r in tot:
+            add(tot[r], score(lab, det, r)[0]); add(hum[r], score(lab, h2, r)[0])
+        if tune:
+            lab_in = [l for l in lab if l[2] % 12 in t["allowed"]]
+            n_out += len(lab) - len(lab_in); n_all += len(lab)
+            add(inkey, score(lab_in, det, "spec")[0])
+    row = dict(lock=lock, tuning_removed=tune, confirm_ms=round(confirm * HOP / 44.1, 1), stick=stick, hold_ms=hold_ms,
+               detector={r: pct(tot[r]) for r in tot}, human={r: pct(hum[r]) for r in hum})
+    if tune:
+        row["detector_on_in_key_notes_only_spec"] = pct(inkey)
+        row["labelled_notes_outside_the_key_pct"] = round(100 * n_out / n_all, 1)
+    return row
 
-out = dict(mean_key_coverage=round(float(np.mean([t["key_cover"] for t in tracks])), 3),
-           tuning_offsets_cents=[t["tune"] for t in tracks], rows=[])
+
+out = dict(tuning_offsets_cents=[t["tune"] for t in tracks], rows=[])
 for lock, tune in ((False, False), (False, True), (True, True)):
     for confirm in (2, 8, 16):
-        for stick, hold in ((0.5, None), (1.0, None), (1.0, 100), (1.0, 150)):
-            name = f"lock={lock} tuned={tune} confirm={confirm} stick={stick} hold_ms={hold}"
-            out["rows"].append(run(name, confirm, stick, hold, lock, tune))
-# the same best settings with a looser start tolerance, to show how much "late" costs
-out["rows"].append(run("lock=True tuned=True confirm=16 stick=1.0 hold_ms=150 post=200ms", 16, 1.0, 150, True, True, post=0.2))
+        for stick, hold in ((0.5, None), (1.0, None), (1.0, 150)):
+            out["rows"].append(run(confirm, stick, hold, lock, tune))
 print(json.dumps(out, indent=1))

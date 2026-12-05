@@ -1,5 +1,4 @@
 {
- "mean_key_coverage": 0.828,
  "tuning_offsets_cents": [
   -18.0,
   20.0,
@@ -44,744 +43,1327 @@
  ],
  "rows": [
   {
-   "setting": "lock=False tuned=False confirm=2 stick=0.5 hold_ms=None",
+   "lock": false,
+   "tuning_removed": false,
    "confirm_ms": 5.8,
+   "stick": 0.5,
+   "hold_ms": null,
    "detector": {
-    "correct": 28.6,
-    "missing": 8.2,
-    "split": 50.5,
-    "wrong": 10.9,
-    "late": 1.9,
-    "octave": 0.2
+    "spec": {
+     "correct": 31.5,
+     "split": 39.9,
+     "missing": 15.6,
+     "wrong": 9.5,
+     "late": 3.4,
+     "octave": 2.8
+    },
+    "slack": {
+     "correct": 28.6,
+     "split": 50.5,
+     "missing": 8.2,
+     "wrong": 10.9,
+     "late": 1.9,
+     "octave": 2.8
+    }
    },
    "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
    }
   },
   {
-   "setting": "lock=False tuned=False confirm=2 stick=1.0 hold_ms=None",
+   "lock": false,
+   "tuning_removed": false,
    "confirm_ms": 5.8,
+   "stick": 1.0,
+   "hold_ms": null,
    "detector": {
-    "correct": 26.6,
-    "missing": 19.2,
-    "split": 21.8,
-    "wrong": 21.9,
-    "late": 10.5,
-    "octave": 0.6
+    "spec": {
+     "correct": 26.2,
+     "split": 15.7,
+     "missing": 26.1,
+     "wrong": 18.2,
+     "late": 13.7,
+     "octave": 1.7
+    },
+    "slack": {
+     "correct": 26.6,
+     "split": 21.8,
+     "missing": 19.2,
+     "wrong": 21.9,
+     "late": 10.5,
+     "octave": 1.7
+    }
    },
    "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
    }
   },
   {
-   "setting": "lock=False tuned=False confirm=2 stick=1.0 hold_ms=100",
+   "lock": false,
+   "tuning_removed": false,
    "confirm_ms": 5.8,
+   "stick": 1.0,
+   "hold_ms": 150,
    "detector": {
-    "correct": 21.4,
-    "missing": 25.1,
-    "split": 15.1,
-    "wrong": 24.8,
-    "late": 13.6,
+    "spec": {
+     "correct": 19.8,
+     "split": 5.8,
+     "missing": 40.2,
+     "wrong": 22.6,
+     "late": 11.7,
+     "octave": 1.4
+    },
+    "slack": {
+     "correct": 20.5,
+     "split": 10.5,
+     "missing": 32.0,
+     "wrong": 27.4,
+     "late": 9.7,
+     "octave": 1.4
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
+   }
+  },
+  {
+   "lock": false,
+   "tuning_removed": false,
+   "confirm_ms": 23.2,
+   "stick": 0.5,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 37.7,
+     "split": 32.2,
+     "missing": 18.6,
+     "wrong": 8.0,
+     "late": 3.4,
+     "octave": 1.9
+    },
+    "slack": {
+     "correct": 36.5,
+     "split": 38.8,
+     "missing": 10.7,
+     "wrong": 11.7,
+     "late": 2.3,
+     "octave": 1.9
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
+   }
+  },
+  {
+   "lock": false,
+   "tuning_removed": false,
+   "confirm_ms": 23.2,
+   "stick": 1.0,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 33.2,
+     "split": 9.4,
+     "missing": 27.8,
+     "wrong": 15.5,
+     "late": 14.2,
+     "octave": 0.8
+    },
+    "slack": {
+     "correct": 34.6,
+     "split": 13.0,
+     "missing": 21.4,
+     "wrong": 20.0,
+     "late": 11.0,
+     "octave": 0.8
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
+   }
+  },
+  {
+   "lock": false,
+   "tuning_removed": false,
+   "confirm_ms": 23.2,
+   "stick": 1.0,
+   "hold_ms": 150,
+   "detector": {
+    "spec": {
+     "correct": 27.3,
+     "split": 2.7,
+     "missing": 41.5,
+     "wrong": 17.5,
+     "late": 11.0,
+     "octave": 0.6
+    },
+    "slack": {
+     "correct": 28.8,
+     "split": 4.7,
+     "missing": 33.8,
+     "wrong": 23.2,
+     "late": 9.5,
+     "octave": 0.6
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
+   }
+  },
+  {
+   "lock": false,
+   "tuning_removed": false,
+   "confirm_ms": 46.4,
+   "stick": 0.5,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 35.9,
+     "split": 25.7,
+     "missing": 25.1,
+     "wrong": 5.8,
+     "late": 7.6,
+     "octave": 1.7
+    },
+    "slack": {
+     "correct": 35.1,
+     "split": 30.6,
+     "missing": 19.5,
+     "wrong": 8.6,
+     "late": 6.3,
+     "octave": 1.7
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
+   }
+  },
+  {
+   "lock": false,
+   "tuning_removed": false,
+   "confirm_ms": 46.4,
+   "stick": 1.0,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 31.6,
+     "split": 5.6,
+     "missing": 34.1,
+     "wrong": 10.7,
+     "late": 18.1,
+     "octave": 0.7
+    },
+    "slack": {
+     "correct": 32.9,
+     "split": 8.6,
+     "missing": 29.4,
+     "wrong": 14.3,
+     "late": 14.8,
+     "octave": 0.7
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
+   }
+  },
+  {
+   "lock": false,
+   "tuning_removed": false,
+   "confirm_ms": 46.4,
+   "stick": 1.0,
+   "hold_ms": 150,
+   "detector": {
+    "spec": {
+     "correct": 26.6,
+     "split": 1.2,
+     "missing": 46.0,
+     "wrong": 11.2,
+     "late": 15.1,
+     "octave": 0.5
+    },
+    "slack": {
+     "correct": 28.1,
+     "split": 2.7,
+     "missing": 40.5,
+     "wrong": 15.4,
+     "late": 13.3,
+     "octave": 0.5
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 51.9,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 7.0,
+     "late": 1.6,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 62.6,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 16.0,
+     "late": 1.4,
+     "octave": 0.0
+    }
+   }
+  },
+  {
+   "lock": false,
+   "tuning_removed": true,
+   "confirm_ms": 5.8,
+   "stick": 0.5,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 33.2,
+     "split": 39.9,
+     "missing": 15.3,
+     "wrong": 7.8,
+     "late": 3.8,
+     "octave": 2.7
+    },
+    "slack": {
+     "correct": 29.7,
+     "split": 50.2,
+     "missing": 7.2,
+     "wrong": 10.3,
+     "late": 2.6,
+     "octave": 2.7
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 33.6,
+    "split": 42.2,
+    "missing": 13.1,
+    "wrong": 7.2,
+    "late": 4.0,
+    "octave": 3.1
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": false,
+   "tuning_removed": true,
+   "confirm_ms": 5.8,
+   "stick": 1.0,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 26.8,
+     "split": 15.5,
+     "missing": 25.1,
+     "wrong": 17.1,
+     "late": 15.5,
+     "octave": 1.7
+    },
+    "slack": {
+     "correct": 26.9,
+     "split": 22.4,
+     "missing": 18.6,
+     "wrong": 19.7,
+     "late": 12.3,
+     "octave": 1.7
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 27.2,
+    "split": 16.5,
+    "missing": 22.5,
+    "wrong": 16.2,
+    "late": 17.6,
+    "octave": 2.0
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": false,
+   "tuning_removed": true,
+   "confirm_ms": 5.8,
+   "stick": 1.0,
+   "hold_ms": 150,
+   "detector": {
+    "spec": {
+     "correct": 19.9,
+     "split": 6.3,
+     "missing": 39.4,
+     "wrong": 21.5,
+     "late": 12.8,
+     "octave": 1.3
+    },
+    "slack": {
+     "correct": 20.9,
+     "split": 11.1,
+     "missing": 31.8,
+     "wrong": 25.8,
+     "late": 10.3,
+     "octave": 1.3
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 19.4,
+    "split": 7.4,
+    "missing": 37.3,
+    "wrong": 20.7,
+    "late": 15.2,
+    "octave": 1.5
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": false,
+   "tuning_removed": true,
+   "confirm_ms": 23.2,
+   "stick": 0.5,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 39.2,
+     "split": 32.4,
+     "missing": 18.1,
+     "wrong": 6.5,
+     "late": 3.8,
+     "octave": 1.8
+    },
+    "slack": {
+     "correct": 37.8,
+     "split": 38.2,
+     "missing": 10.1,
+     "wrong": 11.0,
+     "late": 2.9,
+     "octave": 1.8
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 40.3,
+    "split": 34.5,
+    "missing": 15.3,
+    "wrong": 5.9,
+    "late": 3.9,
+    "octave": 2.1
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": false,
+   "tuning_removed": true,
+   "confirm_ms": 23.2,
+   "stick": 1.0,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 33.4,
+     "split": 10.1,
+     "missing": 27.0,
+     "wrong": 14.0,
+     "late": 15.5,
+     "octave": 0.8
+    },
+    "slack": {
+     "correct": 34.5,
+     "split": 13.8,
+     "missing": 21.1,
+     "wrong": 17.9,
+     "late": 12.7,
+     "octave": 0.8
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 34.0,
+    "split": 11.4,
+    "missing": 24.2,
+    "wrong": 12.7,
+    "late": 17.7,
     "octave": 0.9
    },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
+   "labelled_notes_outside_the_key_pct": 24.5
   },
   {
-   "setting": "lock=False tuned=False confirm=2 stick=1.0 hold_ms=150",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 20.5,
-    "missing": 32.0,
-    "split": 10.5,
-    "wrong": 27.4,
-    "late": 9.7,
-    "octave": 1.0
-   },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=8 stick=0.5 hold_ms=None",
+   "lock": false,
+   "tuning_removed": true,
    "confirm_ms": 23.2,
+   "stick": 1.0,
+   "hold_ms": 150,
    "detector": {
-    "correct": 36.5,
-    "missing": 10.7,
-    "split": 38.8,
-    "wrong": 11.7,
-    "late": 2.3,
-    "octave": 0.3
+    "spec": {
+     "correct": 27.3,
+     "split": 3.3,
+     "missing": 40.8,
+     "wrong": 16.6,
+     "late": 12.0,
+     "octave": 0.4
+    },
+    "slack": {
+     "correct": 28.7,
+     "split": 5.1,
+     "missing": 33.8,
+     "wrong": 22.3,
+     "late": 10.1,
+     "octave": 0.4
+    }
    },
    "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=8 stick=1.0 hold_ms=None",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 34.6,
-    "missing": 21.4,
-    "split": 13.0,
-    "wrong": 20.0,
-    "late": 11.0,
-    "octave": 0.4
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
    },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=8 stick=1.0 hold_ms=100",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 29.7,
-    "missing": 27.3,
-    "split": 7.7,
-    "wrong": 21.9,
-    "late": 13.3,
-    "octave": 0.5
-   },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=8 stick=1.0 hold_ms=150",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 28.8,
-    "missing": 33.8,
-    "split": 4.7,
-    "wrong": 23.2,
-    "late": 9.5,
-    "octave": 0.6
-   },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=16 stick=0.5 hold_ms=None",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 35.1,
-    "missing": 19.5,
-    "split": 30.6,
-    "wrong": 8.6,
-    "late": 6.3,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=16 stick=1.0 hold_ms=None",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 32.9,
-    "missing": 29.4,
-    "split": 8.6,
-    "wrong": 14.3,
-    "late": 14.8,
-    "octave": 0.5
-   },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=16 stick=1.0 hold_ms=100",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 28.8,
-    "missing": 34.7,
-    "split": 4.7,
-    "wrong": 14.9,
-    "late": 16.8,
-    "octave": 0.5
-   },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=False confirm=16 stick=1.0 hold_ms=150",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 28.1,
-    "missing": 40.5,
-    "split": 2.7,
-    "wrong": 15.4,
-    "late": 13.3,
-    "octave": 0.5
-   },
-   "human": {
-    "correct": 62.6,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 16.0,
-    "late": 1.4,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=2 stick=0.5 hold_ms=None",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 29.7,
-    "missing": 7.2,
-    "split": 50.2,
-    "wrong": 10.3,
-    "late": 2.6,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=2 stick=1.0 hold_ms=None",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 26.9,
-    "missing": 18.6,
-    "split": 22.4,
-    "wrong": 19.7,
-    "late": 12.3,
-    "octave": 0.7
-   },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=2 stick=1.0 hold_ms=100",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 21.5,
-    "missing": 25.1,
-    "split": 16.1,
-    "wrong": 22.9,
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 27.2,
+    "split": 4.1,
+    "missing": 38.3,
+    "wrong": 16.1,
     "late": 14.3,
-    "octave": 0.8
+    "octave": 0.5
    },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
+   "labelled_notes_outside_the_key_pct": 24.5
   },
   {
-   "setting": "lock=False tuned=True confirm=2 stick=1.0 hold_ms=150",
-   "confirm_ms": 5.8,
+   "lock": false,
+   "tuning_removed": true,
+   "confirm_ms": 46.4,
+   "stick": 0.5,
+   "hold_ms": null,
    "detector": {
-    "correct": 20.9,
-    "missing": 31.8,
-    "split": 11.1,
-    "wrong": 25.8,
-    "late": 10.3,
-    "octave": 0.8
+    "spec": {
+     "correct": 36.7,
+     "split": 25.6,
+     "missing": 24.9,
+     "wrong": 4.2,
+     "late": 8.5,
+     "octave": 1.7
+    },
+    "slack": {
+     "correct": 36.1,
+     "split": 30.0,
+     "missing": 19.0,
+     "wrong": 7.3,
+     "late": 7.6,
+     "octave": 1.7
+    }
    },
    "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=8 stick=0.5 hold_ms=None",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 37.8,
-    "missing": 10.1,
-    "split": 38.2,
-    "wrong": 11.0,
-    "late": 2.9,
-    "octave": 0.3
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
    },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=8 stick=1.0 hold_ms=None",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 34.5,
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 38.4,
+    "split": 28.0,
     "missing": 21.1,
-    "split": 13.8,
-    "wrong": 17.9,
-    "late": 12.7,
-    "octave": 0.4
+    "wrong": 4.0,
+    "late": 8.5,
+    "octave": 2.0
    },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
+   "labelled_notes_outside_the_key_pct": 24.5
   },
   {
-   "setting": "lock=False tuned=True confirm=8 stick=1.0 hold_ms=100",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 29.3,
-    "missing": 27.5,
-    "split": 8.9,
-    "wrong": 20.1,
-    "late": 14.3,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=8 stick=1.0 hold_ms=150",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 28.7,
-    "missing": 33.8,
-    "split": 5.1,
-    "wrong": 22.3,
-    "late": 10.1,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=16 stick=0.5 hold_ms=None",
+   "lock": false,
+   "tuning_removed": true,
    "confirm_ms": 46.4,
+   "stick": 1.0,
+   "hold_ms": null,
    "detector": {
-    "correct": 36.1,
-    "missing": 19.0,
-    "split": 30.0,
-    "wrong": 7.3,
-    "late": 7.6,
-    "octave": 0.3
+    "spec": {
+     "correct": 31.4,
+     "split": 6.5,
+     "missing": 33.4,
+     "wrong": 9.2,
+     "late": 19.5,
+     "octave": 0.8
+    },
+    "slack": {
+     "correct": 32.9,
+     "split": 9.2,
+     "missing": 29.2,
+     "wrong": 11.9,
+     "late": 16.9,
+     "octave": 0.8
+    }
    },
    "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=16 stick=1.0 hold_ms=None",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 32.9,
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 32.8,
+    "split": 7.8,
     "missing": 29.2,
-    "split": 9.2,
-    "wrong": 11.9,
-    "late": 16.9,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=16 stick=1.0 hold_ms=100",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 28.1,
-    "missing": 35.1,
-    "split": 5.5,
-    "wrong": 13.0,
-    "late": 18.3,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=False tuned=True confirm=16 stick=1.0 hold_ms=150",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 27.8,
-    "missing": 40.7,
-    "split": 2.7,
-    "wrong": 14.3,
-    "late": 14.5,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 63.0,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 15.5,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=2 stick=0.5 hold_ms=None",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 43.5,
-    "missing": 9.1,
-    "split": 40.4,
-    "wrong": 4.9,
-    "late": 2.1,
-    "octave": 0.3
-   },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=2 stick=1.0 hold_ms=None",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 39.3,
-    "missing": 17.3,
-    "split": 21.7,
-    "wrong": 11.8,
-    "late": 9.9,
-    "octave": 0.7
-   },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=2 stick=1.0 hold_ms=100",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 31.2,
-    "missing": 22.6,
-    "split": 16.0,
-    "wrong": 14.3,
-    "late": 16.0,
-    "octave": 0.9
-   },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=2 stick=1.0 hold_ms=150",
-   "confirm_ms": 5.8,
-   "detector": {
-    "correct": 29.6,
-    "missing": 28.2,
-    "split": 12.6,
-    "wrong": 17.1,
-    "late": 12.5,
+    "wrong": 8.9,
+    "late": 21.3,
     "octave": 1.0
    },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
+   "labelled_notes_outside_the_key_pct": 24.5
   },
   {
-   "setting": "lock=True tuned=True confirm=8 stick=0.5 hold_ms=None",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 51.0,
-    "missing": 10.9,
-    "split": 30.3,
-    "wrong": 5.7,
-    "late": 2.2,
-    "octave": 0.2
-   },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=8 stick=1.0 hold_ms=None",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 46.9,
-    "missing": 19.1,
-    "split": 13.7,
-    "wrong": 10.4,
-    "late": 9.9,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=8 stick=1.0 hold_ms=100",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 38.5,
-    "missing": 24.4,
-    "split": 9.4,
-    "wrong": 12.2,
-    "late": 15.5,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=8 stick=1.0 hold_ms=150",
-   "confirm_ms": 23.2,
-   "detector": {
-    "correct": 37.3,
-    "missing": 29.7,
-    "split": 6.3,
-    "wrong": 14.7,
-    "late": 11.9,
-    "octave": 0.4
-   },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=16 stick=0.5 hold_ms=None",
+   "lock": false,
+   "tuning_removed": true,
    "confirm_ms": 46.4,
+   "stick": 1.0,
+   "hold_ms": 150,
    "detector": {
-    "correct": 49.9,
-    "missing": 17.3,
-    "split": 23.7,
-    "wrong": 4.3,
-    "late": 4.7,
-    "octave": 0.4
+    "spec": {
+     "correct": 26.0,
+     "split": 1.9,
+     "missing": 45.7,
+     "wrong": 10.3,
+     "late": 16.1,
+     "octave": 0.5
+    },
+    "slack": {
+     "correct": 27.8,
+     "split": 2.7,
+     "missing": 40.7,
+     "wrong": 14.3,
+     "late": 14.5,
+     "octave": 0.5
+    }
    },
    "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
-  },
-  {
-   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=None",
-   "confirm_ms": 46.4,
-   "detector": {
-    "correct": 45.8,
-    "missing": 25.2,
-    "split": 9.4,
-    "wrong": 7.3,
-    "late": 12.3,
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 26.7,
+    "split": 2.4,
+    "missing": 41.8,
+    "wrong": 10.8,
+    "late": 18.4,
     "octave": 0.6
    },
-   "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
+   "labelled_notes_outside_the_key_pct": 24.5
   },
   {
-   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=100",
-   "confirm_ms": 46.4,
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 5.8,
+   "stick": 0.5,
+   "hold_ms": null,
    "detector": {
-    "correct": 37.9,
-    "missing": 30.5,
-    "split": 6.2,
-    "wrong": 8.2,
-    "late": 17.2,
-    "octave": 0.6
+    "spec": {
+     "correct": 37.0,
+     "split": 29.5,
+     "missing": 18.3,
+     "wrong": 13.4,
+     "late": 1.8,
+     "octave": 2.7
+    },
+    "slack": {
+     "correct": 35.3,
+     "split": 40.4,
+     "missing": 9.1,
+     "wrong": 13.9,
+     "late": 1.3,
+     "octave": 2.7
+    }
    },
    "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 49.0,
+    "split": 28.9,
+    "missing": 16.3,
+    "wrong": 3.4,
+    "late": 2.4,
+    "octave": 3.6
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
   },
   {
-   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=150",
-   "confirm_ms": 46.4,
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 5.8,
+   "stick": 1.0,
+   "hold_ms": null,
    "detector": {
-    "correct": 36.8,
-    "missing": 35.4,
-    "split": 3.6,
-    "wrong": 10.3,
-    "late": 13.9,
-    "octave": 0.5
+    "spec": {
+     "correct": 31.0,
+     "split": 14.4,
+     "missing": 24.8,
+     "wrong": 18.8,
+     "late": 11.0,
+     "octave": 1.9
+    },
+    "slack": {
+     "correct": 31.0,
+     "split": 21.7,
+     "missing": 17.3,
+     "wrong": 21.5,
+     "late": 8.6,
+     "octave": 1.9
+    }
    },
    "human": {
-    "correct": 65.8,
-    "missing": 13.2,
-    "split": 6.8,
-    "wrong": 12.7,
-    "late": 1.6,
-    "octave": 0.0
-   }
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 41.1,
+    "split": 15.6,
+    "missing": 21.4,
+    "wrong": 7.4,
+    "late": 14.5,
+    "octave": 2.5
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
   },
   {
-   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=150 post=200ms",
-   "confirm_ms": 46.4,
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 5.8,
+   "stick": 1.0,
+   "hold_ms": 150,
    "detector": {
-    "correct": 49.1,
-    "missing": 28.5,
+    "spec": {
+     "correct": 21.2,
+     "split": 7.0,
+     "missing": 35.8,
+     "wrong": 21.7,
+     "late": 14.3,
+     "octave": 1.3
+    },
+    "slack": {
+     "correct": 22.2,
+     "split": 12.6,
+     "missing": 28.2,
+     "wrong": 25.7,
+     "late": 11.3,
+     "octave": 1.3
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 28.1,
+    "split": 8.2,
+    "missing": 33.2,
+    "wrong": 11.6,
+    "late": 19.0,
+    "octave": 1.8
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 23.2,
+   "stick": 0.5,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 42.1,
+     "split": 22.7,
+     "missing": 19.9,
+     "wrong": 13.3,
+     "late": 2.0,
+     "octave": 1.6
+    },
+    "slack": {
+     "correct": 41.0,
+     "split": 30.3,
+     "missing": 10.9,
+     "wrong": 16.5,
+     "late": 1.4,
+     "octave": 1.6
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 55.8,
+    "split": 22.0,
+    "missing": 17.1,
+    "wrong": 2.4,
+    "late": 2.7,
+    "octave": 2.1
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 23.2,
+   "stick": 1.0,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 36.3,
+     "split": 9.1,
+     "missing": 25.9,
+     "wrong": 17.8,
+     "late": 10.9,
+     "octave": 0.8
+    },
+    "slack": {
+     "correct": 37.0,
+     "split": 13.7,
+     "missing": 19.1,
+     "wrong": 21.7,
+     "late": 8.4,
+     "octave": 0.8
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 48.2,
+    "split": 10.1,
+    "missing": 22.0,
+    "wrong": 5.3,
+    "late": 14.4,
+    "octave": 1.1
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 23.2,
+   "stick": 1.0,
+   "hold_ms": 150,
+   "detector": {
+    "spec": {
+     "correct": 27.1,
+     "split": 3.4,
+     "missing": 36.7,
+     "wrong": 19.1,
+     "late": 13.6,
+     "octave": 0.3
+    },
+    "slack": {
+     "correct": 28.5,
+     "split": 6.3,
+     "missing": 29.7,
+     "wrong": 24.6,
+     "late": 10.8,
+     "octave": 0.3
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 35.9,
     "split": 4.4,
-    "wrong": 13.8,
-    "late": 4.2,
-    "octave": 0.6
+    "missing": 33.5,
+    "wrong": 8.2,
+    "late": 18.0,
+    "octave": 0.4
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 46.4,
+   "stick": 0.5,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 40.8,
+     "split": 18.0,
+     "missing": 24.8,
+     "wrong": 12.4,
+     "late": 4.1,
+     "octave": 1.6
+    },
+    "slack": {
+     "correct": 40.6,
+     "split": 23.7,
+     "missing": 17.3,
+     "wrong": 15.1,
+     "late": 3.3,
+     "octave": 1.6
+    }
    },
    "human": {
-    "correct": 57.4,
-    "missing": 9.5,
-    "split": 17.8,
-    "wrong": 14.2,
-    "late": 1.0,
-    "octave": 0.0
-   }
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 54.0,
+    "split": 17.5,
+    "missing": 21.4,
+    "wrong": 1.7,
+    "late": 5.4,
+    "octave": 2.1
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 46.4,
+   "stick": 1.0,
+   "hold_ms": null,
+   "detector": {
+    "spec": {
+     "correct": 35.4,
+     "split": 6.2,
+     "missing": 30.7,
+     "wrong": 15.2,
+     "late": 12.5,
+     "octave": 0.9
+    },
+    "slack": {
+     "correct": 36.6,
+     "split": 9.4,
+     "missing": 25.2,
+     "wrong": 18.4,
+     "late": 10.4,
+     "octave": 0.9
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 46.9,
+    "split": 6.6,
+    "missing": 26.4,
+    "wrong": 3.6,
+    "late": 16.6,
+    "octave": 1.2
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
+  },
+  {
+   "lock": true,
+   "tuning_removed": true,
+   "confirm_ms": 46.4,
+   "stick": 1.0,
+   "hold_ms": 150,
+   "detector": {
+    "spec": {
+     "correct": 26.9,
+     "split": 2.0,
+     "missing": 40.8,
+     "wrong": 15.6,
+     "late": 14.8,
+     "octave": 0.5
+    },
+    "slack": {
+     "correct": 28.7,
+     "split": 3.6,
+     "missing": 35.4,
+     "wrong": 20.1,
+     "late": 12.2,
+     "octave": 0.5
+    }
+   },
+   "human": {
+    "spec": {
+     "correct": 52.2,
+     "split": 6.6,
+     "missing": 32.9,
+     "wrong": 6.6,
+     "late": 1.7,
+     "octave": 0.0
+    },
+    "slack": {
+     "correct": 63.0,
+     "split": 6.8,
+     "missing": 13.2,
+     "wrong": 15.5,
+     "late": 1.6,
+     "octave": 0.0
+    }
+   },
+   "detector_on_in_key_notes_only_spec": {
+    "correct": 35.6,
+    "split": 2.5,
+    "missing": 37.1,
+    "wrong": 5.2,
+    "late": 19.5,
+    "octave": 0.7
+   },
+   "labelled_notes_outside_the_key_pct": 24.5
   }
  ]
 }

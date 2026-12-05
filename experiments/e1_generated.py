@@ -46,7 +46,7 @@ def pct(a, q):
 out = {}
 
 # ---- steady notes: accuracy, onset latency, note-off ----
-for mode in ("multi", "long"):
+for mode, confirm in (("multi", 2), ("multi_short", 2), ("long", 2), ("multi", 8)):
     rows = []
     for m in range(40, 85):
         for trial in range(8):
@@ -56,7 +56,7 @@ for mode in ("multi", "long"):
             on = int(rng.uniform(0.20, 0.25) * SR); off = on + int(0.5 * SR)
             y = add_noise(voice(np.full(n, f)) * envelope(n, on, off))
             f0, dip, rms, used = track(y, SR, HOP, mode)
-            notes = notes_from_track(f0, dip, rms, SR, HOP, gate=0.01, confirm=2, stick=0.5)
+            notes = notes_from_track(f0, dip, rms, SR, HOP, gate=0.01, confirm=confirm, stick=0.5)
             t_on, t_off = on / SR, off / SR
             k0 = int((t_on + 0.10) * SR / HOP); k1 = int((t_off - 0.05) * SR / HOP)
             v = f0[k0:k1]
@@ -81,7 +81,7 @@ for mode in ("multi", "long"):
                        off_ms_p95=pct([r["off"] for r in sel if not np.isnan(r["off"])], 95),
                        cents_abs_median=float(np.median([r["cents_abs_med"] for r in sel])),
                        cents_abs_worst=float(np.max([r["cents_abs_max"] for r in sel])))
-    out["steady_" + mode] = R
+    out[f"steady_{mode}_confirm{confirm}"] = R
 
 # ---- stickiness: a +/-70 cent slow wobble ----
 stk = {}
@@ -89,7 +89,7 @@ for s in (0.0, 0.5, 1.0):
     changes = []
     for m in (48, 55, 60, 67, 72):
         n = int(2.2 * SR); t = np.arange(n) / SR
-        f = midi_to_hz(m + 0.70 * np.sin(2 * np.pi * 2.0 * t))
+        f = midi_to_hz(m + 0.70 * np.sin(2 * np.pi * 2.0 * (t - 0.1)))   # starts on the note, where the tone starts
         y = add_noise(voice(f) * envelope(n, int(0.1 * SR), int(2.1 * SR)))
         f0, dip, rms, used = track(y, SR, HOP, "multi")
         notes = notes_from_track(f0, dip, rms, SR, HOP, gate=0.01, stick=s)
@@ -114,7 +114,7 @@ def follow_error(fm_midi, mode):
     return res, float(np.mean(f0[(ends > 0.25 * SR) & (ends < n - 0.25 * SR)] > 0))
 
 bend = {}
-for mode in ("multi", "long"):
+for mode in ("multi", "multi_short", "long"):
     for base in (48, 60, 72):
         n = int(1.5 * SR); t = np.arange(n) / SR
         glide = base + np.clip((t - 0.5) / 0.5, 0, 1) * 2.0           # 2 semitones in 0.5 s

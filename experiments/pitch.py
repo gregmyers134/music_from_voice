@@ -79,9 +79,13 @@ def frame_rms(x, hop, win):
 
 def track(x, sr, hop=128, mode="multi", thr=0.15):
     """Frame-level causal f0. mode 'long': one 75 Hz-capable window.
-    mode 'multi': three window lengths; the longest confident one wins, so
-    short windows give early answers that longer windows later confirm."""
+    mode 'multi': three window lengths; the LONGEST confident one wins, so
+    short windows give early answers that longer windows later confirm and
+    take over. mode 'multi_short': the SHORTEST confident one wins, which
+    follows fast pitch movement more closely but trusts less evidence."""
     bands = [75.0] if mode == "long" else [300.0, 150.0, 75.0]
+    if mode == "multi_short":
+        bands = bands[::-1]          # later entries overwrite earlier ones below
     res = [yin_frames(x, sr, hop, fm, thr) for fm in bands]
     n = len(res[0][0])
     f0 = np.zeros(n)

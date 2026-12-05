@@ -111,6 +111,22 @@ def match(on, anns, lo=0.03, hi=0.06):
     return pairs, extras
 
 
+def take_windows(anns, end_s, lead=0.03, cap=0.5):
+    """The stretch of time that belongs to each labelled take: from 30 ms
+    before its label to 30 ms before the next label, at most 0.5 s."""
+    out = []
+    for i, (t, lab) in enumerate(anns):
+        nxt = anns[i + 1][0] if i + 1 < len(anns) else end_s
+        out.append((t - lead, max(t - lead, min(nxt - lead, t + cap))))
+    return out
+
+
+def fired(on, win):
+    """Indices of the detections that fall in one take's window."""
+    a, b = win
+    return [i for i, s in enumerate(on) if a <= s / SR < b]
+
+
 class Model:
     def __init__(self, X, y):
         self.cls = sorted(set(y))
