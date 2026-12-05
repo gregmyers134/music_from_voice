@@ -1,0 +1,14 @@
+[package]
+name = "engine"
+description = "Listening, deciding and sound-making. Touches no device, file, clock, thread or screen (ADR 0003)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# No dependencies, on purpose: see ADR 0003.
+[dependencies]
+
+[lints]
+workspace = true
