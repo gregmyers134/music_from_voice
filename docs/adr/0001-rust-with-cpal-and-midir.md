@@ -31,7 +31,7 @@ cards and `midir` for MIDI ports. Keep both behind the application's own
 
 | Option | For | Against |
 | --- | --- | --- |
-| Rust with `cpal` and `midir` (chosen) | As fast as C++ with no pauses for memory clean-up. The compiler rejects the memory and threading mistakes that cause crashes and glitches in audio code. One tool (`cargo`) builds, tests, formats and locks dependencies on every platform. Libraries are permissively licensed (`cpal` Apache-2.0, `midir` MIT). | A steeper start than most languages. Fewer ready-made audio building blocks than C++. `cpal` has two gaps on Windows (below). |
+| Rust with `cpal` and `midir` (chosen) | As fast as C++ with no pauses for memory clean-up. The compiler rejects the memory and threading mistakes that cause crashes and corrupted sound in C++ audio code. (It does not catch slow operations on the audio thread; ADR 0003 covers those.) One tool (`cargo`) builds, tests, formats and locks dependencies on every platform. Libraries are permissively licensed (`cpal` Apache-2.0, `midir` MIT). | A steeper start than most languages. Fewer ready-made audio building blocks than C++. `cpal` has two gaps on Windows (below). |
 | C++ with JUCE | The industry standard. Solves devices, MIDI, interface and plugin formats in one framework, with low latency on Windows. | Licensed under AGPLv3 or a proprietary agreement with a revenue cap. A public Apache 2.0 repository cannot depend on it without adopting one or the other, which breaks `LIC-1`. |
 | C++ with small permissive libraries (miniaudio or RtAudio, RtMidi, Dear ImGui) | Licences fit. miniaudio offers the low-latency Windows modes that `cpal` lacks. | Gives up the compiler's safety checks in exactly the code where mistakes are hardest to find. Needs a separate build system, package manager and test framework, each to choose, configure and keep working on two platforms. |
 | Web interface with the browser's audio (Electron, or Tauri with Web Audio) | Fastest way to a good-looking interface. | The browser, not the application, decides the buffer size, so `SET-2` cannot be met and latency is out of our hands. A web page can use MIDI ports but cannot create one, so `MID-1` cannot be met. |
@@ -47,11 +47,12 @@ stronger and comes in one piece.
 
 **Easier:**
 
-- Whole classes of bug are compile errors: using memory after freeing it,
-  two threads changing the same data, forgetting to handle an error.
+- Whole classes of bug are compile errors: using memory after freeing it, or
+  two threads changing the same data. Forgetting to handle an error is a
+  warning, and CI treats warnings as failures.
 - One lock file (`Cargo.lock`) pins every dependency. `cargo deny` checks every
-  dependency's licence against an allowed list on each build, which makes
-  `LIC-1` and `LIC-2` automatic.
+  dependency's licence against an allowed list. Run in CI on every pull
+  request, it makes `LIC-1` and `LIC-2` automatic.
 - The engine builds and tests on Linux with nothing installed, so cloud
   sessions can run the tests even though Linux is not supported for users.
 
@@ -68,9 +69,9 @@ stronger and comes in one piece.
   agreement and does not fit `LIC-1`.
 - **Input and output are separate streams.** On macOS and Windows `cpal` gives
   the microphone and the loudspeaker a stream each, with no combined mode.
-  The `devices` part must bridge them with a small queue, which adds up to
-  one buffer of delay and needs care when the two devices' clocks differ.
-  Measured in the walking skeleton.
+  The `devices` part must bridge them with a small queue, which adds one to
+  two buffers of delay, and must absorb the slow drift between two devices
+  that each keep their own time. Built and measured in the walking skeleton.
 - **A MIDI port on Windows.** `midir` can create a port that other software
   sees on macOS, but not on Windows. Windows 11 now has built-in loopback
   ports that the user creates in its MIDI settings, and older versions need a
