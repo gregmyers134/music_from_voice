@@ -1,0 +1,10 @@
+[project]
+name = "mfv-experiments"
+version = "0.0.0"
+description = "Throwaway measurement experiments for the provisional numbers in docs/spec.md. Not product code."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.3.5",
+    "scipy==1.16.3",
+    "remotezip==0.12.3",
+]
