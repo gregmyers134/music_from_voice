@@ -21,7 +21,6 @@ Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-
 ## Waiting On
 
 Things that need the owner.
@@ -49,7 +48,6 @@ is waiting on the owner.
 
 ### 2026-12-04
 
-- **Done:** Checked the environment. Wrote the working agreement into `CLAUDE.md`, added this file and the ADR template. The owner made the repository public and confirmed GitHub Actions is enabled. The owner merged pull request 1, which approves phase 0.
+- **Done:** Checked the environment. Wrote the working agreement into `CLAUDE.md`, added this file and the ADR template; the owner merged it as pull request 1, which approves phase 0. The owner made the repository public, approved seven repository settings and applied them; four were confirmed by reading them back. The owner gave standing permission for task-named branches. Opened a second pull request to bring `CLAUDE.md` and this file up to date with all of that.
 - **Next:** When requirements arrive, propose an autonomy mode for the spec, then write `docs/spec.md` with acceptance criteria and out-of-scope items. No code before the spec is approved.
-- **Waiting on the owner:** the items under "Waiting On": the requirements, and confirmation of the three Actions settings.
-- **Note:** this bookkeeping update was made after the merge, so it is on the session branch and not yet on `main`. It goes in with the next pull request.
+- **Waiting on the owner:** the items under "Waiting On".
