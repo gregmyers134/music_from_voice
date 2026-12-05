@@ -26,7 +26,9 @@ become a chord, and the layers are recorded, saved and exported.
 - Supported platforms are macOS and Windows; the owner's Mac is the reference
   machine. Cloud sessions have no microphone or loudspeaker, so live audio is
   tested by the owner and the engine must be testable on recorded files.
-- The architecture does not exist yet.
+- `docs/architecture.md` proposes the stack and the shape of the code, with
+  decision records 0001 to 0003 in `docs/adr/`. Read it before writing any
+  code. No code exists yet.
 
 **Current phase:** see the "Phase tracker" at the top of `TASKS.md`.
 
@@ -36,14 +38,14 @@ Fill these in as the phases produce them. Do not guess or pre-empt them.
 
 | Item | Status |
 | --- | --- |
-| Stack (language, frameworks, runtime) | _TBD: decided in the architecture phase, with an ADR_ |
+| Stack (language, frameworks, runtime) | Proposed: Rust, with `cpal`, `midir` and `egui` (ADRs 0001 and 0002). Approved when the owner merges the architecture pull request; the next task then updates this line and the records' status |
 | Install / setup command | _TBD_ |
 | Build command | _TBD_ |
 | Run command | _TBD_ |
 | Test command | _TBD_ |
 | Lint / format command | _TBD_ |
 | CI (what runs, where) | _TBD: set up in the walking skeleton_ |
-| Directory layout | _TBD: only `docs/adr/` exists so far_ |
+| Directory layout | Proposed in `docs/architecture.md`, section 4.1 (five parts). Created in the walking skeleton; only `docs/` exists so far |
 
 ## Phases
 
