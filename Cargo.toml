@@ -1,6 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/engine", "crates/harness"]
+members = [
+    "crates/engine",
+    "crates/devices",
+    "crates/harness",
+    "crates/test_support",
+]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,6 +20,16 @@ rust-version = "1.97"
 engine = { path = "crates/engine" }
 devices = { path = "crates/devices" }
 harness = { path = "crates/harness" }
+test_support = { path = "crates/test_support" }
+
+# Reaches the microphone and loudspeaker on macOS and Windows (ADR 0001).
+# Apache-2.0.
+cpal = "=0.18.2"
+
+# A fixed-size queue between two threads that never blocks and never asks for
+# memory, for carrying audio and messages to and from the audio thread
+# (ADR 0003). MIT OR Apache-2.0.
+rtrb = "=0.4.1"
 
 # Reads WAV files for the harness. Apache-2.0.
 hound = "=3.5.1"

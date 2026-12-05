@@ -189,20 +189,7 @@ pub fn midi_to_hz(note: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    /// A tone with a few overtones, more like a voice than a pure sine.
-    fn tone(hz: f64, sample_rate: u32, samples: usize) -> Vec<f32> {
-        (0..samples)
-            .map(|n| {
-                let t = n as f64 / f64::from(sample_rate);
-                let wave: f64 = [(1.0, 1.0), (2.0, 0.5), (3.0, 0.25)]
-                    .iter()
-                    .map(|(k, level)| level * (std::f64::consts::TAU * hz * k * t).sin())
-                    .sum();
-                (0.3 * wave) as f32
-            })
-            .collect()
-    }
+    use test_support::tone;
 
     fn cents_between(a: f32, b: f32) -> f32 {
         1200.0 * (a / b).log2()
@@ -227,9 +214,10 @@ mod tests {
             // E2 is MIDI note 40 and C6 is 84. Step in thirds of a semitone.
             for step in 0..=(84 - 40) * 3 {
                 let truth = midi_to_hz(40.0 + step as f32 / 3.0);
-                let audio = tone(f64::from(truth), sample_rate, window);
+                let seconds = window as f64 / f64::from(sample_rate);
+                let audio = &tone(f64::from(truth), sample_rate, seconds)[..window];
                 let heard = yin
-                    .read(&audio)
+                    .read(audio)
                     .unwrap_or_else(|| panic!("no pitch found for {truth} Hz"));
                 let error = cents_between(heard, truth).abs();
                 assert!(

@@ -5,8 +5,9 @@
 
 mod common;
 
-use common::{median, milliseconds, run, silence, tone};
+use common::{median, milliseconds, run};
 use engine::{Command, Engine, Event, midi_to_hz};
+use test_support::{silence, tone};
 
 const RATES: [u32; 2] = [44_100, 48_000];
 

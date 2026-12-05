@@ -10,5 +10,8 @@ rust-version.workspace = true
 # No dependencies, on purpose: see ADR 0003.
 [dependencies]
 
+[dev-dependencies]
+test_support.workspace = true
+
 [lints]
 workspace = true
