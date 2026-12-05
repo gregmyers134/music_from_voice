@@ -39,8 +39,9 @@ learn of changes only from the engine's reports.
 
 Code that runs inside that call follows the audio-thread rule: it never asks
 the system for memory or gives any back, never takes a lock shared with
-another thread, and never reads or writes files or prints. It exchanges messages with the rest of
-the application only through fixed-size queues that cannot block.
+another thread, and never reads or writes files or prints. It exchanges
+messages with the rest of the application only through fixed-size queues that
+cannot block.
 
 ## Alternatives considered
 
