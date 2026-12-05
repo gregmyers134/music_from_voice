@@ -9,9 +9,20 @@ recommend something, give the reason in a sentence or two.
 
 ## Project
 
-`music_from_voice` turns a person "singing" an instrument part into audio that
-sounds like the real instrument. That one line (from the README) is all that is
-known so far. Requirements, spec and architecture do not exist yet.
+`music_from_voice` is a standalone desktop application that lets one person
+make an instrumental track with only their voice and a microphone: sung notes
+play a built-in instrument, beatboxed sounds play drums, one sung note can
+become a chord, and the layers are recorded, saved and exported.
+
+- `docs/requirements.md` holds the owner's requirements as given.
+- `docs/spec.md` is the approved spec: numbered, checkable criteria. Refer to
+  its IDs (for example `PIT-3`) in tasks, tests and pull requests.
+- It is an original application, not a copy of any existing product (spec
+  section 3). Do not reuse another product's names, look, sounds or text.
+- Supported platforms are macOS and Windows; the owner's Mac is the reference
+  machine. Cloud sessions have no microphone or loudspeaker, so live audio is
+  tested by the owner and the engine must be testable on recorded files.
+- The architecture does not exist yet.
 
 **Current phase:** see the "Phase tracker" at the top of `TASKS.md`.
 
@@ -78,6 +89,8 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 | Kind of work | Mode | Chosen | Note |
 | --- | --- | --- | --- |
 | Process and docs scaffolding (CLAUDE.md, TASKS.md, ADR template) | Checkpoint | 2026-12-04 | The owner asked directly for a pull request and a stop, rather than picking from a proposal |
+| Phase documents (the spec) | Checkpoint | 2026-12-05 | Applied as the docs default; the owner reviewed and merged without objecting |
+| Throwaway measurement experiments (report merged, code not) | Checkpoint | 2026-12-05 | Picked by the owner from a proposal |
 
 ## Decisions
 
