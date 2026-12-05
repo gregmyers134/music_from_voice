@@ -21,7 +21,7 @@ Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Walking skeleton** - sing and hear a plain tone follow the pitch, with a file-driven test and CI on both platforms (`docs/architecture.md`, sections 7 and 7.1). Checkpoint, chosen by the owner on 2026-12-05. Built on branch `claude/walking-skeleton`; PULL_REQUEST_LINE Not done until the owner has run it on the Mac (`docs/manual-checks.md`): a cloud session has no microphone.
+- [ ] **Walking skeleton** - sing and hear a plain tone follow the pitch, with a file-driven test and CI on both platforms (`docs/architecture.md`, sections 7 and 7.1). Checkpoint, chosen by the owner on 2026-12-05. Built on branch `claude/walking-skeleton`; [pull request 7](https://github.com/gregmyers134/music_from_voice/pull/7), open for review. Not done until the owner has run it on the Mac (`docs/manual-checks.md`): a cloud session has no microphone.
 
 ## Waiting On
 
