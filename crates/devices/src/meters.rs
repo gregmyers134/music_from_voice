@@ -44,6 +44,7 @@ pub struct Meters {
 
     // The hand-over between the two streams.
     waiting_frames: AtomicU32,
+    input_blocks: AtomicU64,
     largest_input_block: AtomicU32,
     largest_output_block: AtomicU32,
 
@@ -66,8 +67,11 @@ pub struct Snapshot {
     pub average_load: Option<f32>,
     /// The worst single block: 1.0 or more means it was late.
     pub peak_load: f32,
-    /// How many blocks of audio have been produced.
+    /// How many blocks of audio have been produced for the output.
     pub blocks: u64,
+    /// How many blocks the microphone has delivered. If either count stops
+    /// rising, that stream has stalled.
+    pub input_blocks: u64,
     /// Blocks whose audio work took longer than the block lasts, so the
     /// sound card went without (`PERF-1`).
     pub late_blocks: u64,
@@ -122,6 +126,7 @@ impl Meters {
             input_overflows: AtomicU64::new(0),
             system_dropouts: AtomicU64::new(0),
             waiting_frames: AtomicU32::new(0),
+            input_blocks: AtomicU64::new(0),
             largest_input_block: AtomicU32::new(0),
             largest_output_block: AtomicU32::new(0),
             input_delay_micros: AtomicU32::new(UNKNOWN),
@@ -150,6 +155,7 @@ impl Meters {
             average_load: (audio > 0).then(|| (busy as f64 / audio as f64) as f32),
             peak_load: f32::from_bits(self.peak_load.load(Relaxed)),
             blocks: self.blocks.load(Relaxed),
+            input_blocks: self.input_blocks.load(Relaxed),
             late_blocks: self.late_blocks.load(Relaxed),
             input_gaps: self.input_gaps.load(Relaxed),
             input_skips: self.input_skips.load(Relaxed),
@@ -225,11 +231,10 @@ impl Meters {
         self.events_lost.store(lost, Relaxed);
     }
 
-    /// Notes the size of a block the microphone delivered, and returns the
-    /// largest seen so far.
-    pub(crate) fn note_input_block(&self, frames: usize) -> usize {
+    /// Notes a block the microphone delivered, and its size.
+    pub(crate) fn note_input_block(&self, frames: usize) {
+        self.input_blocks.fetch_add(1, Relaxed);
         self.largest_input_block.fetch_max(frames as u32, Relaxed);
-        self.largest_input_block.load(Relaxed) as usize
     }
 
     /// Notes the size of a block the loudspeaker asked for.
@@ -317,8 +322,8 @@ mod tests {
     #[test]
     fn the_largest_block_of_either_stream_is_remembered() {
         let meters = Meters::new();
-        assert_eq!(meters.note_input_block(128), 128);
-        assert_eq!(meters.note_input_block(64), 128);
+        meters.note_input_block(128);
+        meters.note_input_block(64);
         meters.note_output_block(512);
         meters.note_output_block(256);
         assert_eq!(meters.largest_block(), 512);
@@ -327,5 +332,6 @@ mod tests {
             (seen.largest_input_block, seen.largest_output_block),
             (128, 512)
         );
+        assert_eq!(seen.input_blocks, 2);
     }
 }

@@ -13,17 +13,23 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod text;
+mod watch;
 
 use std::collections::VecDeque;
+use std::time::{Duration, Instant};
 
 use devices::audio;
 use devices::{DeviceInfo, Request, Session, Snapshot};
 use eframe::egui;
 use engine::{Command, DEFAULT_GATE, DEFAULT_TONE_LEVEL, Event};
+use watch::StallWatch;
 
 /// The block sizes offered (`SET-2`). `None` lets the system choose.
 const BUFFER_CHOICES: [Option<u32>; 6] =
     [None, Some(64), Some(128), Some(256), Some(512), Some(1024)];
+
+/// How long to wait before drawing the next frame while audio runs.
+const REDRAW_EVERY: Duration = Duration::from_millis(16);
 
 /// How many of the latest notes the window lists.
 const NOTES_SHOWN: usize = 12;
@@ -32,7 +38,7 @@ fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("music_from_voice")
-            .with_inner_size([760.0, 720.0])
+            .with_inner_size([760.0, 800.0])
             .with_min_inner_size([560.0, 520.0]),
         ..Default::default()
     };
@@ -50,6 +56,11 @@ struct Window {
     request: Request,
     /// The audio, while it is running.
     session: Option<Session>,
+    /// Watch each stream for stalling, while audio is running.
+    input_watch: StallWatch,
+    output_watch: StallWatch,
+    /// What to tell the user about a stalled stream, if one has.
+    stall_notice: Option<&'static str>,
     /// The last thing that went wrong, shown until the next start.
     problem: Option<String>,
 
@@ -77,6 +88,9 @@ impl Window {
                 ..Request::default()
             },
             session: None,
+            input_watch: StallWatch::new(Instant::now()),
+            output_watch: StallWatch::new(Instant::now()),
+            stall_notice: None,
             problem: None,
             tone_level: DEFAULT_TONE_LEVEL,
             gate_db: text::decibels(DEFAULT_GATE),
@@ -115,6 +129,9 @@ impl Window {
         self.problem = None;
         self.sent_tone_level = None;
         self.sent_gate_db = None;
+        self.input_watch = StallWatch::new(Instant::now());
+        self.output_watch = StallWatch::new(Instant::now());
+        self.stall_notice = None;
         match audio::start(&self.request) {
             Ok(session) => self.session = Some(session),
             Err(error) => self.problem = Some(error.to_string()),
@@ -123,6 +140,7 @@ impl Window {
 
     fn stop(&mut self) {
         self.session = None;
+        self.stall_notice = None;
     }
 
     /// Collects what the engine has reported and sends it what it is owed.
@@ -172,6 +190,20 @@ impl Window {
             self.refresh_devices();
             return None;
         }
+
+        let now = Instant::now();
+        let input_stalled = self.input_watch.stalled(seen.input_blocks, now);
+        let output_stalled = self.output_watch.stalled(seen.blocks, now);
+        self.stall_notice = if output_stalled {
+            Some("The output has stopped asking for sound. Press Stop, then Start.")
+        } else if input_stalled {
+            Some(
+                "The microphone is not delivering sound. Check that the system allows this \
+                 application to use the microphone, then press Stop and Start.",
+            )
+        } else {
+            None
+        };
         Some(seen)
     }
 
@@ -223,6 +255,9 @@ impl Window {
         );
         if let Some(problem) = &self.problem {
             ui.colored_label(ui.visuals().error_fg_color, problem);
+        }
+        if let Some(notice) = self.stall_notice {
+            ui.colored_label(ui.visuals().warn_fg_color, notice);
         }
     }
 
@@ -307,10 +342,14 @@ impl eframe::App for Window {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let seen = self.exchange_with_engine();
         if self.session.is_some() {
-            // Draw again as soon as the screen allows while audio runs, so
-            // that the note and the meters keep up with the voice (`UI-5`).
-            // With no audio the window only redraws when something happens.
-            ui.ctx().request_repaint();
+            // Keep redrawing while audio runs, so that the note and the
+            // meters keep up with the voice (`UI-5` asks for 30 frames a
+            // second or more; this gives about 60). Asking for a redraw
+            // "as soon as possible" instead would, on a machine whose
+            // graphics do not wait for the screen, redraw without pause and
+            // take processor time from the audio. With no audio the window
+            // only redraws when something happens.
+            ui.ctx().request_repaint_after(REDRAW_EVERY);
         }
 
         egui::CentralPanel::default().show(ui, |ui| {
