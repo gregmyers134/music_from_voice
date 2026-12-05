@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/engine"]
+members = ["crates/engine", "crates/harness"]
 
 [workspace.package]
 version = "0.1.0"
@@ -15,6 +15,9 @@ rust-version = "1.97"
 engine = { path = "crates/engine" }
 devices = { path = "crates/devices" }
 harness = { path = "crates/harness" }
+
+# Reads WAV files for the harness. Apache-2.0.
+hound = "=3.5.1"
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"

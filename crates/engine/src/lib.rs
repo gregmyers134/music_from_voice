@@ -31,6 +31,16 @@ use tone::Tone;
 
 pub use pitch::{hz_to_midi, midi_to_hz};
 
+/// The name of a MIDI note and its octave, in the convention where middle C
+/// (note 60) is C4. Sharps only, for now: which spelling to show belongs with
+/// key and scale (`KEY`).
+pub fn note_name(note: u8) -> (&'static str, i8) {
+    const NAMES: [&str; 12] = [
+        "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
+    ];
+    (NAMES[usize::from(note % 12)], (note / 12) as i8 - 1)
+}
+
 /// The engine takes a reading of the voice this often: 128 samples at
 /// 44.1 kHz, which is 2.9 ms. The measurements in `docs/measurements.md` were
 /// made at this spacing, and it is kept the same length of time at every
@@ -391,6 +401,16 @@ mod tests {
             queue.pop_front();
         }
         assert_eq!(queue.front(), None);
+    }
+
+    #[test]
+    fn notes_are_named_with_middle_c_as_c4() {
+        assert_eq!(note_name(60), ("C", 4));
+        assert_eq!(note_name(69), ("A", 4));
+        assert_eq!(note_name(40), ("E", 2));
+        assert_eq!(note_name(61), ("C#", 4));
+        assert_eq!(note_name(0), ("C", -1));
+        assert_eq!(note_name(127), ("G", 9));
     }
 
     #[test]

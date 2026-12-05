@@ -1,0 +1,15 @@
+[package]
+name = "harness"
+description = "Runs the engine over audio files and prints what it detected. Used by tests and measurements."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+engine.workspace = true
+hound.workspace = true
+
+[lints]
+workspace = true
