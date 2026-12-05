@@ -1,6 +1,6 @@
 # Spec: voice-controlled music studio
 
-- **Status:** Draft, review questions answered, waiting for the owner's approval (the merge of its pull request)
+- **Status:** Approved by the owner on 2026-12-05 (merge of pull request 3)
 - **Date:** 2026-12-05
 - **Source:** `docs/requirements.md`
 - **Phase:** 2 (spec). No stack, design or code is decided here.
