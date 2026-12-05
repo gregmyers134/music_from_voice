@@ -21,14 +21,14 @@ Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Measure the provisional numbers** - short throwaway experiments on recorded audio, agreed in spec section 9, Q3. Checkpoint (chosen by the owner 2026-12-05). The report is `docs/measurements.md`; the experiment code stays on the unmerged branch `claude/measure-provisional-code`. In review.
+- [ ] **Apply the measured changes to the spec** - the owner accepted all seven proposals from `docs/measurements.md` on 2026-12-05, with option (c) for the third. Checkpoint, as for earlier phase documents. Branch `claude/spec-measured-changes`. In review.
 
 ## Waiting On
 
 Things that need the owner.
 
-- [ ] **Decide the seven proposed spec changes** - since 2026-12-05. They are in section 5 of `docs/measurements.md`. Proposals 3 (trigger speed against accuracy) and 6 (one kind of listening per track) change what the product does; the rest change how success is measured. The architecture phase waits for these.
-- [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. To be published in this repository.
+- [ ] **Confirm assumption A21 in the spec** - since 2026-12-05. Option (c) needed two details the proposal did not give: a trigger's drum is final within 50 ms, and the MIDI output sends a trigger once its drum is final, not on the first guess. Both are defaults chosen by the session.
+- [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. The spec now depends on these for `PIT-3`, `TRG-6` and `TRG-7`. To be published in this repository.
 - [ ] **Add "require status checks" to the `main` protection rule** - once CI exists (walking skeleton).
 
 ## Someday
@@ -41,6 +41,7 @@ until it is moved to "Active" as a task of its own.
 
 ## Done
 
+- [x] ~~Measure the provisional numbers~~ (2026-12-05) - report in `docs/measurements.md`, [pull request 4](https://github.com/gregmyers134/music_from_voice/pull/4). Checkpoint. All seven proposals accepted by the owner.
 - [x] ~~Write the spec~~ (2026-12-05) - 118 criteria, 20 assumptions, 7 review questions answered. Checkpoint. Merged by the owner in [pull request 3](https://github.com/gregmyers134/music_from_voice/pull/3).
 - [x] ~~Pin actions to a commit SHA, read-only workflow token, approval for outside contributors' workflows~~ (2026-12-05) - applied by the owner, confirmed from a screenshot of the settings page.
 - [x] ~~Protect `main`, squash merge only, auto-delete head branches, secret scanning with push protection~~ (2026-12-04) - applied by the owner, confirmed by reading the settings back through the API.
@@ -54,8 +55,9 @@ is waiting on the owner.
 ### 2026-12-05
 
 - **Done:** The owner sent the requirements; the spec was written, reviewed and approved (pull request 3). The owner confirmed the three Actions settings and chose Checkpoint for measuring the spec's provisional numbers. Ran throwaway experiments on openly licensed recordings and wrote `docs/measurements.md`: pitch targets look reachable on clean tones, three criteria need rewording, and trigger accuracy and singing-plus-beatboxing together are at real risk. An independent review found the first draft scored too generously; the scoring was corrected and everything re-run before the pull request. Two standing rules from the owner were recorded in `CLAUDE.md`: watch every pull request a session opens, and use the most efficient model that does the job.
-- **Next:** Once the owner has decided the seven proposals, update the spec in its own small pull request, then start the architecture phase (stack proposal, module outline, decision records). Recommend Hands-on for it, because the stack is costly to reverse.
-- **Waiting on the owner:** review of the measurement pull request, the seven proposals, and the test recordings.
+- **Then:** The owner accepted all seven proposals, with option (c) for the third. They were written into the spec (section 9, M1 to M7) on `claude/spec-measured-changes`, which is stacked on the measurement branch because pull request 4 was still open at the time.
+- **Next:** After pull request 4 and the spec-change pull request are merged, start the architecture phase (stack proposal, module outline, decision records). Recommend Hands-on for it, because the stack is costly to reverse.
+- **Waiting on the owner:** merging pull request 4 (it showed as open when the owner reported it merged), review of the spec-change pull request including assumption A21, and the test recordings.
 - **Keep:** the branch `claude/measure-provisional-code` holds the experiment code and raw results. Do not merge it and do not delete it.
 
 ### 2026-12-04

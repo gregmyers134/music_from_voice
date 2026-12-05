@@ -2,8 +2,9 @@
 
 - **Date:** 2026-12-05
 - **Answers:** spec section 9, Q3
-- **Status:** Report for the owner's review. It changes nothing in the spec;
-  section 5 lists proposed changes for the owner to accept or decline.
+- **Status:** Reviewed. The owner accepted all seven proposals in section 5 on
+  2026-12-05, choosing option (c) for proposal 3. They are applied in
+  `docs/spec.md`, section 9, M1 to M7.
 - **Code:** not in this branch. It is on the unmerged branch
   `claude/measure-provisional-code`, commit `59de138`, with the raw results
   under `experiments/results/`.
@@ -262,7 +263,8 @@ Classifying each 23 ms of sound as "ah", "ee" or "oo":
 
 ## 5. Proposed changes to the spec
 
-None of these is applied. Each needs the owner's yes or no.
+The owner accepted all seven on 2026-12-05, with option (c) for proposal 3.
+The spec's own wording is in `docs/spec.md`, section 9, M1 to M7.
 
 | # | Criterion | Proposal | Reason |
 | --- | --- | --- | --- |
@@ -308,9 +310,12 @@ microphone that will be used, saved as unprocessed WAV files:
 1. 30 seconds of the room with nobody making a sound.
 2. A scale up and down, one note per beat at 90 beats per minute, three times:
    on "na", on "da", and hummed. Then a simple tune sung the same three ways.
+   Note down the key of each.
 3. Long notes: steady, with vibrato, and sliding slowly between two notes.
-4. Each beatbox sound on its own, about two per second, 45 takes each. Then a
-   30-second pattern at a slow tempo and one at a fast tempo.
+4. Three or four clearly different beatbox sounds, each on its own, about two
+   per second, 55 takes each (12 to train on and at least 40 to test with).
+   Then a 30-second pattern at a slow tempo and one as fast as is
+   comfortable, for the hits that come close together.
 5. "Ah", "ee" and "oo", held for three seconds each, at a low, a middle and a
    high note. Then gliding from one vowel to the next on one note.
 
