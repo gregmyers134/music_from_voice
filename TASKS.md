@@ -13,7 +13,7 @@ Finished tasks move to "Done" as `- [x] ~~Title~~ (date)`.
 | 0 | Working agreement and scaffolding | Approved (merged 2026-12-04) | `CLAUDE.md`, `TASKS.md`, `docs/adr/` |
 | 1 | Requirements | Approved (merged 2026-12-05) | `docs/requirements.md` |
 | 2 | Spec | Approved (merged 2026-12-05, [pull request 3](https://github.com/gregmyers134/music_from_voice/pull/3)) | `docs/spec.md` |
-| 3 | Architecture | Not started | - |
+| 3 | Architecture | In progress | `docs/architecture.md`, `docs/adr/` |
 | 4 | Walking skeleton | Not started | - |
 | 5 | Milestones | Not started | - |
 
@@ -22,6 +22,7 @@ Status values: Not started, In progress, In review, Approved.
 ## Active
 
 - [ ] **Apply the measured changes to the spec** - the owner accepted all seven proposals from `docs/measurements.md` on 2026-12-05, with option (c) for the third. Checkpoint, as for earlier phase documents. Branch `claude/spec-measured-changes`. In review.
+- [ ] **Architecture: stack proposal, module outline, decision records** - Checkpoint (chosen by the owner 2026-12-05; Hands-on was recommended). Branch `claude/architecture`, stacked on `claude/spec-measured-changes` until pull requests 4 and 5 are merged. No scaffolding until the owner has approved the pull request.
 
 ## Waiting On
 

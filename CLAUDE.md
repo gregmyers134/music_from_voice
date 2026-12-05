@@ -95,6 +95,7 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 | Process and docs scaffolding (CLAUDE.md, TASKS.md, ADR template) | Checkpoint | 2026-12-04 | The owner asked directly for a pull request and a stop, rather than picking from a proposal |
 | Phase documents (the spec) | Checkpoint | 2026-12-05 | Applied as the docs default; the owner reviewed and merged without objecting |
 | Throwaway measurement experiments (report merged, code not) | Checkpoint | 2026-12-05 | Picked by the owner from a proposal |
+| Architecture (stack proposal, module outline, decision records) | Checkpoint | 2026-12-05 | Picked by the owner; Hands-on was recommended. The pull request is the owner's confirmation before any scaffolding |
 
 ## Decisions
 
