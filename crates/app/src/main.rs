@@ -19,14 +19,22 @@ use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
 use devices::audio;
-use devices::{DeviceInfo, Request, Session, Snapshot};
+use devices::{AudioError, DeviceInfo, Request, Session, Snapshot};
 use eframe::egui;
 use engine::{Command, DEFAULT_GATE, DEFAULT_TONE_LEVEL, Event};
-use watch::StallWatch;
+use watch::{SilenceWatch, StallWatch};
 
 /// The block sizes offered (`SET-2`). `None` lets the system choose.
 const BUFFER_CHOICES: [Option<u32>; 6] =
     [None, Some(64), Some(128), Some(256), Some(512), Some(1024)];
+
+/// The block size chosen until the user picks another. On macOS any device
+/// accepts a small block and 128 frames keeps the delay short (`LAT-1`).
+/// Elsewhere the system decides: Windows' usual shared mode offers exactly
+/// one size, its own, and refuses a request for any other.
+fn usual_buffer() -> Option<u32> {
+    cfg!(target_os = "macos").then_some(128)
+}
 
 /// How long to wait before drawing the next frame while audio runs.
 const REDRAW_EVERY: Duration = Duration::from_millis(16);
@@ -59,7 +67,10 @@ struct Window {
     /// Watch each stream for stalling, while audio is running.
     input_watch: StallWatch,
     output_watch: StallWatch,
-    /// What to tell the user about a stalled stream, if one has.
+    /// Watch for a microphone that delivers nothing at all.
+    silence_watch: SilenceWatch,
+    /// What to tell the user about a stream that has stalled or a
+    /// microphone that hears nothing, if either has happened.
     stall_notice: Option<&'static str>,
     /// The last thing that went wrong, shown until the next start.
     problem: Option<String>,
@@ -84,12 +95,13 @@ impl Window {
             inputs: Vec::new(),
             outputs: Vec::new(),
             request: Request {
-                buffer_frames: Some(128),
+                buffer_frames: usual_buffer(),
                 ..Request::default()
             },
             session: None,
             input_watch: StallWatch::new(Instant::now()),
             output_watch: StallWatch::new(Instant::now()),
+            silence_watch: SilenceWatch::new(Instant::now()),
             stall_notice: None,
             problem: None,
             tone_level: DEFAULT_TONE_LEVEL,
@@ -131,9 +143,16 @@ impl Window {
         self.sent_gate_db = None;
         self.input_watch = StallWatch::new(Instant::now());
         self.output_watch = StallWatch::new(Instant::now());
+        self.silence_watch = SilenceWatch::new(Instant::now());
         self.stall_notice = None;
         match audio::start(&self.request) {
             Ok(session) => self.session = Some(session),
+            Err(error @ AudioError::UnsupportedBufferSize { .. }) => {
+                self.problem = Some(format!(
+                    "{error} Set Buffer to \"{}\" and press Start.",
+                    buffer_text(None)
+                ));
+            }
             Err(error) => self.problem = Some(error.to_string()),
         }
     }
@@ -194,12 +213,17 @@ impl Window {
         let now = Instant::now();
         let input_stalled = self.input_watch.stalled(seen.input_blocks, now);
         let output_stalled = self.output_watch.stalled(seen.blocks, now);
+        let silent = self.silence_watch.silent(seen.reading.level, now);
         self.stall_notice = if output_stalled {
             Some("The output has stopped asking for sound. Press Stop, then Start.")
         } else if input_stalled {
+            Some("The microphone has stopped delivering sound. Press Stop, then Start.")
+        } else if silent {
             Some(
-                "The microphone is not delivering sound. Check that the system allows this \
-                 application to use the microphone, then press Stop and Start.",
+                "The microphone is delivering complete silence. Check that the system allows \
+                 this application to use the microphone (on a Mac: System Settings, Privacy & \
+                 Security, Microphone), and that the microphone is not muted. Then press Stop \
+                 and Start.",
             )
         } else {
             None

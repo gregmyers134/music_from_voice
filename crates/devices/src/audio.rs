@@ -128,7 +128,12 @@ impl fmt::Display for AudioError {
                 max,
             } => write!(
                 f,
-                "\"{device}\" does not offer a buffer of {asked} frames (it offers {min} to {max})."
+                "\"{device}\" does not offer a buffer of {asked} frames (it offers {}).",
+                if min == max {
+                    format!("only {min}")
+                } else {
+                    format!("{min} to {max}")
+                }
             ),
             Self::Engine(error) => write!(f, "{error}"),
             Self::System { doing, error } => {
@@ -407,6 +412,9 @@ where
                     frame.fill(T::from_sample(sample));
                 }
             });
+            // If the system ever hands over part of a frame at the end, it
+            // must not be left holding whatever was there before.
+            speaker_frames.into_remainder().fill(T::EQUILIBRIUM);
             callback_meters.record_block(started.elapsed(), frames, sample_rate);
         },
         error_callback(meters),

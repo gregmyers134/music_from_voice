@@ -43,6 +43,9 @@ pub struct NoteTracker {
     /// The note the voice seems to be starting, and for how many readings.
     candidate: Option<(u8, u32)>,
     /// The note the voice seems to be moving to, and for how many readings.
+    /// A few readings with no pitch in between do not start the count
+    /// again: a brief break in the voice on the way to the new note is
+    /// common, and this is how the measured baseline counted.
     leaving_for: Option<(u8, u32)>,
     silent_readings: u32,
 }

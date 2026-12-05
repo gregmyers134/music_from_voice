@@ -67,11 +67,18 @@ jobs:
       # Provisional figures are measured and reported, not judged (TEST-3).
       # Publishing them with every run makes a change for the worse visible.
       - name: Report the measured figures
+        # bash with "pipefail", so that a failing test run fails this step
+        # rather than being hidden by the commands after it in the pipe.
+        shell: bash
         run: |
+          set -euo pipefail
+          figures=$(cargo test --locked -p engine -- --nocapture 2>/dev/null | grep -E "^(PIT|LAT)-[0-9]" | sed 's/^/- /')
+          # An empty report means the tests stopped printing their figures.
+          test -n "$figures"
           {
             echo "### Measured figures (reported, not judged)"
             echo
-            cargo test --locked -p engine -- --nocapture 2>/dev/null | grep -E "^(PIT|LAT)-[0-9]" | sed 's/^/- /'
+            echo "$figures"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install cargo-deny
