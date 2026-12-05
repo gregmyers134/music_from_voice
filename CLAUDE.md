@@ -203,10 +203,16 @@ Checked on 2026-12-04.
   settings, secrets, variables, caches and runners, so those can only be
   seen or changed by the owner in the repository's settings page. The GitHub
   connector has no Actions tools.
-- GitHub Actions is enabled with "Allow all actions and reusable workflows";
-  "Require actions to be pinned to a full-length commit SHA" is off. Confirmed
-  from the owner's screenshot of the settings page on 2026-12-04.
+- GitHub Actions settings, confirmed from the owner's screenshot of the
+  settings page on 2026-12-05:
+  - Actions is enabled, with "Allow all actions and reusable workflows".
+  - Actions must be pinned to a full-length commit SHA. A workflow that refers
+    to an action by tag or branch will be refused, so write `uses:` lines with
+    the SHA and note the version in a comment.
+  - Workflows from all external contributors need approval before they run.
+  - The default workflow token is read-only, and Actions may not create or
+    approve pull requests. A workflow that needs more must ask for it in its
+    own `permissions:` block.
 - Cloud sessions are given one branch to work on. The owner has given
-  standing permission for further task-named branches (see "Git"). Pushing to
-  a second branch has not been tried yet; if the session refuses it, fall
-  back to one task per session and tell the owner.
+  standing permission for further task-named branches (see "Git"). Pushing a
+  second branch (`claude/spec`) from a session worked on 2026-12-05.
