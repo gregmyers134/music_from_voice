@@ -51,7 +51,7 @@ Seen in that run: while the owner hummed one low note, the window showed the
 note alternating between F2 and F#2. The pitch was about 90 Hz, almost
 exactly between the two, and the input was quiet (-38 dB, 8 dB above the
 Sensitivity setting). The skeleton has no scale to snap to and no stickiness
-control (`SCL`, `STK`), which are the spec's answer to a voice that sits
+control (`KEY`, `STK`), which are the spec's answer to a voice that sits
 between two notes, so this was expected in kind; `docs/measurements.md` saw
 the same on real singing. Which of two causes it was (the pitch drifting
 across the boundary, or the note ending and starting again on the other
