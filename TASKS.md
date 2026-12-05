@@ -53,7 +53,7 @@ is waiting on the owner.
 
 ### 2026-12-05
 
-- **Done:** The owner sent the requirements; the spec was written, reviewed and approved (pull request 3). The owner confirmed the three Actions settings and chose Checkpoint for measuring the spec's provisional numbers. Ran throwaway experiments on openly licensed recordings and wrote `docs/measurements.md`: pitch targets look reachable, three criteria need rewording, and trigger accuracy and singing-plus-beatboxing together are at real risk.
+- **Done:** The owner sent the requirements; the spec was written, reviewed and approved (pull request 3). The owner confirmed the three Actions settings and chose Checkpoint for measuring the spec's provisional numbers. Ran throwaway experiments on openly licensed recordings and wrote `docs/measurements.md`: pitch targets look reachable on clean tones, three criteria need rewording, and trigger accuracy and singing-plus-beatboxing together are at real risk. An independent review found the first draft scored too generously; the scoring was corrected and everything re-run before the pull request. Two standing rules from the owner were recorded in `CLAUDE.md`: watch every pull request a session opens, and use the most efficient model that does the job.
 - **Next:** Once the owner has decided the seven proposals, update the spec in its own small pull request, then start the architecture phase (stack proposal, module outline, decision records). Recommend Hands-on for it, because the stack is costly to reverse.
 - **Waiting on the owner:** review of the measurement pull request, the seven proposals, and the test recordings.
 - **Keep:** the branch `claude/measure-provisional-code` holds the experiment code and raw results. Do not merge it and do not delete it.

@@ -5,7 +5,7 @@
 - **Status:** Report for the owner's review. It changes nothing in the spec;
   section 5 lists proposed changes for the owner to accept or decline.
 - **Code:** not in this branch. It is on the unmerged branch
-  `claude/measure-provisional-code`, commit `b143449`, with the raw results
+  `claude/measure-provisional-code`, commit `59de138`, with the raw results
   under `experiments/results/`.
 
 ## 1. Bottom line
@@ -13,23 +13,26 @@
 The spec has 21 provisional numbers. Short experiments on recorded audio
 examined 12 of them.
 
-- **Reachable:** pitch accuracy on clean tones, octave errors, note-off speed,
-  and pitch latency. A simple detector already meets these.
-- **Need rewording, not more engineering:** three criteria cannot be met, or
+- **Reachable:** pitch accuracy on clean tones, note-off speed, and pitch
+  latency on clean tones. A simple detector already meets these.
+- **Close, not met:** octave errors. The simple detector made them on 2% to 3%
+  of notes in expressive singing, against a target of 1%.
+- **Need rewording, not only engineering:** three criteria cannot be met, or
   cannot be measured, as written. Note accuracy on real singing is capped
-  because even two human experts agree on only 63% of notes under the spec's
-  scoring. Bend accuracy during vibrato ignores the detector's unavoidable
-  delay. Two hits 85 ms apart hardly occur in real performances.
-- **At real risk:** beatbox triggers. A simple approach reached 70% to 87%
-  correct, not 90%, and gets better only by listening longer, which costs
+  because two human experts agree on only 52% of notes under the spec's
+  scoring (63% if label timing is given some slack). Bend accuracy during
+  vibrato ignores the detector's delay. Two hits 85 ms apart hardly occur in
+  real performances.
+- **At real risk:** beatbox triggers. A simple approach reached 65% to 84%
+  correct, not 90%, and gets better mainly by listening longer, which costs
   speed. Singing and beatboxing at the same time interfere badly: dozens of
   false triggers and false notes per minute against a target of two.
 - **Borderline:** vowel detection is at the 85% target overall, comfortably
   above it below 500 Hz and well below it above 500 Hz.
 
-The pitch-to-note core looks sound. The trigger targets and the "both at once"
-requirement are where the plan needs a decision before the architecture is
-chosen.
+The pitch-to-note core looks sound on clean input and needs care on real
+singing. The trigger targets and the "both at once" requirement are where the
+plan needs a decision before the architecture is chosen.
 
 ## 2. How much weight these numbers can bear
 
@@ -41,14 +44,22 @@ chosen.
   with lyrics, amateurs' vocal percussion, and trained singers' vowels.
   Someone using this application sings deliberate notes while hearing the
   instrument, which is an easier case than the singing set.
-- **Everything is causal.** Each decision uses only audio that had already
-  arrived, and times are when the decision could first be made. So the
-  latencies are what a real-time engine could achieve before any sound-card
-  delay is added.
+- **Every decision is causal.** Each note, trigger and vowel decision uses only
+  audio that had already arrived, and times are when the decision could first
+  be made. So the latencies are what a real-time engine could achieve before
+  any sound-card delay is added. One exception: loudness levels (the noise
+  floor and the level below which sound is ignored) were set from each whole
+  file, standing in for the calibration step.
 - **Label timing is imprecise.** Latency on real recordings is measured against
   human-placed labels, which are themselves uncertain by tens of milliseconds.
-- **No settings were tuned on one part of the data and tested on another.**
-  Settings were fixed in advance or shown as a sweep.
+- **Settings were not tuned.** They were fixed in advance or shown as a sweep.
+  Where a sweep is shown, its best row is the best case on this data, not a
+  prediction for new data.
+- **These figures were checked independently.** A separate review of the code
+  found no use of future audio and no test data leaking into training, but it
+  found that the first draft scored several experiments more generously than
+  the spec's rules. The scoring was corrected and every experiment re-run. The
+  figures below are the corrected ones.
 
 ### Recordings used
 
@@ -57,24 +68,24 @@ chosen.
 | Generated tones | Voice-like tones, glides and vibrato with exactly known pitch and timing | 360 notes, E2 to C6 | Made by the experiments |
 | vocadito | Solo singing with notes labelled by two annotators (Zenodo 5578807) | 40 excerpts, 14 minutes, 2,237 notes | CC BY 4.0 |
 | AVP, "Personal" part | 28 amateurs each making their own kick, snare, closed and open hi-hat, plus an improvisation (Zenodo 5036529) | about 4,900 labelled hits | CC BY 4.0 |
-| VocalSet | 20 trained singers singing scales, arpeggios and long tones on vowels (Zenodo 10200775) | 652 files of "ah", "ee", "oo" | CC BY 4.0 |
+| VocalSet | 20 trained singers singing scales, arpeggios and long tones on vowels (Zenodo 10200775) | 646 files of "ah", "ee", "oo" | CC BY 4.0 |
 
 ## 3. Results at a glance
 
 | Criterion | Target | Measured | Verdict |
 | --- | --- | --- | --- |
 | `PIT-2` pitch accuracy, clean tones | within 10 cents | worst case 1.1 cents | Reachable |
-| `PIT-3` notes correct, real singing | 90% | 29% as specified; 51% with key lock; humans agree on 63% to 66% | Cannot be met as written |
-| `PIT-4` octave errors | 1% or less | 0.2% to 0.4% of notes | Reachable |
+| `PIT-3` notes correct, real singing | 90% | 32% as specified; 42% at best; two humans agree on 52% | Cannot be met as written |
+| `PIT-4` octave errors | 1% or less | 2% to 3% of notes; 1.0% to 1.2% of sounding time | Close, not met |
 | `PIT-6` note ends after voice stops | 60 ms | 15 ms median, 17 ms at worst 5% (clean tones) | Reachable |
-| `STK-2` stickiness has an effect | changes at 0%, one note at 100% | 16 changes at 0%, 1 at 50% and 100% | Effect shown; one stray change left |
-| `BND-4`, `BND-5` bend follows the voice | within 15 / 10 cents | slides: within 8 cents. Vibrato: off by 33 to 38 cents, or under 5 cents once a 15 to 20 ms delay is allowed for | Needs rewording |
+| `STK-2` stickiness has an effect | changes at 0%, one note at 100% | 16 changes at 0%, none at 50% and 100% | Effect shown |
+| `BND-4`, `BND-5` bend follows the voice | within 15 / 10 cents | slides: within 8 cents. Vibrato: off by 9 to 38 cents depending on pitch and method, under 5 cents once the detector's delay is allowed for | Needs rewording |
 | `LAT-2` pitch latency, 150 Hz and up | 25 ms median | 14 ms median (clean tones) | Reachable |
 | `LAT-2` pitch latency, 82 to 150 Hz | 40 ms median | 32 ms median (clean tones) | Reachable |
-| `LAT-1` trigger latency | 10 ms median | 4.5 ms to detect, plus listening time (see 4.2) | At risk |
-| `TRG-6` triggers correct from 5 takes | 90% correct, 5% missed | Listening 10 ms: 70% correct with 4 sounds, 81% with 3; 10% and 7% missed | At risk |
+| `LAT-1` trigger latency | 10 ms median, 15 ms for 95% | 4.7 ms median to detect, 33 ms for 95%, plus listening time (see 4.2) | At risk |
+| `TRG-6` triggers correct from 5 takes | 90% correct, 5% missed | Listening 10 ms: 67% correct with 4 sounds, 78% with 3; 8% and 5% missed | At risk |
 | `TRG-7` two hits 85 ms apart | both detected | Only 7 such hits in the data; at 100 to 150 ms apart, 79% detected | Not measurable yet |
-| `TRG-8` singing and beatboxing together | 2 mistakes per minute | 12 to 36 false triggers and 63 to 129 false notes per minute | Far from target |
+| `TRG-8` singing and beatboxing together | 2 mistakes per minute | 15 to 60 false triggers and 63 to 129 false notes per minute | Far from target |
 | `MOD-5` vowel detection | 85% | 85% overall; 90% below 500 Hz; 53% above | Borderline |
 
 Not measured: `KEY-5` (needs melodies labelled with their key; none were to
@@ -86,11 +97,12 @@ is built, not on whether the signal processing is possible. `LAT-3`, `PERF-1`,
 
 ### 4.1 Pitch
 
-**Clean tones.** A detector that looks at three window lengths at once, and
-trusts the shortest one that can see two full cycles, was correct on all 360
-notes. Using one long window instead costs about 11 ms: 26 ms median against
-14 ms for notes at 150 Hz and above. This is the main thing the architecture
-needs to know about pitch: speed comes from short windows for high notes.
+**Clean tones.** The detector looks at three window lengths at once. A short
+window can name a high note early; a longer window takes over once it has
+heard enough. It was correct on all 360 notes. Using one long window instead
+costs about 11 ms: 26 ms median against 14 ms for notes at 150 Hz and above.
+This is the main thing the architecture needs to know about pitch: speed comes
+from short windows for high notes.
 
 | Pitch range | Median latency | Slowest 5% | Target (median) |
 | --- | --- | --- | --- |
@@ -98,62 +110,102 @@ needs to know about pitch: speed comes from short windows for high notes.
 | 150 to 300 Hz | 20 ms | 31 ms | 25 ms |
 | 300 to 1047 Hz | 13 ms | 16 ms | 25 ms |
 
-**Real singing.** On the singing set, correctly detected notes started a
-median of 32 ms after the labelled start, with the slowest 5% at 87 ms or more.
-Real note beginnings are softer and messier than generated ones.
+These figures are for a detector that starts a note after agreeing with itself
+for 6 ms. Some rows in the next table wait 23 ms instead, which adds 17 ms:
+32 ms at 150 Hz and above and 49 ms below, both over the `LAT-2` targets. The
+accuracy gained by waiting is paid for in latency.
 
 **Why `PIT-3` cannot be met as written.** The spec counts a note as correct
-only if exactly one note of the right pitch starts in time. Scoring the second
-human annotator against the first by that same rule gives 63%. A 90% target
-is above what two experts achieve on this material.
+only if exactly one note of the right pitch starts within 100 ms after the
+labelled start. Scoring the second human annotator against the first by that
+same rule gives 52%. A 90% target is above what two experts achieve on this
+material.
 
-| Setup | Correct | Split into several notes | Missing | Wrong pitch |
-| --- | --- | --- | --- | --- |
-| Second human annotator | 63% | 7% | 13% | 16% |
-| Detector as specified (chromatic, stickiness 50%) | 29% | 51% | 8% | 11% |
-| Detector, waiting 23 ms before starting a note | 37% | 39% | 11% | 12% |
-| Detector, key lock on, singer's tuning removed, 23 ms wait | 51% | 30% | 11% | 6% |
+| Setup | Correct | Split into several notes | Missing | Wrong pitch | Late |
+| --- | --- | --- | --- | --- | --- |
+| Second human annotator | 52% | 7% | 33% | 7% | 2% |
+| Detector as specified (chromatic, stickiness 50%) | 32% | 40% | 16% | 10% | 3% |
+| Detector, waiting 23 ms before starting a note | 38% | 32% | 19% | 8% | 3% |
+| The same, with the singer's tuning removed | 39% | 32% | 18% | 7% | 4% |
+| The same, with key lock on | 42% | 23% | 20% | 13% | 2% |
 
-Three things are going on:
+Four things are going on:
 
-1. **Splitting is the main failure.** Singers scoop into notes and pass through
-   others on the way, and a fast detector reports each one. Waiting longer
-   before committing fixes some of it and costs latency.
-2. **Key lock helps a lot** (38% to 51% at otherwise equal settings), which
-   supports the spec's emphasis on it.
-3. **Unaccompanied singers drift from standard tuning.** The median singer was
+1. **The rule is sensitive to label timing.** A third of the second annotator's
+   notes count as "missing", most of them only because that annotator placed
+   the start a little earlier than the first. Allowing a start up to 50 ms
+   before the label lifts the human figure from 52% to 63%. The detector's figures barely
+   move (32% becomes 29%, and 38% becomes 37%).
+2. **Splitting is the detector's main failure.** Singers scoop into notes and
+   pass through others on the way, and a fast detector reports each one.
+   Waiting longer before committing fixes some of it and costs latency.
+3. **Key lock helps on notes that are in the key, and cannot help on the
+   rest.** On notes inside the key it lifted accuracy from 40% to 56%. But a
+   quarter of the labelled notes fell outside the best-fitting major key,
+   and a locked detector can never get those right, so over all notes the
+   gain was 3 points (39% to 42%). The key and the tuning correction were
+   worked out from each recording's own labels, so these rows are a best
+   case.
+4. **Unaccompanied singers drift from standard tuning.** The median singer was
    20 cents off, and 29% of labelled notes sat more than 35 cents from any
    semitone. In the application the singer hears the instrument and corrects,
    so this set is harsher than real use.
 
 For 72% of the time inside labelled notes, the right note was sounding. So the
 detector is mostly on the right note, but it changes note more often than a
-human labeller would.
+human labeller would. Notes it got right started a median of 38 ms after the
+labelled start; that figure leaves out every note it got wrong, so it flatters
+the detector.
+
+**Octave errors (`PIT-4`).** A note of the right name in the wrong octave
+started inside 2.8% of labelled notes with the settings as specified, and 1.9%
+when waiting 23 ms. Measured by time, the wrong octave was sounding for 1.0%
+to 1.2% of the time. Either way the simple detector is at or above the 1%
+target on this material. Clean tones had no octave errors.
 
 **Bend.** A detector reports the pitch as it was about half a window ago.
-During a slow slide that is invisible. During vibrato the pitch moves fast
-enough that 15 to 20 ms of delay shows up as 33 to 38 cents of error. Compared
-with the voice 15 to 20 ms earlier, the error is under 5 cents. The detector is
-accurate; the criterion forgot the delay.
+During a slow slide that is invisible: the error stayed within 8 cents. During
+vibrato the pitch moves fast enough for the delay to show.
+
+| Vibrato of ±60 cents at | Longer window preferred | Shorter window preferred | Once the delay is allowed for |
+| --- | --- | --- | --- |
+| 131 Hz | 33 cents | 33 cents | 3 cents (15 ms) |
+| 262 Hz | 37 cents | 17 cents | 4 cents (10 to 20 ms) |
+| 523 Hz | 38 cents | 9 cents | 3 cents (5 to 20 ms) |
+
+(Error exceeded 5% of the time. Typical error is about a third lower.)
+
+So the detector is accurate, and most of the vibrato error is delay. How much
+delay is partly a design choice. Preferring the shortest window cut the error
+at high pitch from 38 cents to 9, but it also made occasional gross errors on
+low clean tones (single readings more than an octave out), which is why the
+baseline preferred longer windows. Matching the window to the note being sung
+is the thing to design for.
 
 ### 4.2 Triggers
 
 Each person's model was trained on their first few takes of each sound and
-tested on their remaining takes from the same session.
+tested on their later takes from the same session. A take is correct when
+exactly one trigger fires and it is the right one, as the spec's scoring says.
 
-**Speed against accuracy.** The onset is detected a median of 4.5 ms after the
-labelled start (29 ms for the slowest 5%). The classifier then needs to listen.
-Total latency is roughly detection plus listening time.
+**Speed against accuracy.** The onset is detected a median of 4.7 ms after the
+labelled start. The slowest 5% take 33 ms or more, and one detection in five
+comes more than 15 ms after the label, so the `LAT-1` limit for 95% of hits is
+missed before the classifier has listened at all. (Label timing is uncertain,
+and the 8% of takes that were not detected are left out of these delays.) The
+classifier then needs to listen. Total latency is roughly detection plus
+listening time.
 
 | Listening time after detection | 5 ms | 10 ms | 20 ms | 40 ms | 80 ms |
 | --- | --- | --- | --- | --- | --- |
-| 4 sounds, 5 takes each | 67% | 70% | 72% | 78% | 79% |
-| 4 sounds, 12 takes each | 70% | 71% | 75% | 79% | 81% |
-| 3 sounds, 5 takes each | 80% | 81% | 84% | 86% | 87% |
-| 3 sounds, 12 takes each | 83% | 85% | 86% | 87% | 88% |
+| 4 sounds, 5 takes each | 65% | 67% | 69% | 74% | 75% |
+| 4 sounds, 12 takes each | 69% | 70% | 74% | 77% | 80% |
+| 3 sounds, 5 takes each | 76% | 78% | 79% | 82% | 82% |
+| 3 sounds, 12 takes each | 80% | 81% | 83% | 83% | 84% |
 
-(Percent of test hits classified correctly. Missed hits, 7% to 10%, are counted
-as not correct.)
+(Percent of test takes that were correct. Missed takes, 4% to 8%, and takes
+where the detector fired twice, about 5%, both count as not correct. Two of
+the 28 people did not have enough takes for the 12-take rows.)
 
 What this shows:
 
@@ -161,27 +213,34 @@ What this shows:
   listening for about 5 ms, where accuracy is lowest.
 - **Fewer, more distinct sounds matter more than more takes.** Dropping the
   open hi-hat, which differs from the closed one mainly in how long it lasts,
-  adds about 10 points. Going from 5 takes to 12 adds 1 to 3.
-- **People differ enormously.** With 3 sounds, 12 takes and 40 ms, the median
-  person scored 91%, the best 100% and the worst 43%. 11 of 28 people met the
-  spec's target.
-- **Improvised playing is harder than isolated hits:** 58% to 67% with 4
+  adds 4 to 11 points. Going from 5 takes to 12 adds 1 to 5.
+- **People differ enormously.** With 3 sounds, 12 takes and 80 ms, the median
+  person scored 90%, the best 96% and the worst 54%, and 10 of 26 people met
+  the spec's target. With the spec's own setup (4 sounds, 5 takes) nobody met
+  it at 10 ms, and 4 of 28 did at 40 ms.
+- **Improvised playing is harder than isolated hits:** 55% to 65% with 4
   sounds.
-- **The simple detector also missed 7% to 10% of hits** and fired about 10
-  extra times per minute. Both are above target and are weaknesses of this
-  baseline; a better onset detector should improve them.
+- **The simple onset detector is itself a weakness.** It missed 8% of takes
+  and fired twice on another 5%. A better onset detector should improve both,
+  and would lift every figure in the table.
+- **The test is smaller than `TRG-6` asks.** The spec wants 40 test takes per
+  sound; this data gave a median of about 22 per person and sound.
 
 **Fast sequences (`TRG-7`).** Hits closer than 100 ms are almost absent from
 real performances (7 of 1,624). For hits 100 to 150 ms after the previous one,
 79% were detected; at 250 ms and more, 96%.
 
 **Singing and beatboxing together (`TRG-8`).** Sung melody fed to trained
-trigger models fired 36 false triggers per minute. A stricter rule for
-rejecting unfamiliar sounds brought that to 12, but threw away 14% of genuine
-hits. Beatboxing fed to the pitch detector started 63 to 129 false notes per
-minute, because many vocal drum sounds contain a short voiced, pitched part.
-The singing set includes lyrics, whose consonants are percussive, so this is a
-harsh test; but hummed "na-na" singing has consonants too.
+trigger models fired 60 false triggers per minute. Rejecting sounds unlike any
+trained one brought that to 40 at almost no cost, and a stricter rule brought
+it to 15 but threw away 11% of genuine hits. Beatboxing fed to the pitch
+detector started 129 false notes per minute as specified, and 63 when waiting
+23 ms, because many vocal drum sounds contain a short voiced, pitched part.
+
+This was a smaller test than the others: 8 people's trigger models, each fed
+12 singing excerpts made as loud as that person's hits. The singing set
+includes lyrics, whose consonants are percussive, so it is a harsh test; but
+hummed "na-na" singing has consonants too.
 
 ### 4.3 Vowels
 
@@ -207,16 +266,20 @@ None of these is applied. Each needs the owner's yes or no.
 
 | # | Criterion | Proposal | Reason |
 | --- | --- | --- | --- |
-| 1 | `PIT-3` | Measure on recordings of deliberate singing made for the purpose ("na", "da", humming, in a stated key, with key lock on). Set the target after scoring a second human labeller on the same recordings. Keep expressive singing as a reported figure, not a pass mark. | 90% is above the 63% two experts reach on expressive singing. |
-| 2 | `BND-4`, `BND-5` | Compare the instrument's pitch with the voice's pitch up to 25 ms earlier. | The detector's delay is unavoidable and is already limited by `LAT-2`. |
+| 1 | `PIT-3` | Measure on recordings of deliberate singing made for the purpose ("na", "da", humming, in a stated key, with key lock on). Let a note start up to 50 ms before its label. Set the target after scoring a second human labeller on the same recordings. Keep expressive singing as a reported figure, not a pass mark. | 90% is above the 52% two experts reach on expressive singing, and part of their disagreement is only label timing. |
+| 2 | `BND-4`, `BND-5` | Compare the instrument's pitch with the voice's pitch up to 25 ms earlier. | A detector always lags a little, and `LAT-2` already limits how much. The architecture should aim for less at high pitch. |
 | 3 | `LAT-1`, `TRG-6` | Choose one: (a) keep both numbers and accept they may not be met together; (b) allow up to 25 ms for triggers; (c) keep 10 ms for a sound to start, and allow the choice of drum to be confirmed a little later. | They trade against each other. Which matters more is a product decision. |
-| 4 | `TRG-6` | State the target for three or four clearly different sounds and up to 12 takes, measured on the owner's recordings. | Sound choice moves the result by about 10 points and take count by up to 3. |
+| 4 | `TRG-6` | State the target for three or four clearly different sounds and up to 12 takes, measured on the owner's recordings. | Sound choice moves the result by 4 to 11 points and take count by up to 5. |
 | 5 | `TRG-7` | Keep, but test with purpose-made recordings. | Public data has almost no hits that close together. |
-| 6 | `TRG-8` | Make each track listen for one thing: a drum track for triggers, a melodic track for pitch. Treat listening for both at once as a later, optional feature. | Measured cross-talk is between 6 and 65 times the target, and the recorder is already organised by track. |
+| 6 | `TRG-8` | Make each track listen for one thing: a drum track for triggers, a melodic track for pitch. Treat listening for both at once as a later, optional feature. | Measured cross-talk is between 7 and 65 times the target, and the recorder is already organised by track. |
 | 7 | `MOD-5` | Apply the 85% target to sung pitches below 500 Hz; report above that without a pass mark. | Vowels are physically hard to tell apart at high pitch. |
 
 Proposals 3 and 6 change what the product does, so they deserve the most
 thought. The others only change how success is measured.
+
+No change is proposed for `PIT-4`. The baseline missed it on expressive
+singing, but not by much, and it should be measured again on deliberate
+singing before anyone decides the 1% target is wrong.
 
 One idea for later, not a proposal: a tuning-reference setting, since real
 singers sat a median of 20 cents away from standard tuning.
@@ -226,7 +289,10 @@ singers sat a median of 20 cents away from standard tuning.
 These are inputs, not decisions.
 
 - Pitch detection wants several window lengths running together, with decisions
-  every 3 ms or so. The engine must be able to do that work in real time.
+  every 3 ms or so, and a way to choose the window that suits the note being
+  sung. The engine must be able to do that work in real time.
+- A note should not be started on the first reading. How long to wait is a
+  direct trade between split notes and latency, so it should be adjustable.
 - Trigger detection needs a classifier that learns from a handful of examples,
   on the user's machine, in a moment. Its accuracy is the largest technical
   risk in the product.
