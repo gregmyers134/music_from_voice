@@ -332,9 +332,12 @@ matches the code. Nothing here changes a decision above.
   counts what it drops and the interface shows the count. The final sizes
   and rule are settled with the recorder.
 - **MIDI** is not started; `midir` is not yet a dependency.
-- **Still estimated, not measured**: the hardware's delay and the round trip
-  on the reference Mac. The window shows what is needed to measure them, and
-  `docs/manual-checks.md` says how.
+- **First figures from the reference Mac** (2026-12-05, in
+  `docs/manual-checks.md`): the system reports 6.0 ms and 5.0 ms of hardware
+  delay and the hand-over adds 2.9 ms, about 14 ms outside the engine, the
+  low end of section 5's estimate. The round trip itself is still an
+  estimate built from those figures; measuring it needs the loopback tool
+  listed in `TASKS.md`.
 
 ## 8. Risks and open points
 

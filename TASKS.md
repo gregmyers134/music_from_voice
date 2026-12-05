@@ -14,21 +14,20 @@ Finished tasks move to "Done" as `- [x] ~~Title~~ (date)`.
 | 1 | Requirements | Approved (merged 2026-12-05) | `docs/requirements.md` |
 | 2 | Spec | Approved (merged 2026-12-05, [pull request 3](https://github.com/gregmyers134/music_from_voice/pull/3)) | `docs/spec.md` |
 | 3 | Architecture | Approved (merged 2026-12-05, [pull request 6](https://github.com/gregmyers134/music_from_voice/pull/6)) | `docs/architecture.md`, `docs/adr/` |
-| 4 | Walking skeleton | In review | `crates/`, `.github/workflows/ci.yml` |
+| 4 | Walking skeleton | Approved (merged 2026-12-05, [pull request 7](https://github.com/gregmyers134/music_from_voice/pull/7)) | `crates/`, `.github/workflows/ci.yml` |
 | 5 | Milestones | Not started | - |
 
 Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Walking skeleton** - sing and hear a plain tone follow the pitch, with a file-driven test and CI on both platforms (`docs/architecture.md`, sections 7 and 7.1). Checkpoint, chosen by the owner on 2026-12-05. Built on branch `claude/walking-skeleton`; [pull request 7](https://github.com/gregmyers134/music_from_voice/pull/7), open for review. Not done until the owner has run it on the Mac (`docs/manual-checks.md`): a cloud session has no microphone.
+Nothing is active. The next task is phase 5, milestones; its autonomy mode is proposed in the latest handoff note and waits for the owner.
 
 ## Waiting On
 
 Things that need the owner.
 
-- [ ] **Run the walking skeleton on the Mac** - first run done by the owner on 2026-12-05: it built, started and followed the voice, and the first figures are in `docs/manual-checks.md`. The owner was humming one low note when the window alternated between F2 and F#2 (see "Someday"). Still to do: the rest of the checklist (steps 3 and 6 to 12), which informs later milestones and does not hold up the skeleton. Originally: `cargo run --release -p app`, then the checklist and the table of figures in `docs/manual-checks.md`. This is the "run and seen working" part of done that a cloud session cannot do, and it gives the first real figures for hardware delay and processor load.
-- [ ] **Review the walking skeleton's pull request** - Checkpoint: the session does not merge it.
+- [ ] **Finish the Mac checklist for the walking skeleton** - the first run was done on 2026-12-05 and its figures are in `docs/manual-checks.md`. Still unreported: steps 3 and 6 to 12 (silence, a scale, range, how the delay feels, other buffer sizes, unplugging a device, ten minutes without dropouts, the microphone-permission notice), and the exact Mac model. These inform the milestones; none holds up the next phase.
 - [ ] **Record test audio for the corpus** - include a low, quiet hum held for five seconds, like the one that flickered between F2 and F#2 on the first Mac run. Agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. The spec now depends on these for `PIT-3`, `TRG-6` and `TRG-7`. To be published in this repository.
 - [ ] **Add "require status checks" to the `main` protection rule** - proposed 2026-12-05, now that CI exists. In GitHub: Settings, Branches, edit the rule for `main`, tick "Require status checks to pass before merging", and add `checks`, `build and test (macos-latest)` and `build and test (windows-latest)`. Reason: without it a pull request can be merged while its tests are failing. CI's first full run passed on 2026-12-05 (pull request 7), so GitHub now offers the three checks by name.
 
@@ -50,6 +49,7 @@ until it is moved to "Active" as a task of its own.
 
 ## Done
 
+- [x] ~~Walking skeleton~~ (2026-12-05) - sing a note, see it and hear a plain tone follow it; the engine tested from files; CI on macOS, Windows and Linux. Two code reviews, 73 tests. Seen working on the owner's Mac. Checkpoint. [Pull request 7](https://github.com/gregmyers134/music_from_voice/pull/7), merged by the session at the owner's request.
 - [x] ~~Architecture: stack proposal, module outline, decision records~~ (2026-12-05) - Rust with `cpal`, `midir` and `egui`; an engine that touches no devices. Checkpoint. [Pull request 6](https://github.com/gregmyers134/music_from_voice/pull/6), merged by the session at the owner's request. The owner also confirmed macOS 15 on the reference Mac and allowed LAME for MP3 export (`LIC-1`).
 - [x] ~~Apply the measured changes to the spec~~ (2026-12-05) - spec section 9, M1 to M7, and assumption A21. Checkpoint. [Pull request 5](https://github.com/gregmyers134/music_from_voice/pull/5), merged by the session at the owner's request.
 - [x] ~~Measure the provisional numbers~~ (2026-12-05) - report in `docs/measurements.md`, [pull request 4](https://github.com/gregmyers134/music_from_voice/pull/4), merged by the session at the owner's request. Checkpoint. All seven proposals accepted by the owner.
@@ -71,11 +71,13 @@ is waiting on the owner.
 - **Found while running it:** a stream can stall without an error, so the window now says so; redrawing as fast as possible starved the audio on a machine with software graphics, so the window redraws about 60 times a second.
 - **Reviewed:** an independent code review of the branch found nine things, none in the engine's listening. All were dealt with on the branch before the owner's review. The two that mattered most were in the hand-over between the two streams: one oversized block from the system added delay for the rest of the session, and a very large block could leave the engine hearing nothing; each now has a test that failed first. Also fixed: the default buffer of 128 frames would have been refused on Windows (now a Mac-only default); macOS answers a missing microphone permission with silence, which the window now recognises; the round-trip estimate in `docs/manual-checks.md` counted the block sizes twice; a CI step could pass with nothing to report. One nit was left as it is on purpose: when the engine's event store is nearly full it may keep a note's end and drop the next note's start. Both are counted, and the rule is settled with the recorder (`docs/architecture.md`, 7.1).
 - **Reviewed again:** because the hand-over fix was new audio-thread code, a second independent review read it. It confirmed the fix and its tests and found two faults in the new trim, both reproduced by running: with different block sizes on the two streams a surplus could sit just under the trim's threshold for ever, and a trim that fell due while the microphone was late took the safety margin as well. Both are fixed, each with a test that failed first.
-- **CI:** all three jobs passed on the pull request's first full run and after the first round of review fixes.
+- **CI:** all three jobs passed on every commit of the pull request.
+- **Run on the Mac:** the owner built and ran it on the reference Mac (a MacBook Air with Apple silicon, EarPods for microphone and output). It followed the voice. First figures: 1.6% processor load, no dropouts, 6.0 ms and 5.0 ms of hardware delay, 2.9 ms added by the hand-over; about 14 ms outside the engine, the low end of the architecture's estimate. A low, quiet hum between two notes flickered between them, which is recorded under "Someday" with what is needed to find the cause.
+- **Merged:** the owner asked the session to merge pull request 7. Phase 4 is approved.
 - **Cloud environment:** the session saved a setup script on the cloud environment "music_from_voice" (the owner approved it) that installs the Linux packages for building, for seeing the window and for the virtual sound card. It has not yet been seen to work: it only runs when a new session starts. If a new session finds `libasound2-dev` missing, the script failed and the packages in `CLAUDE.md`, "Environment facts", need installing by hand.
-- **Next:** the owner's review and Mac run. Then phase 5, milestones: the spec's build order (section 10) turned into tasks.
+- **Next:** phase 5, milestones: the spec's build order (section 10) and the architecture's build steps turned into small tasks in this file. Proposed mode: Checkpoint, the recorded default for phase documents. The owner has not yet confirmed it; ask before starting.
 - **Waiting on the owner:** the items under "Waiting On".
-- **For a later session:** if the pull request is still open, watch it (`CLAUDE.md`, "Watching pull requests"). Cloud setup for building and for seeing the window is in `CLAUDE.md`, "Environment facts".
+- **For a later session:** no pull request is open. Cloud setup for building and for seeing the window is in `CLAUDE.md`, "Environment facts".
 
 ### 2026-12-05
 
