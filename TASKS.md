@@ -27,7 +27,8 @@ Status values: Not started, In progress, In review, Approved.
 
 Things that need the owner.
 
-- [ ] **Review the spec and answer its seven questions** - since 2026-12-05. The questions are in section 9 of `docs/spec.md`, each with a recommended answer. Merging pull request 3 approves the spec.
+- [ ] **Approve the spec by merging pull request 3** - since 2026-12-05. Its seven review questions were answered on 2026-12-05 (all recommendations accepted; the owner uses macOS) and are recorded in section 9 of `docs/spec.md`.
+- [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6): singing, humming, beatboxing, vowels and room noise, to be published in this repository. A recording list will come with the measurement experiments.
 - [ ] **Add "require status checks" to the `main` protection rule** - once CI exists (walking skeleton).
 
 ## Someday
@@ -51,8 +52,8 @@ is waiting on the owner.
 ### 2026-12-05
 
 - **Done:** The owner confirmed the three Actions settings and sent the product requirements. Recorded the requirements and wrote the spec (118 criteria, 21 of them provisional, 20 assumptions, 7 questions). An independent review found 15 defects, all fixed. Opened pull request 3 from `claude/spec`; pushing a second branch from a session works.
-- **Next:** After the spec is approved: if the owner agrees to question Q3, run short throwaway experiments to measure the provisional numbers; then the architecture phase (stack proposal, module outline, decision records), which recommends Hands-on because the stack is costly to reverse.
-- **Waiting on the owner:** review of pull requests 2 and 3, and the seven questions in the spec.
+- **Next:** After the spec is approved: run the short throwaway experiments the owner agreed to (spec section 9, Q3) to measure the provisional numbers, proposing an autonomy mode first; then the architecture phase (stack proposal, module outline, decision records), which recommends Hands-on because the stack is costly to reverse.
+- **Waiting on the owner:** review and merge of pull requests 2 and 3. The spec's seven questions are answered.
 ### 2026-12-04
 
 - **Done:** Checked the environment. Wrote the working agreement into `CLAUDE.md`, added this file and the ADR template; the owner merged it as pull request 1, which approves phase 0. The owner made the repository public, approved seven repository settings and applied them; four were confirmed by reading them back. The owner gave standing permission for task-named branches. Opened [pull request 2](https://github.com/gregmyers134/music_from_voice/pull/2) to bring `CLAUDE.md` and this file up to date with all of that.
