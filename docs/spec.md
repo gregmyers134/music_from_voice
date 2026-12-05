@@ -1,6 +1,8 @@
 # Spec: voice-controlled music studio
 
-- **Status:** Approved by the owner on 2026-12-05 (merge of pull request 3)
+- **Status:** Approved by the owner on 2026-12-05 (merge of pull request 3).
+  Amended the same day after the measurements; the changes are listed in
+  section 9, M1 to M7.
 - **Date:** 2026-12-05
 - **Source:** `docs/requirements.md`
 - **Phase:** 2 (spec). No stack, design or code is decided here.
@@ -25,7 +27,8 @@ instrumental track with only their voice and a microphone:
 - Each requirement is written so that it can be checked: by an automated test
   where possible, otherwise by a named manual check.
 - **[provisional]** marks a number that is a reasoned target but has not been
-  shown to be achievable. Section 9, Q3, says how they will be measured.
+  shown to be achievable. Section 9, Q3, says how they are measured. The
+  first measurements are in `docs/measurements.md`.
 - **[A*n*]** points to an assumption in section 8. An assumption is a default
   chosen where the requirements were silent. Each can be overturned in review.
 
@@ -65,6 +68,7 @@ What follows from this reading:
 | Cent | One hundredth of a semitone. Used for pitch accuracy. |
 | Trigger | A percussive vocal sound the user has trained, which fires a drum sound. |
 | Take | One recorded example of a sound, used for training. |
+| Deliberate singing | One clear note at a time, sung on "na" or "da" or hummed, in a stated key. What a person does when playing this application, as opposed to performing a song with words. |
 | Track | One layer in the recorder, with one instrument. |
 | Stem | The audio of one track on its own. |
 | Engine latency | Time from something happening in the microphone signal to the matching note or drum event, measured by feeding recorded audio through the engine. Excludes the sound card. |
@@ -98,8 +102,15 @@ What follows from this reading:
   events. It works across at least E2 to C6 (about 82 Hz to 1047 Hz). [A2]
 - `PIT-2` On the corpus's generated tones, the detected pitch is within ±10
   cents of the true pitch.
-- `PIT-3` On the corpus's sung recordings, at least 90% of notes are correct,
-  scored as in section 6 ("Scoring"). **[provisional]**
+- `PIT-3` On the corpus's recordings of deliberate singing, with the key and
+  scale set to each recording's stated key, the share of correct notes,
+  scored as in section 6 ("Scoring"), meets a target. The target is not set
+  yet: it is written into this criterion once those recordings exist and two
+  independent labellings of them have been scored against each other, because
+  the detector cannot be asked to agree with the labels more often than two
+  careful people do. Until then the figure is reported, not judged. The same
+  figure on expressive singing with words, scored with a chromatic scale, is
+  reported too, and never judged. **[provisional]**
 - `PIT-4` Notes with the right note name but the wrong octave are no more than
   1% of notes on the corpus. **[provisional]**
 - `PIT-5` Velocity follows loudness: the same tone at three rising levels gives
@@ -145,12 +156,13 @@ What follows from this reading:
 - `BND-4` Anchored: while the voice stays within ±30 cents of a scale note,
   the instrument sounds exactly in tune. When the voice slides two semitones
   over half a second, or sings vibrato of ±60 cents, the instrument's pitch
-  follows smoothly, within ±15 cents of the voice and without audible steps.
+  follows smoothly, within ±15 cents of the voice (allowing for delay as in
+  section 6, "Scoring") and without audible steps.
   A slide that comes to rest within ±30 cents of a scale note ends exactly in
   tune on that note. **[provisional]**
 - `BND-5` Continuous: the instrument's pitch matches the voice within ±10 cents
-  on generated glides and vibrato, the same accuracy as `PIT-2`.
-  **[provisional]**
+  on generated glides and vibrato, the same accuracy as `PIT-2`, allowing for
+  delay as in section 6 ("Scoring"). **[provisional]**
 - `BND-6` When a slide goes past the bend range, a new note starts and the bend
   returns to centre without a gap or a stuck note.
 - `BND-7` With bend on (Anchored or Continuous), an unbroken movement of the
@@ -175,17 +187,33 @@ What follows from this reading:
   not at the highest.
 - `TRG-5` Each slot has a velocity-sensitivity control. With it on, a louder
   hit gives a higher velocity; with it off, velocity is fixed.
-- `TRG-6` Accuracy: with 4 slots trained on 5 takes each, tested on at least 40
-  further takes per sound from the same person, microphone and session, at
-  least 90% are correct and no more than 5% are missed, scored as in section 6
-  ("Scoring"). **[provisional]**
+- `TRG-6` Accuracy: on each of the corpus's trigger sets (three or four
+  clearly different sounds from one person, recorded for this purpose), with
+  one slot per sound trained on 12 takes, tested on at least 40 further takes
+  per sound from the same person, microphone and session, at least 90% are
+  correct and no more than 5% are missed, scored as in section 6 ("Scoring").
+  The same figures with 5 training takes are reported, not judged.
+  **[provisional]**
 - `TRG-7` Two hits 85 ms apart are both detected (sixteenth notes at about 176
-  beats per minute). **[provisional]**
-- `TRG-8` Pitch and triggers can be active together. In 60 seconds of sung
-  melody, no more than 2 triggers fire by mistake. In 60 seconds of beatboxing,
-  no more than 2 pitched notes start by mistake. **[provisional]**
+  beats per minute), tested on corpus recordings made for this purpose.
+  **[provisional]**
+- `TRG-8` The engine listens for one thing at a time, decided by the
+  instrument the voice is playing. With a drum kit it listens for triggers
+  and starts no pitched notes; this includes slots set to send MIDI only
+  (`TRG-3`). With a melodic instrument it listens for pitch and fires no
+  triggers. So each recorder track holds either drums or pitched notes.
+  (Listening for both at once is out of scope; see section 7.)
 - `TRG-9` Training is deterministic: the same takes always produce the same
   behaviour on the same audio.
+- `TRG-10` A hit is heard at once and identified a moment later. A drum sound
+  starts on the engine's first guess at the slot, within the limit in
+  `LAT-1`. The guess may be corrected once, within the limit in `LAT-4`;
+  after that the slot does not change. A correction changes only which drum
+  plays, never whether the hit counts or how loud it is. When a guess is
+  corrected, the first sound stops and the right one plays, with no click.
+  The recorded part and the MIDI export hold one event per hit, placed at the
+  start of the sound (`REC-7`) and carrying the final slot. The MIDI output
+  sends one event per hit, when the slot is final. [A21]
 
 ### 5.6 Chords (CHD)
 
@@ -225,8 +253,10 @@ What follows from this reading:
   output range written high-to-low inverts the mapping. (Checked exactly.)
 - `MOD-4` Sources update at least 50 times per second, and changes are smoothed
   so that parameter movement makes no clicks or stepping sounds.
-- `MOD-5` On the corpus's sustained vowels, the matching vowel source is the
-  highest of the three for at least 85% of the time. **[provisional]**
+- `MOD-5` On the corpus's sustained vowels sung below 500 Hz, the matching
+  vowel source is the highest of the three for at least 85% of the time.
+  Above 500 Hz the figure is reported, not judged, because the voice itself
+  carries less of the vowel at high pitch. **[provisional]**
 - `MOD-6` A short optional vowel calibration lets the user record their own
   "ah", "ee" and "oo" to improve `MOD-5` for their voice. [A10]
 
@@ -262,7 +292,9 @@ What follows from this reading:
 - `MID-2` It carries notes, velocity, pitch bend, and the controllers from
   `MOD-2`. Channels are configurable for melody, bass, chords and triggers.
 - `MID-3` MIDI output can be used with the built-in sounds muted.
-- `MID-4` MIDI events leave within 2 ms of the matching internal event.
+- `MID-4` MIDI events leave within 2 ms of the matching internal event. For a
+  trigger that event is its slot becoming final (`TRG-10`), so a drum sent
+  over MIDI trails the built-in drum sound by up to the limit in `LAT-4`.
   **[provisional]**
 - `MID-5` Where the operating system does not let an application create such a
   port, the application sends to any existing MIDI output the user selects, and
@@ -275,7 +307,9 @@ What follows from this reading:
   bars; loop length of 1, 2, 4, 8 or 16 bars. The time signature is 4/4. [A13]
 - `REC-2` There are at least 4 tracks and up to 8. Each has a name, an
   instrument, volume, mute, solo and a record-arm switch. [A14]
-- `REC-3` A recorded track plays back what was heard when it was performed.
+- `REC-3` A recorded track plays back what was heard when it was performed
+  (for a trigger whose first guess was corrected, the corrected drum;
+  `TRG-10`).
   After recording, its timing can be re-quantized (`REC-6`), its instrument
   can be changed and the part plays on the new one, and it can be exported as
   MIDI (`EXP-4`). A track on the vocoder-style instrument also reproduces the
@@ -354,17 +388,21 @@ Latency decides whether this feels like an instrument. A detector has to hear
 roughly two cycles of a pitch before it can name it, and a low E takes 12 ms
 per cycle, so low notes cannot be as fast as high ones.
 
-- `LAT-1` Trigger: engine latency from the start of the sound to the drum event
-  is 10 ms or less at the median and 15 ms or less for 95% of hits.
-  **[provisional]**
+- `LAT-1` Trigger start: engine latency from the start of the sound to the
+  first drum event (`TRG-10`) is 10 ms or less at the median and 15 ms or
+  less for 95% of hits. **[provisional]**
 - `LAT-2` Pitched note: engine latency from the start of the note is 25 ms or
   less at the median for notes at 150 Hz and above, and 40 ms or less between
   82 Hz and 150 Hz. **[provisional]**
 - `LAT-3` Round trip on the reference machine (Q1) at a 128-sample buffer and
-  48 kHz: 25 ms or less for triggers, 45 ms or less for pitched notes at
-  150 Hz and above, 60 ms or less between 82 Hz and 150 Hz. Measured by
+  48 kHz: 25 ms or less for a trigger's first sound (`LAT-1`), 45 ms or less
+  for pitched notes at 150 Hz and above, 60 ms or less between 82 Hz and
+  150 Hz. Measured by
   loopback: a test sound is played into the input and the output is recorded
   beside it, so the gap can be read from the recording. **[provisional]**
+- `LAT-4` Trigger identification: engine latency from the start of the sound
+  to the slot being final (`TRG-10`) is 50 ms or less at the median and 80 ms
+  or less for 95% of hits. **[provisional]** [A21]
 
 ### Performance and reliability (PERF)
 
@@ -409,17 +447,35 @@ loudspeaker. This shapes what can be proven automatically.
 **Scoring.** How the accuracy figures are counted, so that two people get the
 same number from the same files:
 
-- Settings for `PIT-3` and `PIT-4`: chromatic scale, stickiness 50%, bend Off.
-- A corpus note is **correct** when one note of the labelled pitch starts
-  within 100 ms after the labelled start and no other note starts before the
-  labelled end. A wrong pitch, a missing note, or a note split in two all
-  count as incorrect.
-- A corpus trigger take is **correct** when the right slot fires once,
-  **missed** when nothing fires, and **wrong** in every other case (another
-  slot fires, or more than one fires). Missed and wrong takes together are
-  the errors, so `TRG-6` allows at most 10% errors, of which at most half may
-  be misses. Triggers firing when they should not are covered by `SET-4` and
-  `TRG-8`.
+- Settings for `PIT-3`: the recording's stated key and scale, stickiness 50%,
+  bend Off. For `PIT-4`: chromatic scale, stickiness 50%, bend Off.
+- Each labelled corpus note has a **window**. It opens 50 ms before the
+  labelled start, because a person placing labels by ear is not exact to the
+  millisecond. It closes at the labelled end, or 50 ms before the next
+  labelled start if that comes sooner, so that no moment belongs to two
+  notes. A note starting exactly when a window closes belongs to the next
+  window. Labelled notes that start less than 100 ms after the one before are
+  left out of the count. Notes that start outside every window are counted
+  and reported as extra notes.
+- A corpus note is **correct** when exactly one note starts in its window,
+  that note has the labelled pitch, and it starts no later than 100 ms after
+  the labelled start. A wrong pitch, a missing note, a late note, or a note
+  split in two all count as incorrect.
+- A corpus trigger take is **correct** when exactly one hit is detected and
+  its final slot (`TRG-10`) is the right one, **missed** when nothing is
+  detected, and **wrong** in every other case (the final slot is another
+  one, or more than one hit is detected). Missed and wrong takes together
+  are the errors, so `TRG-6` allows at most 10% errors, of which at most half
+  may be misses. The share of takes whose first guess was corrected is
+  reported beside it. Triggers firing when they should not are covered by
+  `SET-4`.
+- For `BND-4` and `BND-5`, the instrument's pitch at each moment is compared
+  with the voice's pitch a fixed time earlier. That time is the same for the
+  whole recording: whichever value from 0 to 25 ms gives the smallest error
+  on it. (Measured delays were 5 to 20 ms across the pitch range.) A detector
+  must hear a stretch of sound before it can name its pitch, so some delay is
+  unavoidable; `LAT-2` limits it at the start of a note, and this limits it
+  during one.
 
 ### Licensing (LIC)
 
@@ -434,6 +490,11 @@ task.
 
 - Plugin versions for other music software (VST, AU and similar).
 - Following more than one sung pitch at once.
+- Listening for pitch and triggers at the same moment, so that one voice can
+  sing and beatbox on the same track (`TRG-8`). Measured, each kind of
+  listening set off the other dozens of times a minute
+  (`docs/measurements.md`, 4.2). It can be raised again later as an optional
+  feature.
 - Making the voice itself sound like an instrument by transforming the audio.
   The application plays instruments from detected notes; it does not reshape
   the voice.
@@ -481,6 +542,7 @@ in review on 2026-12-05; any of them can still be reopened as its own task.
 | A18 | Minimum window size 1280 by 720. | Fits small laptops. |
 | A19 | macOS and Windows are the supported platforms. | "Cross-platform" was not defined; these are where desktop music software is used most. |
 | A20 | With bend on, an unbroken slide is a bend of the same note, not a new note. | Otherwise a slide would re-strike the instrument at every scale step, which defeats the purpose of bend. |
+| A21 | How "sound first, identify a moment later" works (`TRG-10`, `LAT-4`): the slot is final within 50 ms at the median and 80 ms for 95% of hits; a guess is corrected at most once; a correction changes the drum, never the loudness or whether the hit counts; recordings and MIDI export place the hit at the start of the sound with its final slot; the MIDI output sends each hit once, when its slot is final. | The owner chose the principle; these details make it checkable. Listening for 40 ms gave most of the accuracy that listening longer did, and the simple detector needed 5 ms at the median and 33 ms for the slowest 5% to notice a hit (`docs/measurements.md`, 4.2), which gives about 45 ms and 73 ms. A MIDI note already sent cannot be taken back, so a wrong first guess would reach other software as a wrong drum. Added on 2026-12-05 with M3 and accepted by the owner the same day. |
 
 ## 9. Decisions made in review
 
@@ -496,6 +558,25 @@ by accepting every recommendation, and said they use macOS.
 | Q5 | Who does live microphone testing? | The owner, on the reference machine (`TEST-4`). |
 | Q6 | Where do the test recordings come from? | The owner records singing, beatboxing and vowels, and agrees to their being published in this public repository. Generated signals, and openly licensed recordings where they exist, fill in around them. |
 | Q7 | Is anything in "Out of scope" needed in this version? | No. |
+
+### Changes after the measurements
+
+The experiments agreed in Q3 are reported in `docs/measurements.md`. That
+report proposed seven changes. The owner accepted all seven on 2026-12-05,
+choosing option (c) for the third.
+
+| # | Criteria | What changed | Why |
+| --- | --- | --- | --- |
+| M1 | `PIT-3`, scoring | Measured on deliberate singing with the key set, not on any sung recording with a chromatic scale. A note may start up to 50 ms before its label. The 90% target is withdrawn until two labellings of the corpus have been compared. | Two expert labellers agreed with each other on only 52% of notes in expressive singing, so 90% could not be reached. |
+| M2 | `BND-4`, `BND-5`, scoring | The instrument is compared with the voice up to 25 ms earlier. | A detector always trails the voice a little. Without the allowance, accurate tracking of vibrato read as an error of up to 38 cents. |
+| M3 | `LAT-1`, `LAT-4`, `TRG-10`, `MID-4`, `REC-3`, scoring, A21 | A drum sound starts on a first guess within 10 ms at the median; the choice of drum is final within 50 ms at the median and may be corrected once. Recordings keep the final drum at the time the sound started; the MIDI output waits for the final drum. | Speed and accuracy trade against each other: accuracy rose from 65% to 74% as listening time went from 5 ms to 40 ms. |
+| M4 | `TRG-6` | Three or four clearly different sounds, 12 takes each, on recordings made for the purpose. Was four sounds and 5 takes; the figure for 5 takes is still reported. | Dropping the most confusable sound added 4 to 11 points, and more takes added up to 5. |
+| M5 | `TRG-7` | Tested on recordings made for the purpose. | Public recordings had almost no hits that close together. |
+| M6 | `TRG-8`, section 7 | The engine listens for pitch or for triggers, according to the instrument being played, not both. Both at once moved to out of scope. | Each kind of listening set off the other 15 to 129 times a minute against a target of 2. |
+| M7 | `MOD-5` | The 85% target applies below 500 Hz; above that the figure is reported. | Vowels were told apart 90% of the time below 500 Hz and 53% above. |
+
+`PIT-4` was missed on expressive singing (2% to 3% against 1%) and is left
+unchanged until it has been measured on deliberate singing.
 
 ## 10. Proposed build order
 
@@ -518,7 +599,7 @@ ORG, PRIV, PLAT and LIC apply at every step.
 | Risk | What it would mean | How the spec handles it |
 | --- | --- | --- |
 | Real-time pitch detection is not fast or accurate enough | The core experience fails | Step 1 comes first; numbers are provisional; they are measured before designing (section 9, Q3) |
-| Triggers cannot be told apart from 3 to 5 takes | Beatboxing misfires | `TRG-2` allows up to 12 takes; `TRG-6` is provisional |
+| Triggers cannot be told apart well enough | Beatboxing misfires | The largest measured risk: a simple method reached 65% to 84% against 90%. `TRG-2` allows up to 12 takes; `TRG-10` lets the engine listen longer before it commits; `TRG-6` stays provisional and is measured on the owner's recordings |
 | Vowel detection varies too much between voices | Modulation is erratic | `MOD-6` calibration; placed late in the build order |
 | No microphone or loudspeaker in automated checks | Real-time behaviour could break unnoticed | `TEST-1` makes the engine runnable on files; `TEST-4` gives the owner a checklist |
 | Windows will not allow a MIDI port for other software | `MID-1` cannot be met there as written | `MID-5` fallback |
