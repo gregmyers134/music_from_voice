@@ -14,14 +14,14 @@ Finished tasks move to "Done" as `- [x] ~~Title~~ (date)`.
 | 1 | Requirements | Approved (merged 2026-12-05) | `docs/requirements.md` |
 | 2 | Spec | Approved (merged 2026-12-05, [pull request 3](https://github.com/gregmyers134/music_from_voice/pull/3)) | `docs/spec.md` |
 | 3 | Architecture | Approved (merged 2026-12-05, [pull request 6](https://github.com/gregmyers134/music_from_voice/pull/6)) | `docs/architecture.md`, `docs/adr/` |
-| 4 | Walking skeleton | Not started | - |
+| 4 | Walking skeleton | In progress | code, CI config |
 | 5 | Milestones | Not started | - |
 
 Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Walking skeleton** - sing and hear a plain tone follow the pitch, with a file-driven test and CI on both platforms (`docs/architecture.md`, section 7). Not started: the autonomy mode has been proposed to the owner (Checkpoint) and not yet chosen.
+- [ ] **Walking skeleton** - sing and hear a plain tone follow the pitch, with a file-driven test and CI on both platforms (`docs/architecture.md`, section 7). Checkpoint, chosen by the owner on 2026-12-05. In progress on branch `claude/walking-skeleton`; no pull request yet.
 
 ## Waiting On
 
