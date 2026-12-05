@@ -1,8 +1,8 @@
 # Spec: voice-controlled music studio
 
 - **Status:** Approved by the owner on 2026-12-05 (merge of pull request 3).
-  Amended the same day after the measurements; the changes are listed in
-  section 9, M1 to M7.
+  Amended the same day after the measurements and the architecture review;
+  the changes are listed in section 9.
 - **Date:** 2026-12-05
 - **Source:** `docs/requirements.md`
 - **Phase:** 2 (spec). No stack, design or code is decided here.
@@ -481,6 +481,10 @@ same number from the same files:
 
 - `LIC-1` The repository is under Apache 2.0. Every dependency and every
   bundled sound must have a licence that allows distributing it that way.
+  One exception is allowed: the LAME MP3 encoder, whose licence is the LGPL,
+  may be used for `EXP-3`. It is shipped as a separate library file beside
+  the application, not built into it, with its licence text and a pointer to
+  its source, so that a user can replace it as that licence requires.
 - `LIC-2` Each dependency's licence is recorded when the dependency is added.
 
 ## 7. Out of scope
@@ -577,6 +581,12 @@ choosing option (c) for the third.
 
 `PIT-4` was missed on expressive singing (2% to 3% against 1%) and is left
 unchanged until it has been measured on deliberate singing.
+
+### Changes after the architecture review
+
+| # | Criteria | What changed | Why |
+| --- | --- | --- | --- |
+| L1 | `LIC-1` | One exception: the LAME MP3 encoder (LGPL), shipped as a separate library file. Allowed by the owner on 2026-12-05. | Every MP3 encoder found is LGPL, and MP3 export was asked for by name (`docs/architecture.md`, section 9). |
 
 ## 10. Proposed build order
 

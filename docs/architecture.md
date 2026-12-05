@@ -1,14 +1,14 @@
 # Architecture
 
-- **Status:** Proposed. Waiting for the owner's approval (the merge of its pull
-  request). Nothing is scaffolded until then.
+- **Status:** Approved by the owner on 2026-12-05, who asked for its pull
+  request (6) to be merged. Scaffolding starts with the walking skeleton.
 - **Date:** 2026-12-05
 - **Phase:** 3 (architecture)
 - **Reads from:** `docs/spec.md` (what to build), `docs/measurements.md` (what
   the signal processing needs)
 - **Decision records:** `docs/adr/0001` to `0003`
 
-This document proposes the stack and the shape of the code. It answers the
+This document sets out the stack and the shape of the code. It answers the
 last line of the requirements: propose the stack, outline the modules, and ask
 for confirmation before scaffolding.
 
@@ -311,34 +311,32 @@ the dropout counter and load meter (`PERF-1`, `PERF-2`).
 | Low latency on Windows | `cpal` only offers Windows' standard shared audio mode, which adds more delay than macOS. The round-trip targets (`LAT-3`) are set only for the reference Mac. | Measure on a Windows machine once the skeleton runs. ADR 0001 gives the options if it is too slow; all of them stay inside `devices`. |
 | Two audio streams, not one | The microphone and loudspeaker run as separate streams that must be bridged, and separate devices drift apart (section 5). | Built and measured in the walking skeleton. |
 | A MIDI port on Windows | `midir` can create a MIDI port on macOS but not on Windows. | The spec already has a fallback (`MID-5`): on Windows the user selects an existing port. See ADR 0001. |
-| MP3 export and licences | Every MP3 encoder found is under the LGPL licence, which `LIC-1` does not allow as written. macOS has no built-in MP3 encoder; Windows has one. | Not needed until build step 6, and cheap to change, so it is an open decision for the owner (section 9), not a decision record. |
-| The reference Mac's system version | The current `cpal` needs macOS 14.2 or later. | The owner confirms. |
+| MP3 export and licences | Every MP3 encoder found is under the LGPL licence. | Decided (section 9): the owner allowed LAME as a stated exception to `LIC-1`, shipped as a separate library file. Built at step 6. |
+| The reference Mac's system version | The current `cpal` needs macOS 14.2 or later. | Settled: the owner's Mac runs macOS 15. |
 | `egui` looks plain by default | The interface must look designed (`UI-1`, `UI-7`). | It is fully themeable; the look is designed with the interface work. ADR 0002 says what switching would cost. |
 | Trigger accuracy | The largest measured risk in the product. | An architecture cannot fix it, only leave room: the classifier is replaceable (4.2) and `TRG-10` gives it longer to listen. |
 | Processor load | Nothing has measured how much work the engine does per block; the experiments ran offline. | The load meter (`PERF-2`) shows it from the walking skeleton on. ADR 0003 says what to do if it is too high. |
 | Rust is unfamiliar | The owner is learning; Rust has a steeper start than most languages. | The compiler's strictness is also what keeps short-lived sessions from leaving subtle bugs. Reasons are written down as the code is. |
 | Drum and instrument sounds | "Acoustic" drums are hard to generate convincingly, and samples need a licence (`SND-7`). | Start with generated sounds; look for public-domain samples when the kits are built (build step 2). |
 
-## 9. What the owner is asked to confirm
+## 9. What the owner confirmed
 
-Merging this pull request confirms:
+On 2026-12-05 the owner asked for this document's pull request to be merged,
+which confirms:
 
 1. Rust, with `cpal`, `midir` and `egui` (ADRs 0001 and 0002).
 2. The five-part shape and the audio-thread rule (ADR 0003).
 3. The walking skeleton proposed in section 7 as the next phase.
 
-After that, and not before, the walking skeleton scaffolds the workspace.
+The owner also answered the two open questions:
 
-Two questions do not block the merge but need an answer from the owner:
-
-- **Is the reference Mac on macOS 14.2 or later?**
-- **MP3 export (`EXP-3`), needed at build step 6.** Every MP3 encoder found is
-  LGPL-licensed. The options:
-  1. Allow one stated exception to `LIC-1`: use the LAME encoder as a
-     separate library file shipped beside the application. This is the use
-     the LGPL was written to permit, and the application's own code stays
-     Apache 2.0. Recommended, because MP3 was asked for by name.
-  2. Use each system's own encoder. Windows has one; macOS does not, so MP3
-     export would be Windows-only.
-  3. Replace MP3 with a format that has a permissively licensed encoder,
-     such as FLAC or Ogg Vorbis. This changes the requirements.
+- **The reference Mac runs macOS 15**, which meets the audio library's
+  minimum of 14.2.
+- **MP3 export (`EXP-3`) may use the LAME encoder.** Every MP3 encoder found
+  is LGPL-licensed, which `LIC-1` did not allow as written. The owner allowed
+  one stated exception: LAME is shipped as a separate library file beside the
+  application, with its licence text and a pointer to its source, so that it
+  can be replaced as the LGPL requires. The application's own code stays
+  Apache 2.0. The alternatives were MP3 on Windows only (macOS has no
+  built-in MP3 encoder) or replacing MP3 with another format. The spec
+  records the exception in `LIC-1`. The work itself belongs to build step 6.

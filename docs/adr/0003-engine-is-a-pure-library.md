@@ -1,8 +1,8 @@
 # 0003. The engine is a pure library with a strict audio-thread rule
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-05
-- **Decided by:** the owner, by merging the pull request that adds this record
+- **Decided by:** the owner, who asked for pull request 6 to be merged
 
 ## Context
 

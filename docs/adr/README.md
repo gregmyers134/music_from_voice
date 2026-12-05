@@ -24,6 +24,6 @@ decision, write a new record and mark the old one "Superseded by NNNN".
 
 | # | Title | Status | Date |
 | --- | --- | --- | --- |
-| [0001](0001-rust-with-cpal-and-midir.md) | Rust, with cpal for audio and midir for MIDI | Proposed | 2026-12-05 |
-| [0002](0002-egui-for-the-interface.md) | egui for the interface | Proposed | 2026-12-05 |
-| [0003](0003-engine-is-a-pure-library.md) | The engine is a pure library with a strict audio-thread rule | Proposed | 2026-12-05 |
+| [0001](0001-rust-with-cpal-and-midir.md) | Rust, with cpal for audio and midir for MIDI | Accepted | 2026-12-05 |
+| [0002](0002-egui-for-the-interface.md) | egui for the interface | Accepted | 2026-12-05 |
+| [0003](0003-engine-is-a-pure-library.md) | The engine is a pure library with a strict audio-thread rule | Accepted | 2026-12-05 |

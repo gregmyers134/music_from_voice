@@ -1,8 +1,8 @@
 # 0001. Rust, with cpal for audio and midir for MIDI
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-05
-- **Decided by:** the owner, by merging the pull request that adds this record
+- **Decided by:** the owner, who asked for pull request 6 to be merged
 
 ## Context
 
@@ -78,8 +78,8 @@ stronger and comes in one piece.
   third-party tool. This is the situation `MID-5` and assumption A12 already
   allow for: on Windows the application sends to a port the user selects, and
   the documentation explains the setup.
-- **macOS 14.2 or later.** The current `cpal` needs it. The owner should
-  confirm the reference Mac meets this.
+- **macOS 14.2 or later.** The current `cpal` needs it. The reference Mac
+  runs macOS 15.
 - Fewer finished audio components exist than in C++, so instruments, effects
   and the vocoder are written here. The spec expects that anyway (`SND-7`).
 
