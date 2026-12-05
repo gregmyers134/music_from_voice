@@ -27,7 +27,7 @@ Status values: Not started, In progress, In review, Approved.
 
 Things that need the owner.
 
-- [ ] **Confirm assumption A21 in the spec** - since 2026-12-05. Option (c) needed two details the proposal did not give: a trigger's drum is final within 50 ms, and the MIDI output sends a trigger once its drum is final, not on the first guess. Both are defaults chosen by the session.
+- [ ] **Confirm assumption A21 in the spec** - since 2026-12-05. Option (c) needed details the proposal did not give: how soon a trigger's drum is final (50 ms at the median, 80 ms for 95%), that a guess is corrected at most once, and that the MIDI output waits for the final drum. These are defaults chosen by the session.
 - [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. The spec now depends on these for `PIT-3`, `TRG-6` and `TRG-7`. To be published in this repository.
 - [ ] **Add "require status checks" to the `main` protection rule** - once CI exists (walking skeleton).
 
