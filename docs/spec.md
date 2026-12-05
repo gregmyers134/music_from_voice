@@ -1,6 +1,6 @@
 # Spec: voice-controlled music studio
 
-- **Status:** Draft, waiting for the owner's approval
+- **Status:** Draft, review questions answered, waiting for the owner's approval (the merge of its pull request)
 - **Date:** 2026-12-05
 - **Source:** `docs/requirements.md`
 - **Phase:** 2 (spec). No stack, design or code is decided here.
@@ -25,7 +25,7 @@ instrumental track with only their voice and a microphone:
 - Each requirement is written so that it can be checked: by an automated test
   where possible, otherwise by a named manual check.
 - **[provisional]** marks a number that is a reasoned target but has not been
-  shown to be achievable. See section 9, question Q3.
+  shown to be achievable. Section 9, Q3, says how they will be measured.
 - **[A*n*]** points to an assumption in section 8. An assumption is a default
   chosen where the requirements were silent. Each can be overturned in review.
 
@@ -54,8 +54,8 @@ What follows from this reading:
   presets. Nothing is taken from the reference product.
 - `ORG-2` The two bend modes named in the requirements are called **Anchored
   bend** and **Continuous bend** here.
-- `ORG-3` The product name is not yet chosen (Q2). Until it is, documents say
-  "the application".
+- `ORG-3` The product name is not yet chosen (section 9, Q2). Until it is,
+  documents say "the application".
 
 ## 4. Terms
 
@@ -456,7 +456,8 @@ task.
 
 ## 8. Assumptions
 
-Defaults chosen where the requirements did not say. Tell me any that are wrong.
+Defaults chosen where the requirements did not say. The owner accepted them
+in review on 2026-12-05; any of them can still be reopened as its own task.
 
 | ID | Assumption | Why this default |
 | --- | --- | --- |
@@ -481,20 +482,20 @@ Defaults chosen where the requirements did not say. Tell me any that are wrong.
 | A19 | macOS and Windows are the supported platforms. | "Cross-platform" was not defined; these are where desktop music software is used most. |
 | A20 | With bend on, an unbroken slide is a bend of the same note, not a new note. | Otherwise a slide would re-strike the instrument at every scale step, which defeats the purpose of bend. |
 
-## 9. Questions for the owner
+## 9. Decisions made in review
 
-Each has a recommended answer. If you agree with all of them, say so and they
-become part of the spec.
+These were open questions in the draft. The owner answered them on 2026-12-05
+by accepting every recommendation, and said they use macOS.
 
-| # | Question | Recommendation | Why it matters |
-| --- | --- | --- | --- |
-| Q1 | Which operating system and machine do you use? Is A19 right? | macOS and Windows; your machine is the "reference machine" for `LAT-3` and `PERF-1`. | Decides the platform targets and gives the latency numbers a real machine to be measured on. |
-| Q2 | Do you accept the reading in section 3 (original application, own names, look and sounds)? What should it be called? | Yes. A name can wait until the interface work. | Changes naming, design and where sounds come from. |
-| Q3 | Before the architecture phase, may I spend a short, fixed amount of time on throwaway experiments to measure whether the provisional numbers are reachable? | Yes: experiments on recorded audio only, reported as measurements, with the code kept out of the product. This covers the engine numbers; the four that need real hardware (`TEST-3`) are measured on your machine once the walking skeleton runs. | About a fifth of the criteria (21 of 118) rest on numbers nobody has measured. The architecture should be chosen knowing them. |
-| Q4 | Is the build order in section 10 right? | Yes. | Decides what you can use first. |
-| Q5 | Is it acceptable that live microphone testing is done by you (`TEST-4`)? | Yes; there is no alternative from a cloud session. | Sets what "seen working" means for real-time features. |
-| Q6 | Will you record the singing, beatboxing and vowel files for the test corpus, and may they be published in this public repository? | Yes, or I use generated signals plus openly licensed recordings where they exist. | Accuracy criteria need real voices, and anything committed here is public. |
-| Q7 | Is anything in "Out of scope" something you need in this version? | No. | Each item is substantial work. |
+| # | Question | Decision |
+| --- | --- | --- |
+| Q1 | Which platforms, and which machine is the reference? | macOS and Windows (A19 stands). The owner's Mac is the reference machine for `LAT-3`, `PERF-1`, `PERF-2` and `UI-5`. Its model and audio hardware are written down with the first measurements. |
+| Q2 | Is the reading in section 3 accepted, and what is the name? | Accepted: an original application with its own names, look and sounds. The name is chosen later, with the interface work. |
+| Q3 | May the provisional numbers be measured before the architecture phase? | Yes. A short, fixed-length set of throwaway experiments on recorded audio, reported as measurements, with the code kept out of the product. It covers the engine numbers; the four that need real hardware (`TEST-3`) are measured on the reference machine once the walking skeleton runs. |
+| Q4 | Is the build order in section 10 right? | Yes. |
+| Q5 | Who does live microphone testing? | The owner, on the reference machine (`TEST-4`). |
+| Q6 | Where do the test recordings come from? | The owner records singing, beatboxing and vowels, and agrees to their being published in this public repository. Generated signals, and openly licensed recordings where they exist, fill in around them. |
+| Q7 | Is anything in "Out of scope" needed in this version? | No. |
 
 ## 10. Proposed build order
 
@@ -516,7 +517,7 @@ ORG, PRIV, PLAT and LIC apply at every step.
 
 | Risk | What it would mean | How the spec handles it |
 | --- | --- | --- |
-| Real-time pitch detection is not fast or accurate enough | The core experience fails | Step 1 comes first; numbers are provisional; Q3 proposes measuring before designing |
+| Real-time pitch detection is not fast or accurate enough | The core experience fails | Step 1 comes first; numbers are provisional; they are measured before designing (section 9, Q3) |
 | Triggers cannot be told apart from 3 to 5 takes | Beatboxing misfires | `TRG-2` allows up to 12 takes; `TRG-6` is provisional |
 | Vowel detection varies too much between voices | Modulation is erratic | `MOD-6` calibration; placed late in the build order |
 | No microphone or loudspeaker in automated checks | Real-time behaviour could break unnoticed | `TEST-1` makes the engine runnable on files; `TEST-4` gives the owner a checklist |
