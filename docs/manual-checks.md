@@ -28,16 +28,29 @@ file is the written checklist. It grows as features are added.
 From the "Audio health" panel, at a 128-frame buffer, after a minute of
 singing. These replace the estimates in `docs/architecture.md`, section 5.
 
-| Figure | Value |
+| Figure | First run, 2026-12-05 |
 | --- | --- |
-| Mac model, and the microphone and output used | |
-| Sample rate | |
-| Microphone block / Output block | |
-| Processor load, average and worst (`PERF-2`) | |
-| Dropouts (late blocks, microphone gaps, reported by the system) | |
-| Microphone audio skipped | |
-| Delay added between microphone and output | |
-| Hardware delay, as the system reports it (microphone, output) | |
+| Mac model, and the microphone and output used | MacBook Air, Apple silicon (exact model not yet written down). EarPods for both microphone and output. |
+| Sample rate | 44,100 Hz |
+| Microphone block / Output block | 128 frames (2.9 ms) / 128 frames (2.9 ms) |
+| Processor load, average and worst (`PERF-2`) | 1.6% average, 3.5% at worst |
+| Dropouts (late blocks, microphone gaps, reported by the system) | 0 (0, 0, 0) |
+| Microphone audio skipped | 1 time to keep the delay short, 0 times for lack of room |
+| Delay added between microphone and output | 128 frames (2.9 ms) |
+| Hardware delay, as the system reports it (microphone, output) | 6.0 ms, 5.0 ms |
+
+These are from the owner's screenshot of the window after 169 notes. By the
+estimate below, everything except the engine comes to 13.9 ms (6.0 + 5.0 +
+2.9), at the low end of the 13 to 21 ms that `docs/architecture.md`, section
+5, allowed for. With the engine's own delay that is about 25 ms for a note at
+150 Hz and above (limit 45) and about 42 ms for a lower note (limit 60). It
+is an estimate from what the system reports, at 44.1 kHz where `LAT-3` names
+48 kHz, and not a loopback measurement.
+
+Still open from that run: the window showed the note alternating between F2
+and F#2 at about 90 Hz with a quiet input (-38 dB). Whether that was a low
+hummed note sitting between the two, or a background sound, is not yet known.
+Checklist steps 3 and 6 to 12 have not been reported.
 
 The round trip (`LAT-3`) is measured by loopback: a test sound played into
 the input and the output recorded beside it. The skeleton does not have that
