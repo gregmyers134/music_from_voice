@@ -29,11 +29,13 @@
 //!   The engine hears silence for the missing part, and the margin is built
 //!   up again before more is taken.
 //! - **A trim**, counted as a skip: for a whole second there has never been
-//!   less than twice the margin left waiting. The surplus is delay with no
-//!   purpose, so the oldest audio is thrown away to bring the least left
-//!   waiting back to one margin. This happens after a gap that was refilled
-//!   too generously, and whenever the microphone's clock runs a little
-//!   faster than the loudspeaker's.
+//!   less left waiting than a block of each stream together (which, when
+//!   the two use the same block size, is twice the margin). The surplus is
+//!   delay with no purpose, so the oldest audio is thrown away to bring the
+//!   least left waiting back to one margin. This happens after a gap that
+//!   was refilled too generously, and whenever the microphone's clock runs
+//!   a little faster than the loudspeaker's. A trim never takes the margin
+//!   itself, even if the microphone is late at that moment.
 //! - **A skip**: audio has suddenly piled up to four times the margin, as
 //!   after the loudspeaker thread was held up. The oldest is thrown away at
 //!   once rather than a second later.
@@ -68,10 +70,6 @@ const PIECE: usize = 1024;
 
 /// Audio piling up beyond this many times the safety margin is skipped.
 const SKIP_AT: usize = 4;
-
-/// When, for a whole second, the audio left waiting never falls below this
-/// many times the safety margin, the surplus is trimmed away.
-const TRIM_AT: usize = 2;
 
 /// The microphone thread's end: puts what it hears into the queue.
 pub struct MicrophoneFeed {
@@ -177,7 +175,12 @@ impl Driver {
 
         self.meters.note_output_block(frames);
         self.blocks.note(frames as u32, frames);
-        let margin = (self.blocks.largest() as usize).max(self.meters.recent_input_block());
+        let output_block = self.blocks.largest() as usize;
+        let input_block = self.meters.recent_input_block();
+        let margin = output_block.max(input_block);
+        // With less than a block of each stream left waiting, nothing is
+        // surplus: a normal start can leave anything up to that.
+        let trim_at = output_block + input_block;
         let mut waiting = self.microphone.slots();
 
         // The margin is built up once a block and the margin are waiting. A
@@ -194,10 +197,12 @@ impl Driver {
                 waiting - (frames + margin)
             } else {
                 // A standing surplus: bring the least left waiting back to
-                // the margin. Never more than is there beyond this block.
+                // the margin. The least is from earlier blocks, and the
+                // microphone may be late just now, so never take more than
+                // leaves this block and the margin.
                 match self.left_waiting.smallest() {
-                    Some(least) if least as usize >= TRIM_AT * margin => {
-                        (least as usize - margin).min(waiting.saturating_sub(frames))
+                    Some(least) if least as usize >= trim_at => {
+                        (least as usize - margin).min(waiting.saturating_sub(frames + margin))
                     }
                     _ => 0,
                 }
@@ -458,6 +463,79 @@ mod tests {
         let seen = controls.meters.snapshot();
         assert_eq!(seen.waiting_frames, 480, "back to one block");
         assert_eq!((seen.input_gaps, seen.input_skips), (1, 1));
+    }
+
+    /// The same with streams whose blocks differ in size, as when the system
+    /// chooses them: afterwards no more is left waiting than before.
+    #[test]
+    fn one_oversized_request_does_not_add_delay_when_block_sizes_differ() {
+        for (input_block, output_block) in [(480, 128), (128, 480), (441, 512)] {
+            let (mut feed, mut driver, controls) = link(RATE).unwrap();
+            let second = vec![0.0; RATE as usize];
+            // The least left waiting after any block, over a second.
+            let least_over_a_second = |feed: &mut MicrophoneFeed, driver: &mut Driver| {
+                let mut least = u32::MAX;
+                for block in second.chunks(input_block * output_block) {
+                    run(feed, driver, block, input_block, output_block);
+                    least = least.min(controls.meters.snapshot().waiting_frames);
+                }
+                least
+            };
+            least_over_a_second(&mut feed, &mut driver);
+            let before = least_over_a_second(&mut feed, &mut driver);
+
+            driver.render(1_056, |_| {});
+            for _ in 0..5 {
+                least_over_a_second(&mut feed, &mut driver);
+            }
+            let after = least_over_a_second(&mut feed, &mut driver);
+            let margin = input_block.max(output_block) as u32;
+            assert!(
+                after <= before.max(margin),
+                "microphone blocks of {input_block}, loudspeaker blocks of {output_block}: \
+                 {before} frames were left waiting at least before, {after} after"
+            );
+        }
+    }
+
+    /// A trim removes the surplus, never the margin itself: if it falls due
+    /// at a moment when the microphone happens to be late, one margin is
+    /// still left waiting afterwards.
+    #[test]
+    fn a_trim_leaves_the_safety_margin_even_when_the_microphone_is_late() {
+        // An oversized request, then a steady flow, in which the microphone
+        // is late for the block numbered `late_at`. Returns the number of
+        // the block at which the surplus was trimmed, and the least left
+        // waiting from that block on.
+        let trimmed_at = |late_at: Option<usize>| {
+            let (mut feed, mut driver, controls) = link(RATE).unwrap();
+            run(&mut feed, &mut driver, &vec![0.0; RATE as usize], 480, 480);
+            driver.render(1_056, |_| {});
+            let mut trimmed = None;
+            let mut least = u32::MAX;
+            for block in 0..500 {
+                let deliver = |feed: &mut MicrophoneFeed| feed.push(std::iter::repeat_n(0.0, 480));
+                if late_at != Some(block) {
+                    deliver(&mut feed);
+                }
+                driver.render(480, |_| {});
+                let seen = controls.meters.snapshot();
+                if seen.input_skips > 0 {
+                    trimmed.get_or_insert(block);
+                    least = least.min(seen.waiting_frames);
+                }
+                if late_at == Some(block) {
+                    deliver(&mut feed);
+                }
+            }
+            assert_eq!(controls.meters.snapshot().input_gaps, 1);
+            (trimmed.expect("the surplus was never trimmed"), least)
+        };
+
+        let (block, least) = trimmed_at(None);
+        assert_eq!(least, 480);
+        let (_, least_when_late) = trimmed_at(Some(block));
+        assert_eq!(least_when_late, 480, "the trim took the margin as well");
     }
 
     /// A microphone whose clock runs a little fast delivers slightly more
