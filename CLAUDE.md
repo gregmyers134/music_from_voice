@@ -101,11 +101,16 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 ## Git
 
 - One branch and one pull request per task.
+- Standing permission from the owner (2026-12-04): a session may create and
+  push task-named branches without asking each time. Name them
+  `claude/<short-task-name>`, for example `claude/spec`, and start each from
+  the latest `main`. This permission covers task branches only, never `main`.
 - Small commits. The message says why the change was made, not only what changed.
 - Nothing goes directly to `main`. Everything arrives through a pull request.
-- `main` has no branch protection yet (see "Environment facts"), so this rule
-  is held by discipline, not by GitHub. Do not push to `main` even though it
-  would succeed.
+- `main` is protected: GitHub refuses direct pushes, force pushes and
+  deletion, for administrators too. Pull requests are squash-merged, so the
+  pull request title and description become the commit on `main`; write them
+  to explain why, like a commit message.
 
 ## Repository settings
 
@@ -114,9 +119,12 @@ changes whenever they would help, and the owner reviews them.
 
 - Propose, do not apply. Give the setting, where it lives, and the reason.
 - List open proposals in `TASKS.md` under "Waiting On" so they are not lost.
-- Apply a setting only after the owner has approved that specific change.
-  Actions settings cannot be changed from a cloud session at all (see
-  "Environment facts"); the owner applies those.
+- A cloud session cannot apply settings: the session's proxy refuses every
+  write to repository settings, branch protection and Actions settings
+  (tried on 2026-12-04, HTTP 403 from the proxy, not from GitHub). The owner
+  applies approved changes in the GitHub settings pages. A session can then
+  confirm merge options, security features and branch protection by reading
+  them back; Actions settings cannot be read either.
 
 ## Quality
 
@@ -179,11 +187,15 @@ Checked on 2026-12-04. Check again if something fails; these change.
 
 Checked on 2026-12-04.
 
-- The repository is public (changed by the owner on 2026-12-04), so branch
-  protection is available. None is configured yet; turning it on is a
-  repository setting and the owner's call.
-- All three merge methods are enabled. Merged branches are not deleted
-  automatically.
+- The repository is public (changed by the owner on 2026-12-04).
+- Read back from the API on 2026-12-04, after the owner applied them:
+  - `main` has classic branch protection: pull request required with 0
+    approvals, administrators included, force pushes and deletion blocked.
+    No required status checks yet; add them once CI exists.
+  - Squash merge is the only merge method. Head branches are deleted
+    automatically after merge.
+  - Secret scanning and push protection are both enabled, so GitHub refuses
+    a push that contains a recognised key or token.
 - There is no CI yet. It is created in the walking skeleton.
 - GitHub Actions, read-only, from a cloud session: listing workflows, runs,
   artifacts and a commit's check runs works (`gh run list`, `gh api
@@ -191,8 +203,16 @@ Checked on 2026-12-04.
   settings, secrets, variables, caches and runners, so those can only be
   seen or changed by the owner in the repository's settings page. The GitHub
   connector has no Actions tools.
-- GitHub Actions is enabled with "Allow all actions and reusable workflows";
-  "Require actions to be pinned to a full-length commit SHA" is off. Confirmed
-  from the owner's screenshot of the settings page on 2026-12-04.
-- Cloud sessions are given one branch to work on and may not push to others
-  without the owner's permission. In practice: one task per session, or ask.
+- GitHub Actions settings, confirmed from the owner's screenshot of the
+  settings page on 2026-12-05:
+  - Actions is enabled, with "Allow all actions and reusable workflows".
+  - Actions must be pinned to a full-length commit SHA. A workflow that refers
+    to an action by tag or branch will be refused, so write `uses:` lines with
+    the SHA and note the version in a comment.
+  - Workflows from all external contributors need approval before they run.
+  - The default workflow token is read-only, and Actions may not create or
+    approve pull requests. A workflow that needs more must ask for it in its
+    own `permissions:` block.
+- Cloud sessions are given one branch to work on. The owner has given
+  standing permission for further task-named branches (see "Git"). Pushing a
+  second branch (`claude/spec`) from a session worked on 2026-12-05.
