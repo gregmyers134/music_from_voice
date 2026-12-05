@@ -21,13 +21,14 @@ Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Measure the provisional numbers** - short throwaway experiments on recorded audio, agreed in spec section 9, Q3. Checkpoint (chosen by the owner 2026-12-05). Output is a report, `docs/measurements.md`; the experiment code stays on an unmerged branch. Branch `claude/measure-provisional`.
+- [ ] **Measure the provisional numbers** - short throwaway experiments on recorded audio, agreed in spec section 9, Q3. Checkpoint (chosen by the owner 2026-12-05). The report is `docs/measurements.md`; the experiment code stays on the unmerged branch `claude/measure-provisional-code`. In review.
 
 ## Waiting On
 
 Things that need the owner.
 
-- [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6): singing, humming, beatboxing, vowels and room noise, to be published in this repository. A recording list will come with the measurement experiments.
+- [ ] **Decide the seven proposed spec changes** - since 2026-12-05. They are in section 5 of `docs/measurements.md`. Proposals 3 (trigger speed against accuracy) and 6 (one kind of listening per track) change what the product does; the rest change how success is measured. The architecture phase waits for these.
+- [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. To be published in this repository.
 - [ ] **Add "require status checks" to the `main` protection rule** - once CI exists (walking skeleton).
 
 ## Someday
@@ -35,6 +36,7 @@ Things that need the owner.
 Ideas, refactors and follow-ups noticed along the way. Nothing here is done
 until it is moved to "Active" as a task of its own.
 
+- [ ] **A tuning-reference setting** - singers in the measurement data sat a median of 20 cents from standard tuning (`docs/measurements.md`, 4.1). Noticed 2026-12-05.
 - [ ] **Fix the typo in the README** - "instrutents" should be "instruments". Noticed 2026-12-04.
 
 ## Done
@@ -51,9 +53,10 @@ is waiting on the owner.
 
 ### 2026-12-05
 
-- **Done:** The owner confirmed the three Actions settings and sent the product requirements. Recorded the requirements and wrote the spec (118 criteria, 21 of them provisional, 20 assumptions, 7 questions). An independent review found 15 defects, all fixed. Opened pull request 3 from `claude/spec`; pushing a second branch from a session works.
-- **Next:** After the spec is approved: run the short throwaway experiments the owner agreed to (spec section 9, Q3) to measure the provisional numbers, proposing an autonomy mode first; then the architecture phase (stack proposal, module outline, decision records), which recommends Hands-on because the stack is costly to reverse.
-- **Waiting on the owner:** nothing blocking. The owner merged pull requests 2 and 3, which approves the spec, and chose Checkpoint for the measurement task.
+- **Done:** The owner sent the requirements; the spec was written, reviewed and approved (pull request 3). The owner confirmed the three Actions settings and chose Checkpoint for measuring the spec's provisional numbers. Ran throwaway experiments on openly licensed recordings and wrote `docs/measurements.md`: pitch targets look reachable, three criteria need rewording, and trigger accuracy and singing-plus-beatboxing together are at real risk.
+- **Next:** Once the owner has decided the seven proposals, update the spec in its own small pull request, then start the architecture phase (stack proposal, module outline, decision records). Recommend Hands-on for it, because the stack is costly to reverse.
+- **Waiting on the owner:** review of the measurement pull request, the seven proposals, and the test recordings.
+- **Keep:** the branch `claude/measure-provisional-code` holds the experiment code and raw results. Do not merge it and do not delete it.
 
 ### 2026-12-04
 

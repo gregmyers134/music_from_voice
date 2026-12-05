@@ -17,6 +17,10 @@ become a chord, and the layers are recorded, saved and exported.
 - `docs/requirements.md` holds the owner's requirements as given.
 - `docs/spec.md` is the approved spec: numbered, checkable criteria. Refer to
   its IDs (for example `PIT-3`) in tasks, tests and pull requests.
+- `docs/measurements.md` reports which of the spec's provisional numbers were
+  measured and how they came out. Read it before designing anything that
+  detects pitch, triggers or vowels. Its code lives on the unmerged branch
+  `claude/measure-provisional-code`; do not merge or delete that branch.
 - It is an original application, not a copy of any existing product (spec
   section 3). Do not reuse another product's names, look, sounds or text.
 - Supported platforms are macOS and Windows; the owner's Mac is the reference
