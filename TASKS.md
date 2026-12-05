@@ -27,7 +27,6 @@ Status values: Not started, In progress, In review, Approved.
 
 Things that need the owner.
 
-- [ ] **Confirm assumption A21 in the spec** - since 2026-12-05. Option (c) needed details the proposal did not give: how soon a trigger's drum is final (50 ms at the median, 80 ms for 95%), that a guess is corrected at most once, and that the MIDI output waits for the final drum. These are defaults chosen by the session.
 - [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. The spec now depends on these for `PIT-3`, `TRG-6` and `TRG-7`. To be published in this repository.
 - [ ] **Add "require status checks" to the `main` protection rule** - once CI exists (walking skeleton).
 
@@ -57,7 +56,7 @@ is waiting on the owner.
 - **Done:** The owner sent the requirements; the spec was written, reviewed and approved (pull request 3). The owner confirmed the three Actions settings and chose Checkpoint for measuring the spec's provisional numbers. Ran throwaway experiments on openly licensed recordings and wrote `docs/measurements.md`: pitch targets look reachable on clean tones, three criteria need rewording, and trigger accuracy and singing-plus-beatboxing together are at real risk. An independent review found the first draft scored too generously; the scoring was corrected and everything re-run before the pull request. Two standing rules from the owner were recorded in `CLAUDE.md`: watch every pull request a session opens, and use the most efficient model that does the job.
 - **Then:** The owner accepted all seven proposals, with option (c) for the third. They were written into the spec (section 9, M1 to M7) on `claude/spec-measured-changes`, which is stacked on the measurement branch because pull request 4 was still open at the time.
 - **Next:** After pull request 4 and the spec-change pull request are merged, start the architecture phase (stack proposal, module outline, decision records). Recommend Hands-on for it, because the stack is costly to reverse.
-- **Waiting on the owner:** merging pull request 4 (it showed as open when the owner reported it merged), review of the spec-change pull request including assumption A21, and the test recordings.
+- **Waiting on the owner:** pull requests 4 and 5 both still showed as open on GitHub after the owner reported them merged, twice; nothing reached `main`. Assumption A21 was accepted by the owner. The test recordings are still to come.
 - **Keep:** the branch `claude/measure-provisional-code` holds the experiment code and raw results. Do not merge it and do not delete it.
 
 ### 2026-12-04
