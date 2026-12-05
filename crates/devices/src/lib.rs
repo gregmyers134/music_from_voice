@@ -12,6 +12,7 @@
 pub mod audio;
 pub mod bridge;
 pub mod meters;
+mod recent;
 
 pub use audio::{AudioError, DeviceInfo, Request, Session, SessionInfo};
 pub use bridge::Controls;

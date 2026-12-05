@@ -45,6 +45,7 @@ pub struct Meters {
     // The hand-over between the two streams.
     waiting_frames: AtomicU32,
     input_blocks: AtomicU64,
+    recent_input_block: AtomicU32,
     largest_input_block: AtomicU32,
     largest_output_block: AtomicU32,
 
@@ -88,7 +89,8 @@ pub struct Snapshot {
     /// Microphone audio waiting to be used after the latest block, in frames.
     /// This is the delay the hand-over between the two streams adds.
     pub waiting_frames: u32,
-    /// The largest block each stream has delivered or asked for, in frames.
+    /// The largest block each stream has ever delivered or asked for, in
+    /// frames.
     pub largest_input_block: u32,
     pub largest_output_block: u32,
     /// The delays the system reports for the microphone and loudspeaker
@@ -127,6 +129,7 @@ impl Meters {
             system_dropouts: AtomicU64::new(0),
             waiting_frames: AtomicU32::new(0),
             input_blocks: AtomicU64::new(0),
+            recent_input_block: AtomicU32::new(0),
             largest_input_block: AtomicU32::new(0),
             largest_output_block: AtomicU32::new(0),
             input_delay_micros: AtomicU32::new(UNKNOWN),
@@ -231,9 +234,11 @@ impl Meters {
         self.events_lost.store(lost, Relaxed);
     }
 
-    /// Notes a block the microphone delivered, and its size.
-    pub(crate) fn note_input_block(&self, frames: usize) {
+    /// Notes a block of `frames` frames the microphone delivered, and the
+    /// largest block it has delivered recently.
+    pub(crate) fn note_input_block(&self, frames: usize, recent_largest: u32) {
         self.input_blocks.fetch_add(1, Relaxed);
+        self.recent_input_block.store(recent_largest, Relaxed);
         self.largest_input_block.fetch_max(frames as u32, Relaxed);
     }
 
@@ -242,10 +247,10 @@ impl Meters {
         self.largest_output_block.fetch_max(frames as u32, Relaxed);
     }
 
-    pub(crate) fn largest_block(&self) -> usize {
-        self.largest_input_block
-            .load(Relaxed)
-            .max(self.largest_output_block.load(Relaxed)) as usize
+    /// The largest block the microphone has delivered recently, in frames.
+    /// The loudspeaker thread reads this to size its safety margin.
+    pub(crate) fn recent_input_block(&self) -> usize {
+        self.recent_input_block.load(Relaxed) as usize
     }
 
     pub(crate) fn set_input_delay(&self, delay: Duration) {
@@ -320,13 +325,13 @@ mod tests {
     }
 
     #[test]
-    fn the_largest_block_of_either_stream_is_remembered() {
+    fn the_block_sizes_of_each_stream_are_remembered() {
         let meters = Meters::new();
-        meters.note_input_block(128);
-        meters.note_input_block(64);
+        meters.note_input_block(128, 128);
+        meters.note_input_block(64, 128);
         meters.note_output_block(512);
         meters.note_output_block(256);
-        assert_eq!(meters.largest_block(), 512);
+        assert_eq!(meters.recent_input_block(), 128);
         let seen = meters.snapshot();
         assert_eq!(
             (seen.largest_input_block, seen.largest_output_block),

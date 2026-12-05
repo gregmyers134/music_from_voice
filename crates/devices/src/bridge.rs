@@ -19,19 +19,27 @@
 //!
 //! The two threads are called at slightly uneven moments, so the driver
 //! keeps a safety margin of microphone audio waiting in the queue: one block,
-//! where a block is the largest either stream has used. That margin is delay
-//! the player hears, which is why it is no larger. Three things can go wrong
-//! and each is counted in the [`Meters`]:
+//! where a block is the largest either stream has used in the last second or
+//! two. That margin is delay the player hears, which is why it is no larger,
+//! and why a single odd, oversized block is forgotten rather than widening
+//! the margin for good. Four things can happen and each is counted in the
+//! [`Meters`]:
 //!
 //! - **A gap**: the loudspeaker needs audio the microphone has not delivered.
 //!   The engine hears silence for the missing part, and the margin is built
 //!   up again before more is taken.
-//! - **A skip**: audio has piled up to four times the margin, which happens
-//!   when the microphone's clock runs faster than the loudspeaker's. The
-//!   oldest is thrown away, because playing it all would add delay for good.
+//! - **A trim**, counted as a skip: for a whole second there has never been
+//!   less than twice the margin left waiting. The surplus is delay with no
+//!   purpose, so the oldest audio is thrown away to bring the least left
+//!   waiting back to one margin. This happens after a gap that was refilled
+//!   too generously, and whenever the microphone's clock runs a little
+//!   faster than the loudspeaker's.
+//! - **A skip**: audio has suddenly piled up to four times the margin, as
+//!   after the loudspeaker thread was held up. The oldest is thrown away at
+//!   once rather than a second later.
 //! - **An overflow**: the queue itself is full. The newest audio is dropped.
 //!
-//! Gaps and skips are a crude answer to two devices that keep slightly
+//! Gaps, trims and skips are a crude answer to two devices that keep slightly
 //! different time. The proper answer, stretching the input by a tiny amount,
 //! is listed in `TASKS.md`.
 
@@ -41,6 +49,7 @@ use engine::{Command, Engine, EngineError, Event};
 use rtrb::{Consumer, Producer, RingBuffer};
 
 use crate::meters::Meters;
+use crate::recent::Recent;
 
 /// The microphone queue holds this much audio. Far more than is ever kept
 /// waiting; the room is there so that a stall on the loudspeaker side does
@@ -60,10 +69,16 @@ const PIECE: usize = 1024;
 /// Audio piling up beyond this many times the safety margin is skipped.
 const SKIP_AT: usize = 4;
 
+/// When, for a whole second, the audio left waiting never falls below this
+/// many times the safety margin, the surplus is trimmed away.
+const TRIM_AT: usize = 2;
+
 /// The microphone thread's end: puts what it hears into the queue.
 pub struct MicrophoneFeed {
     queue: Producer<f32>,
     meters: Arc<Meters>,
+    /// The sizes of the blocks the microphone has delivered lately.
+    blocks: Recent,
 }
 
 /// The loudspeaker thread's end: runs the engine.
@@ -78,6 +93,12 @@ pub struct Driver {
     /// True while the safety margin is being built up, at the start and
     /// after a gap. The engine hears silence meanwhile.
     filling: bool,
+    /// How many frames the microphone queue holds.
+    queue_frames: usize,
+    /// The sizes of the blocks the loudspeaker has asked for lately.
+    blocks: Recent,
+    /// How much audio has been left waiting after each block lately.
+    left_waiting: Recent,
 }
 
 /// The interface's end.
@@ -100,10 +121,14 @@ pub fn link(sample_rate: u32) -> Result<(MicrophoneFeed, Driver, Controls), Engi
     let (commands_in, commands_out) = RingBuffer::new(COMMAND_CAPACITY);
     let (events_in, events_out) = RingBuffer::new(EVENT_CAPACITY);
     let meters = Arc::new(Meters::new());
+    // "Lately" is the last one to two seconds (`Recent` explains why it is
+    // not exact).
+    let lately = sample_rate as usize;
     Ok((
         MicrophoneFeed {
             queue: microphone_in,
             meters: Arc::clone(&meters),
+            blocks: Recent::new(lately),
         },
         Driver {
             engine,
@@ -114,6 +139,9 @@ pub fn link(sample_rate: u32) -> Result<(MicrophoneFeed, Driver, Controls), Engi
             heard: vec![0.0; PIECE].into_boxed_slice(),
             played: vec![0.0; PIECE].into_boxed_slice(),
             filling: true,
+            queue_frames,
+            blocks: Recent::new(lately),
+            left_waiting: Recent::new(lately),
         },
         Controls {
             commands: commands_in,
@@ -127,7 +155,8 @@ impl MicrophoneFeed {
     /// Takes one block from the microphone: one sample for each frame.
     pub fn push(&mut self, frames: impl ExactSizeIterator<Item = f32>) {
         let offered = frames.len();
-        self.meters.note_input_block(offered);
+        self.blocks.note(offered as u32, offered);
+        self.meters.note_input_block(offered, self.blocks.largest());
         let room = self.queue.slots().min(offered);
         if room < offered {
             self.meters.count_input_overflow();
@@ -147,21 +176,39 @@ impl Driver {
         }
 
         self.meters.note_output_block(frames);
-        let margin = self.meters.largest_block();
+        self.blocks.note(frames as u32, frames);
+        let margin = (self.blocks.largest() as usize).max(self.meters.recent_input_block());
         let mut waiting = self.microphone.slots();
 
-        if self.filling && waiting >= frames + margin {
+        // The margin is built up once a block and the margin are waiting. A
+        // block so large that the queue cannot hold that much starts when
+        // the queue is full instead, or it would wait for ever.
+        if self.filling && waiting >= (frames + margin).min(self.queue_frames) {
             self.filling = false;
+            self.left_waiting.forget();
         }
         let mut from_microphone = 0;
         if !self.filling {
-            if waiting > frames + SKIP_AT * margin {
-                let excess = waiting - (frames + margin);
-                if let Ok(oldest) = self.microphone.read_chunk(excess) {
-                    oldest.commit_all();
-                    waiting -= excess;
-                    self.meters.count_input_skip();
+            let surplus = if waiting > frames + SKIP_AT * margin {
+                // A sudden pile-up: keep one block and the margin.
+                waiting - (frames + margin)
+            } else {
+                // A standing surplus: bring the least left waiting back to
+                // the margin. Never more than is there beyond this block.
+                match self.left_waiting.smallest() {
+                    Some(least) if least as usize >= TRIM_AT * margin => {
+                        (least as usize - margin).min(waiting.saturating_sub(frames))
+                    }
+                    _ => 0,
                 }
+            };
+            if surplus > 0
+                && let Ok(oldest) = self.microphone.read_chunk(surplus)
+            {
+                oldest.commit_all();
+                waiting -= surplus;
+                self.meters.count_input_skip();
+                self.left_waiting.forget();
             }
             if waiting < frames {
                 self.meters.count_input_gap();
@@ -196,7 +243,11 @@ impl Driver {
         self.engine.take_events(|event| events.push(event).is_ok());
         self.meters.set_reading(self.engine.reading());
         self.meters.set_events_lost(self.engine.events_lost());
-        self.meters.set_waiting_frames(self.microphone.slots());
+        let left_waiting = self.microphone.slots();
+        self.meters.set_waiting_frames(left_waiting);
+        if !self.filling {
+            self.left_waiting.note(left_waiting as u32, frames);
+        }
     }
 }
 
@@ -378,6 +429,95 @@ mod tests {
         let seen = controls.meters.snapshot();
         assert_eq!(seen.input_skips, 1);
         assert_eq!(seen.waiting_frames, 128, "back to the safety margin");
+    }
+
+    /// Some systems now and then ask for one block far larger than the rest.
+    /// It causes a gap, and the margin is rebuilt with that large block in
+    /// mind, but the extra delay must not stay for good.
+    #[test]
+    fn one_oversized_request_does_not_add_delay_for_good() {
+        let (mut feed, mut driver, controls) = link(RATE).unwrap();
+        let second = vec![0.0; RATE as usize];
+        run(&mut feed, &mut driver, &second, 480, 480);
+        assert_eq!(controls.meters.snapshot().waiting_frames, 480);
+
+        driver.render(1_056, |_| {});
+        run(&mut feed, &mut driver, &second[..480 * 20], 480, 480);
+        let seen = controls.meters.snapshot();
+        assert_eq!(seen.input_gaps, 1);
+        assert!(
+            seen.waiting_frames > 2 * 480,
+            "the margin is rebuilt generously at first"
+        );
+
+        // A few seconds later the large block is forgotten and the surplus
+        // has been trimmed away, once.
+        for _ in 0..4 {
+            run(&mut feed, &mut driver, &second, 480, 480);
+        }
+        let seen = controls.meters.snapshot();
+        assert_eq!(seen.waiting_frames, 480, "back to one block");
+        assert_eq!((seen.input_gaps, seen.input_skips), (1, 1));
+    }
+
+    /// A microphone whose clock runs a little fast delivers slightly more
+    /// than the loudspeaker uses. The surplus is trimmed a block at a time,
+    /// so the delay stays near the margin and nothing is ever missing.
+    #[test]
+    fn a_microphone_that_runs_slightly_fast_is_trimmed_little_by_little() {
+        let (mut feed, mut driver, controls) = link(RATE).unwrap();
+        let mut most_left_waiting = 0;
+        // Twenty seconds, with one block in every hundred delivered twice:
+        // a clock 1% fast, far worse than any real device.
+        for block in 0..2_000 {
+            feed.push(std::iter::repeat_n(0.0, 480));
+            if block % 100 == 99 {
+                feed.push(std::iter::repeat_n(0.0, 480));
+            }
+            driver.render(480, |_| {});
+            most_left_waiting = most_left_waiting.max(controls.meters.snapshot().waiting_frames);
+        }
+        let seen = controls.meters.snapshot();
+        assert_eq!(seen.input_gaps, 0);
+        assert!(seen.input_skips >= 8, "{} trims", seen.input_skips);
+        assert!(
+            most_left_waiting <= 4 * 480,
+            "{most_left_waiting} frames were left waiting at worst"
+        );
+    }
+
+    /// A steady flow is left alone: nothing is trimmed however long it runs.
+    #[test]
+    fn a_steady_flow_is_never_trimmed() {
+        for (input_block, output_block) in [(128, 128), (480, 128), (128, 480), (441, 512)] {
+            let (mut feed, mut driver, controls) = link(RATE).unwrap();
+            let audio = vec![0.0; 10 * RATE as usize];
+            run(&mut feed, &mut driver, &audio, input_block, output_block);
+            let seen = controls.meters.snapshot();
+            assert_eq!(
+                (seen.input_gaps, seen.input_skips, seen.input_overflows),
+                (0, 0, 0),
+                "microphone blocks of {input_block}, loudspeaker blocks of {output_block}"
+            );
+        }
+    }
+
+    /// A block so large that the queue cannot hold a block and the margin
+    /// together must still get through, not leave the engine deaf.
+    #[test]
+    fn blocks_too_large_for_the_margin_still_reach_the_engine() {
+        let (mut feed, mut driver, mut controls) = link(RATE).unwrap();
+        // The queue holds 24,000 frames; a block and the margin would be
+        // 24,576.
+        let mut audio = tone(440.0, RATE, 2.0);
+        audio.extend(silence(RATE, 1.0));
+        run(&mut feed, &mut driver, &audio, 12_288, 12_288);
+        assert!(
+            events(&mut controls)
+                .iter()
+                .any(|event| matches!(event, Event::NoteOn { note: 69, .. })),
+            "the engine never heard the microphone"
+        );
     }
 
     #[test]
