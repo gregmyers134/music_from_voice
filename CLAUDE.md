@@ -205,6 +205,19 @@ End each task with three things:
 2. How it was verified (what was run, and what was seen).
 3. What needs the owner's decision.
 
+## Model choice
+
+Standing rule from the owner (2026-12-05): for each task, use the most
+efficient model that can do it with no negative impact on the project
+compared with a stronger model.
+
+- Pick the model for each subagent on that basis, rather than letting every
+  subagent inherit the main session's model.
+- Keep a small edit in the main session when briefing a subagent would cost
+  more than the edit itself.
+- When unsure whether a lighter model is good enough, choose the stronger
+  one. A wrong result costs more than the saving.
+
 ## Tools available
 
 Checked on 2026-12-04. Check again if something fails; these change.
