@@ -14,29 +14,39 @@ Finished tasks move to "Done" as `- [x] ~~Title~~ (date)`.
 | 1 | Requirements | Approved (merged 2026-12-05) | `docs/requirements.md` |
 | 2 | Spec | Approved (merged 2026-12-05, [pull request 3](https://github.com/gregmyers134/music_from_voice/pull/3)) | `docs/spec.md` |
 | 3 | Architecture | Approved (merged 2026-12-05, [pull request 6](https://github.com/gregmyers134/music_from_voice/pull/6)) | `docs/architecture.md`, `docs/adr/` |
-| 4 | Walking skeleton | Not started | - |
+| 4 | Walking skeleton | In review | `crates/`, `.github/workflows/ci.yml` |
 | 5 | Milestones | Not started | - |
 
 Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Walking skeleton** - sing and hear a plain tone follow the pitch, with a file-driven test and CI on both platforms (`docs/architecture.md`, section 7). Not started: the autonomy mode has been proposed to the owner (Checkpoint) and not yet chosen.
+- [ ] **Walking skeleton** - sing and hear a plain tone follow the pitch, with a file-driven test and CI on both platforms (`docs/architecture.md`, sections 7 and 7.1). Checkpoint, chosen by the owner on 2026-12-05. Built on branch `claude/walking-skeleton`; [pull request 7](https://github.com/gregmyers134/music_from_voice/pull/7), open for review. Not done until the owner has run it on the Mac (`docs/manual-checks.md`): a cloud session has no microphone.
 
 ## Waiting On
 
 Things that need the owner.
 
-- [ ] **Record test audio for the corpus** - agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. The spec now depends on these for `PIT-3`, `TRG-6` and `TRG-7`. To be published in this repository.
-- [ ] **Add "require status checks" to the `main` protection rule** - once CI exists (walking skeleton).
+- [ ] **Run the walking skeleton on the Mac** - first run done by the owner on 2026-12-05: it built, started and followed the voice, and the first figures are in `docs/manual-checks.md`. The owner was humming one low note when the window alternated between F2 and F#2 (see "Someday"). Still to do: the rest of the checklist (steps 3 and 6 to 12), which informs later milestones and does not hold up the skeleton. Originally: `cargo run --release -p app`, then the checklist and the table of figures in `docs/manual-checks.md`. This is the "run and seen working" part of done that a cloud session cannot do, and it gives the first real figures for hardware delay and processor load.
+- [ ] **Review the walking skeleton's pull request** - Checkpoint: the session does not merge it.
+- [ ] **Record test audio for the corpus** - include a low, quiet hum held for five seconds, like the one that flickered between F2 and F#2 on the first Mac run. Agreed 2026-12-05 (spec section 9, Q6). What to record is in section 7 of `docs/measurements.md`; about 15 minutes. The spec now depends on these for `PIT-3`, `TRG-6` and `TRG-7`. To be published in this repository.
+- [ ] **Add "require status checks" to the `main` protection rule** - proposed 2026-12-05, now that CI exists. In GitHub: Settings, Branches, edit the rule for `main`, tick "Require status checks to pass before merging", and add `checks`, `build and test (macos-latest)` and `build and test (windows-latest)`. Reason: without it a pull request can be merged while its tests are failing. CI's first full run passed on 2026-12-05 (pull request 7), so GitHub now offers the three checks by name.
 
 ## Someday
 
 Ideas, refactors and follow-ups noticed along the way. Nothing here is done
 until it is moved to "Active" as a task of its own.
 
+- [ ] **A low, quiet held note flickers between two neighbouring notes** - seen on the owner's Mac on 2026-12-05: one hummed note at about 90 Hz, between F2 and F#2, at -38 dB, was reported as F2 and F#2 in turn. Belongs with the note-making milestone (scale and stickiness, `KEY` and `STK`). First find the cause from a recording run through the harness: either the pitch crosses the boundary, which stickiness and a scale address, or the note ends on a brief loss of pitch and restarts on the other side, which they do not, because a restarted note has no memory of the one before. A fix starts with a test built from that recording.
+- [ ] **A loopback tool for the round trip** - `LAT-3` is measured by playing a test sound into the input and recording the output beside it. The skeleton shows the parts of the delay but cannot measure the whole. Noticed 2026-12-05.
+- [ ] **Two devices that keep different time** - the hand-over drops or pads audio when the microphone and loudspeaker drift apart, and refuses devices at different sample rates (`crates/devices/src/bridge.rs`, `audio.rs`). The proper answer is to stretch the input slightly. A Mac's built-in microphone and loudspeaker are separate devices, so the owner's figures for "microphone gaps" and "audio skipped" will show how much this matters. Noticed 2026-12-05.
+- [ ] **Restart a stalled stream by itself** - the window says when a stream has stopped being called and asks the user to press Stop and Start. Seen on a virtual sound card after a dropout; not known to happen on macOS. Noticed 2026-12-05.
+- [ ] **Audio thread priority on Windows** - `cpal`'s `realtime` feature raises it, and brings a library whose licence needs checking first (`docs/dependencies.md`). Decide when Windows latency is measured. Noticed 2026-12-05.
+- [ ] **Gather third-party licence notices into the application** - needed before any build is given to someone else (`docs/dependencies.md`). Belongs with packaging. Noticed 2026-12-05.
+- [ ] **Package as a macOS application** - a proper application bundle asks for microphone access under its own name. Today the request is made in the name of the program it was started from, such as Terminal. Noticed 2026-12-05.
+- [ ] **Choose which microphone channel to hear** - the skeleton hears the first channel only, which is wrong for an audio interface with the microphone in input 2. Belongs with `SET-1`. Noticed 2026-12-05.
+- [ ] **Faster pitch following, only if the load meter asks for it** - the engine uses about 1.6% of one core on the cloud machine, nearly all of it in one loop (`squared_difference` in `crates/engine/src/pitch.rs`). A method based on the Fourier transform would be several times faster. Not needed now. Noticed 2026-12-05.
 - [ ] **A tuning-reference setting** - singers in the measurement data sat a median of 20 cents from standard tuning (`docs/measurements.md`, 4.1). Noticed 2026-12-05.
-- [ ] **Fix the typo in the README** - "instrutents" should be "instruments". Noticed 2026-12-04.
 
 ## Done
 
@@ -52,6 +62,20 @@ until it is moved to "Active" as a task of its own.
 
 Newest first. One note per working session: what was done, what is next, what
 is waiting on the owner.
+
+### 2026-12-05, walking skeleton
+
+- **Done:** The owner chose Checkpoint. Built the Rust workspace on `claude/walking-skeleton`: `engine` (pitch follower and note decisions ported from the measured baselines, a plain tone), `harness` (the engine on WAV files), `devices` (the hand-over between microphone and loudspeaker, dropout counter, load meter, and the glue to `cpal`), `app` (the window), `test_support` (generated signals and the audio-thread guard), CI on macOS, Windows and Linux, and `cargo deny` for licences. The README was rewritten, which also removed its typo.
+- **Verified here:** all tests, the linter and the licence check pass on Linux, and the code type-checks for macOS and Windows. The harness was run on a real singing recording. The window was opened on a virtual screen. The whole application was run against a virtual sound card with a test melody fed to its microphone: it showed the four notes and played tones measured at 440.0, 523.3, 329.6 and 110.1 Hz.
+- **Not verified:** anything on a real Mac or Windows machine: real microphone, CoreAudio, the latency it gives, how it feels. That is the owner's check (`docs/manual-checks.md`).
+- **Found while running it:** a stream can stall without an error, so the window now says so; redrawing as fast as possible starved the audio on a machine with software graphics, so the window redraws about 60 times a second.
+- **Reviewed:** an independent code review of the branch found nine things, none in the engine's listening. All were dealt with on the branch before the owner's review. The two that mattered most were in the hand-over between the two streams: one oversized block from the system added delay for the rest of the session, and a very large block could leave the engine hearing nothing; each now has a test that failed first. Also fixed: the default buffer of 128 frames would have been refused on Windows (now a Mac-only default); macOS answers a missing microphone permission with silence, which the window now recognises; the round-trip estimate in `docs/manual-checks.md` counted the block sizes twice; a CI step could pass with nothing to report. One nit was left as it is on purpose: when the engine's event store is nearly full it may keep a note's end and drop the next note's start. Both are counted, and the rule is settled with the recorder (`docs/architecture.md`, 7.1).
+- **Reviewed again:** because the hand-over fix was new audio-thread code, a second independent review read it. It confirmed the fix and its tests and found two faults in the new trim, both reproduced by running: with different block sizes on the two streams a surplus could sit just under the trim's threshold for ever, and a trim that fell due while the microphone was late took the safety margin as well. Both are fixed, each with a test that failed first.
+- **CI:** all three jobs passed on the pull request's first full run and after the first round of review fixes.
+- **Cloud environment:** the session saved a setup script on the cloud environment "music_from_voice" (the owner approved it) that installs the Linux packages for building, for seeing the window and for the virtual sound card. It has not yet been seen to work: it only runs when a new session starts. If a new session finds `libasound2-dev` missing, the script failed and the packages in `CLAUDE.md`, "Environment facts", need installing by hand.
+- **Next:** the owner's review and Mac run. Then phase 5, milestones: the spec's build order (section 10) turned into tasks.
+- **Waiting on the owner:** the items under "Waiting On".
+- **For a later session:** if the pull request is still open, watch it (`CLAUDE.md`, "Watching pull requests"). Cloud setup for building and for seeing the window is in `CLAUDE.md`, "Environment facts".
 
 ### 2026-12-05
 

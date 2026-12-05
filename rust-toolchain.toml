@@ -1,0 +1,6 @@
+# The compiler version every session, CI job and developer machine builds with.
+# Pinned so that a new compiler release cannot change results or lints between
+# two runs of the same commit. Raise it deliberately, in its own pull request.
+[toolchain]
+channel = "1.97.0"
+components = ["rustfmt", "clippy"]

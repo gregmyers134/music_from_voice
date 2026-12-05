@@ -1,0 +1,13 @@
+[package]
+name = "test_support"
+description = "Shared by the tests of the other crates. Never part of the application."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

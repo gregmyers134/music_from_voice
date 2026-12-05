@@ -28,24 +28,31 @@ become a chord, and the layers are recorded, saved and exported.
   tested by the owner and the engine must be testable on recorded files.
 - `docs/architecture.md` is the approved architecture: the stack and the
   shape of the code, with decision records 0001 to 0003 in `docs/adr/`. Read
-  it before writing any code. No code exists yet.
+  it before writing any code. Its section 7.1 says what has been built.
+- The audio-thread rule (ADR 0003) applies to `crates/engine` and to
+  `crates/devices/src/bridge.rs` and the stream callbacks in
+  `crates/devices/src/audio.rs`: no asking for memory, no locks, no files or
+  printing. Tests guard part of it; check the rest in every review.
+- `docs/dependencies.md` records each direct dependency, its reason and its
+  licence. `docs/manual-checks.md` is the owner's checklist for what only a
+  real machine can show.
 
 **Current phase:** see the "Phase tracker" at the top of `TASKS.md`.
 
-## Not yet decided
+## Stack and commands
 
-Fill these in as the phases produce them. Do not guess or pre-empt them.
+Filled in as the phases produced them. Keep it current when a command changes.
 
 | Item | Status |
 | --- | --- |
 | Stack (language, frameworks, runtime) | Decided 2026-12-05: Rust, with `cpal`, `midir` and `egui` (ADRs 0001 and 0002) |
-| Install / setup command | _TBD_ |
-| Build command | _TBD_ |
-| Run command | _TBD_ |
-| Test command | _TBD_ |
-| Lint / format command | _TBD_ |
-| CI (what runs, where) | _TBD: set up in the walking skeleton_ |
-| Directory layout | Decided in `docs/architecture.md`, section 4.1 (five parts). Created in the walking skeleton; only `docs/` exists so far |
+| Install / setup command | Install Rust with rustup; `rust-toolchain.toml` pins the compiler (1.97.0) and rustup fetches it on first use. On Linux, `apt-get install -y libasound2-dev` before building `devices` or `app` |
+| Build command | `cargo build --workspace` |
+| Run command | `cargo run --release -p app` (the window); `cargo run --release -p harness -- file.wav` (the engine on a file) |
+| Test command | `cargo test --workspace`; add `-p engine -- --nocapture` to see the measured figures |
+| Lint / format command | `cargo clippy --workspace --all-targets -- -D warnings`; `cargo fmt --all`; `cargo deny check` for licences and advisories |
+| CI (what runs, where) | `.github/workflows/ci.yml`, on every pull request and push to `main`: format, licences and engine tests on Linux; lint and all tests on macOS and Windows |
+| Directory layout | `crates/engine`, `crates/devices`, `crates/app`, `crates/harness`, and `crates/test_support` for tests. `storage` is created when saving is built (`docs/architecture.md`, 4.1 and 7.1) |
 
 ## Phases
 
@@ -98,6 +105,7 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 | Phase documents (the spec) | Checkpoint | 2026-12-05 | Applied as the docs default; the owner reviewed and merged without objecting |
 | Throwaway measurement experiments (report merged, code not) | Checkpoint | 2026-12-05 | Picked by the owner from a proposal |
 | Architecture (stack proposal, module outline, decision records) | Checkpoint | 2026-12-05 | Picked by the owner; Hands-on was recommended. The pull request is the owner's confirmation before any scaffolding |
+| Walking skeleton (first code, build setup and CI) | Checkpoint | 2026-12-05 | Picked by the owner from a proposal |
 
 ## Decisions
 
@@ -247,7 +255,25 @@ Checked on 2026-12-04.
     automatically after merge.
   - Secret scanning and push protection are both enabled, so GitHub refuses
     a push that contains a recognised key or token.
-- There is no CI yet. It is created in the walking skeleton.
+- CI exists since the walking skeleton (2026-12-05). It runs only on pull
+  requests and on `main`, so a branch shows no results until its pull request
+  is open. The check names are `checks`, `build and test (macos-latest)` and
+  `build and test (windows-latest)`.
+- A cloud session can build and test everything on Linux once
+  `libasound2-dev` is installed. It can also see the window: run the
+  application under `xvfb-run` (with `mesa-vulkan-drivers` and `libegl1`
+  installed) and capture the screen. It can even run live audio against a
+  virtual sound card (PulseAudio with two null sinks and the ALSA plugin),
+  which is how the skeleton was seen working on 2026-12-05. That path is
+  Linux's, not macOS's, and its timing is poor, so it shows that the parts
+  connect, not how they perform.
+- The cloud environment "music_from_voice" has a setup script, saved on
+  2026-12-05 with the owner's approval, that installs those Linux packages
+  when a session starts (`libasound2-dev`, `mesa-vulkan-drivers`, `libegl1`,
+  `libxkbcommon-x11-0`, `xdotool`, `pulseaudio`, `pulseaudio-utils`,
+  `libasound2-plugins`). Not yet seen to work: the first new session should
+  check that `cargo build --workspace` succeeds without installing anything,
+  then correct this note either way.
 - GitHub Actions, read-only, from a cloud session: listing workflows, runs,
   artifacts and a commit's check runs works (`gh run list`, `gh api
   repos/{owner}/{repo}/actions/runs`). The session's proxy blocks Actions

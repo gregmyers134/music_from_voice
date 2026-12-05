@@ -1,7 +1,8 @@
 # Architecture
 
 - **Status:** Approved by the owner on 2026-12-05, who asked for its pull
-  request (6) to be merged. Scaffolding starts with the walking skeleton.
+  request (6) to be merged. The walking skeleton has been built to it;
+  section 7.1 says what exists.
 - **Date:** 2026-12-05
 - **Phase:** 3 (architecture)
 - **Reads from:** `docs/spec.md` (what to build), `docs/measurements.md` (what
@@ -302,6 +303,38 @@ rule, a corpus test and CI on both platforms, with almost no features. It also
 settles the three things this document could only estimate: the hand-over
 between the input and output streams, the hardware's own delay (`LAT-3`), and
 the dropout counter and load meter (`PERF-1`, `PERF-2`).
+
+### 7.1 What the walking skeleton built
+
+Written when the skeleton was built (2026-12-05), so that this document
+matches the code. Nothing here changes a decision above.
+
+- **Four of the five parts exist**: `engine`, `devices`, `app` and `harness`,
+  under `crates/`. `storage` does not exist yet, because nothing is saved or
+  exported yet. Until it does, the `harness` reads WAV files itself.
+- **A sixth crate, `test_support`**, is shared by the tests of the others. It
+  holds generated signals and the guard for the audio-thread rule (4.3). It
+  is never part of the application.
+- **Fixed inner blocks** (4.2) are realised by the engine counting samples: it
+  takes a reading of the voice every 2.9 ms whatever block it is handed. A
+  test requires identical output for blocks of 1 to 4,096 samples.
+- **The hand-over** between the microphone's stream and the loudspeaker's
+  (section 5) keeps one block waiting as a safety margin, where a block is
+  the largest either stream has used in the last second or two, and counts
+  gaps, skips and overflows. Two devices that keep different time are
+  handled crudely: a surplus that stays for a second is trimmed away, and a
+  shortfall is padded with silence. Stretching the input instead is still
+  to do, and so is running the two at different sample rates.
+- **Events carry a time in samples**, not yet in musical time. Musical time
+  arrives with the transport and recorder (build step 3).
+- **"Must arrive" messages** (4.3): the engine keeps events the interface has
+  not collected and offers them again. If even its own store fills, it
+  counts what it drops and the interface shows the count. The final sizes
+  and rule are settled with the recorder.
+- **MIDI** is not started; `midir` is not yet a dependency.
+- **Still estimated, not measured**: the hardware's delay and the round trip
+  on the reference Mac. The window shows what is needed to measure them, and
+  `docs/manual-checks.md` says how.
 
 ## 8. Risks and open points
 
