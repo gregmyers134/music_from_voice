@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/engine",
+    "crates/app",
     "crates/devices",
     "crates/harness",
     "crates/test_support",
@@ -30,6 +31,14 @@ cpal = "=0.18.2"
 # memory, for carrying audio and messages to and from the audio thread
 # (ADR 0003). MIT OR Apache-2.0.
 rtrb = "=0.4.1"
+
+# The window: egui drawn through eframe (ADR 0002). MIT OR Apache-2.0.
+eframe = { version = "=0.38.0", default-features = false, features = [
+    "accesskit",     # lets screen readers see the interface
+    "default_fonts", # the fonts egui ships with
+    "wgpu",          # draws with Metal on macOS and DirectX on Windows
+    "x11",           # only so the window can be opened on Linux while developing
+] }
 
 # Reads WAV files for the harness. Apache-2.0.
 hound = "=3.5.1"
