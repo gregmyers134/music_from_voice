@@ -319,10 +319,12 @@ matches the code. Nothing here changes a decision above.
   takes a reading of the voice every 2.9 ms whatever block it is handed. A
   test requires identical output for blocks of 1 to 4,096 samples.
 - **The hand-over** between the microphone's stream and the loudspeaker's
-  (section 5) keeps one block waiting as a safety margin and counts gaps,
-  skips and overflows. Two devices that keep different time are handled
-  crudely, by dropping or padding audio; stretching the input instead is
-  still to do, and so is running the two at different sample rates.
+  (section 5) keeps one block waiting as a safety margin, where a block is
+  the largest either stream has used in the last second or two, and counts
+  gaps, skips and overflows. Two devices that keep different time are
+  handled crudely: a surplus that stays for a second is trimmed away, and a
+  shortfall is padded with silence. Stretching the input instead is still
+  to do, and so is running the two at different sample rates.
 - **Events carry a time in samples**, not yet in musical time. Musical time
   arrives with the transport and recorder (build step 3).
 - **"Must arrive" messages** (4.3): the engine keeps events the interface has

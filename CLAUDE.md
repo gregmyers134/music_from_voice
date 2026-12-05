@@ -267,6 +267,13 @@ Checked on 2026-12-04.
   which is how the skeleton was seen working on 2026-12-05. That path is
   Linux's, not macOS's, and its timing is poor, so it shows that the parts
   connect, not how they perform.
+- The cloud environment "music_from_voice" has a setup script, saved on
+  2026-12-05 with the owner's approval, that installs those Linux packages
+  when a session starts (`libasound2-dev`, `mesa-vulkan-drivers`, `libegl1`,
+  `libxkbcommon-x11-0`, `xdotool`, `pulseaudio`, `pulseaudio-utils`,
+  `libasound2-plugins`). Not yet seen to work: the first new session should
+  check that `cargo build --workspace` succeeds without installing anything,
+  then correct this note either way.
 - GitHub Actions, read-only, from a cloud session: listing workflows, runs,
   artifacts and a commit's check runs works (`gh run list`, `gh api
   repos/{owner}/{repo}/actions/runs`). The session's proxy blocks Actions

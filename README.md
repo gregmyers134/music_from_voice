@@ -28,9 +28,14 @@ The first build takes a few minutes. Then:
    started it from (Terminal, for example) may use the microphone. Allow it.
 3. Sing or hum a steady note. The note's name appears and you hear the tone.
 
-If nothing is heard, the window says what it knows: a stalled microphone
-usually means the system has not allowed microphone access (System Settings,
-Privacy & Security, Microphone).
+If nothing is heard, the window says what it knows. "The microphone is
+delivering complete silence" usually means macOS has not allowed microphone
+access: it reports no error, it just hands over silence. Allow it in System
+Settings, Privacy & Security, Microphone, then press Stop and Start.
+
+On Windows, leave Buffer at "Let the system choose": the usual Windows audio
+mode offers one size only. The application has not yet been run on a real
+Windows machine, only built and tested there by CI.
 
 The "Audio health" panel shows the figures that can only be measured on a
 real machine. [docs/manual-checks.md](docs/manual-checks.md) says what to
@@ -59,7 +64,9 @@ processor time the engine needed.
 | Format the code | `cargo fmt --all` |
 | Check dependency licences | `cargo deny check` (install once with `cargo install cargo-deny --locked`) |
 
-CI runs all of these on every pull request, on macOS, Windows and Linux.
+CI runs these on every pull request: the lint and all the tests on macOS and
+Windows, and the formatting check, the licence check and the engine's tests
+on Linux.
 
 On Linux, which is used for development but not supported for users, building
 the application needs the ALSA headers (`libasound2-dev` on Debian and
