@@ -47,10 +47,16 @@ estimate below, everything except the engine comes to 13.9 ms (6.0 + 5.0 +
 is an estimate from what the system reports, at 44.1 kHz where `LAT-3` names
 48 kHz, and not a loopback measurement.
 
-Still open from that run: the window showed the note alternating between F2
-and F#2 at about 90 Hz with a quiet input (-38 dB). Whether that was a low
-hummed note sitting between the two, or a background sound, is not yet known.
-Checklist steps 3 and 6 to 12 have not been reported.
+Seen in that run: while the owner hummed one low note, the window showed the
+note alternating between F2 and F#2. The pitch was about 90 Hz, almost
+exactly between the two, and the input was quiet (-38 dB, 8 dB above the
+Sensitivity setting). The skeleton has no scale to snap to and no stickiness
+control (`SCL`, `STK`), which are the spec's answer to a voice that sits
+between two notes, so this was expected in kind; `docs/measurements.md` saw
+the same on real singing. Which of two causes it was (the pitch drifting
+across the boundary, or the note ending and starting again on the other
+side) needs a recording to tell. It is listed in `TASKS.md`. Checklist steps
+3 and 6 to 12 have not been reported.
 
 The round trip (`LAT-3`) is measured by loopback: a test sound played into
 the input and the output recorded beside it. The skeleton does not have that
