@@ -1,0 +1,61 @@
+# Rules for `cargo deny check`, which CI runs on every pull request.
+# It checks every dependency, direct or pulled in by another, for:
+#   - its licence (spec LIC-1: everything must be distributable with an
+#     Apache-2.0 application),
+#   - known security advisories,
+#   - where it was downloaded from.
+# docs/dependencies.md lists the direct dependencies and why each is there.
+
+[graph]
+# Only what is built into the application on the platforms it supports
+# (PLAT-1). Linux is used for development and CI but nothing is shipped
+# for it.
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+]
+
+[licenses]
+# Permissive licences: each allows the code to be built into an Apache-2.0
+# application and distributed, asking only that its notice is kept. A
+# dependency under anything else fails the check and needs a decision
+# (the one exception so far, LAME for MP3 export, is in spec LIC-1 and is
+# not a Rust dependency).
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "Unlicense",
+    "Unicode-3.0",
+]
+confidence-threshold = 0.9
+
+# The fonts the interface library ships with are under font licences, which
+# allow the font files to be bundled with any software. They are allowed for
+# that one package only, so that they cannot arrive unnoticed elsewhere.
+[[licenses.exceptions]]
+crate = "epaint_default_fonts"
+allow = ["OFL-1.1", "Ubuntu-font-1.0"]
+
+[bans]
+# Two versions of one library make the application larger but are not
+# wrong, and a large dependency such as the window library often brings
+# some. Reported, not refused.
+multiple-versions = "warn"
+# A dependency without a version number could change under us.
+wildcards = "deny"
+# The crates of this workspace refer to each other by path, which is not a
+# wildcard.
+allow-wildcard-paths = true
+
+[sources]
+# Everything comes from the official registry. A dependency from anywhere
+# else has to be added here deliberately.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
