@@ -98,10 +98,10 @@ What follows from this reading:
   events. It works across at least E2 to C6 (about 82 Hz to 1047 Hz). [A2]
 - `PIT-2` On the corpus's generated tones, the detected pitch is within ±10
   cents of the true pitch.
-- `PIT-3` On the corpus's sung recordings, at least 90% of notes are identified
-  correctly with the scale set to chromatic. **[provisional]**
-- `PIT-4` Notes placed in the wrong octave are no more than 1% of notes on the
-  corpus. **[provisional]**
+- `PIT-3` On the corpus's sung recordings, at least 90% of notes are correct,
+  scored as in section 6 ("Scoring"). **[provisional]**
+- `PIT-4` Notes with the right note name but the wrong octave are no more than
+  1% of notes on the corpus. **[provisional]**
 - `PIT-5` Velocity follows loudness: the same tone at three rising levels gives
   three strictly rising velocities, all between 1 and 127.
 - `PIT-6` A note ends within 60 ms of the voice stopping. **[provisional]**
@@ -117,9 +117,10 @@ What follows from this reading:
   (natural), Major pentatonic, Minor pentatonic, Chromatic, or Custom. [A4]
 - `KEY-2` In Custom, the user switches each of the 12 pitch classes on or off.
   At least one must be on.
-- `KEY-3` Every emitted note belongs to the active scale. A sung pitch between
+- `KEY-3` Every note starts on a note of the active scale. A sung pitch between
   scale notes goes to the nearest one. On an exact tie, the current note is
-  kept if it is one of the two; otherwise the lower one is chosen.
+  kept if it is one of the two; otherwise the lower one is chosen. (Bend, when
+  switched on, then moves the pitch as section 5.4 describes.)
 - `KEY-4` Auto key detection: the user starts it and sings; the application
   proposes a key and scale. It changes nothing until the user accepts. [A5]
 - `KEY-5` On corpus melodies of 16 notes or more in a major or minor key, the
@@ -130,22 +131,32 @@ What follows from this reading:
 
 - `STK-1` A stickiness control runs from 0% to 100%. On any fixed input,
   raising it never increases the number of note changes.
-- `STK-2` With stickiness at 50% or more, a steady note with vibrato of ±40
-  cents is held as one note. **[provisional]**
+- `STK-2` The control has a real effect: on a note that wobbles ±70 cents
+  around its centre, 0% produces note changes and 100% holds one note.
+  **[provisional]**
 - `STK-3` With stickiness at 0%, a clean step to an adjacent scale note is
   followed within the latency limit in `LAT-2`.
+- `STK-4` Stickiness governs note changes when bend is Off. With bend on,
+  `BND-7` decides when a new note starts.
 - `BND-1` Bend has three settings: Off, Anchored, Continuous.
 - `BND-2` Bend range is adjustable from ±1 to ±12 semitones, default ±2. The
   built-in instruments and the MIDI output use the same range. [A6]
 - `BND-3` Off: every note sounds at its exact scale pitch.
-- `BND-4` Anchored: while the voice stays within ±30 cents of a note, the
-  instrument sounds exactly in tune. When the voice slides two semitones over
-  half a second, the instrument's pitch follows smoothly, within ±15 cents of
-  the voice and without audible steps. **[provisional]**
-- `BND-5` Continuous: the instrument's pitch matches the voice within ±5 cents
-  on generated glides, including vibrato. **[provisional]**
+- `BND-4` Anchored: while the voice stays within ±30 cents of a scale note,
+  the instrument sounds exactly in tune. When the voice slides two semitones
+  over half a second, or sings vibrato of ±60 cents, the instrument's pitch
+  follows smoothly, within ±15 cents of the voice and without audible steps.
+  A slide that comes to rest within ±30 cents of a scale note ends exactly in
+  tune on that note. **[provisional]**
+- `BND-5` Continuous: the instrument's pitch matches the voice within ±10 cents
+  on generated glides and vibrato, the same accuracy as `PIT-2`.
+  **[provisional]**
 - `BND-6` When a slide goes past the bend range, a new note starts and the bend
   returns to centre without a gap or a stuck note.
+- `BND-7` With bend on (Anchored or Continuous), an unbroken movement of the
+  voice inside the bend range is played as a bend of the sounding note, not as
+  a new note. A new note starts only after a break in the voice, or under
+  `BND-6`. [A20]
 
 ### 5.5 Trainable triggers (TRG)
 
@@ -153,16 +164,21 @@ What follows from this reading:
 - `TRG-2` The user trains a slot by recording takes of their own sound. Three
   takes are the minimum; more can be added, up to 12. A slot can be retrained
   or cleared.
-- `TRG-3` Each slot is mapped to a slot in the selected drum kit, or to a MIDI
-  note (0 to 127) and channel.
+- `TRG-3` Each slot is mapped to a slot in the selected drum kit and has a MIDI
+  note number (0 to 127), used for the MIDI output and MIDI export. Defaults
+  follow the General MIDI drum map (kick 36, snare 38, clap 39, closed hi-hat
+  42). A slot can also be set to send its MIDI note only, with no built-in
+  sound. All triggers share one MIDI channel (`MID-2`), default 10.
 - `TRG-4` Each slot has its own threshold control. Raising it never increases
-  the number of times that slot fires on a fixed input.
+  the number of times that slot fires on a fixed input, and it has a real
+  effect: a quiet corpus take fires the slot at the lowest threshold and does
+  not at the highest.
 - `TRG-5` Each slot has a velocity-sensitivity control. With it on, a louder
   hit gives a higher velocity; with it off, velocity is fixed.
 - `TRG-6` Accuracy: with 4 slots trained on 5 takes each, tested on at least 40
   further takes per sound from the same person, microphone and session, at
-  least 90% are classified correctly and no more than 5% are missed.
-  **[provisional]**
+  least 90% are correct and no more than 5% are missed, scored as in section 6
+  ("Scoring"). **[provisional]**
 - `TRG-7` Two hits 85 ms apart are both detected (sixteenth notes at about 176
   beats per minute). **[provisional]**
 - `TRG-8` Pitch and triggers can be active together. In 60 seconds of sung
@@ -180,9 +196,11 @@ What follows from this reading:
   chords of their parent major or minor scale. [A8]
 - `CHD-3` In Chromatic and Custom scales, presets do not apply. Each pitch
   class plays a single note until the user assigns a chord to it. [A8]
-- `CHD-4` The user can edit the chord for any degree: quality (major, minor,
-  diminished, augmented, sus2, sus4, and the seventh and add9 forms),
-  inversion, and octave. An edited set can be saved as a named preset.
+- `CHD-4` The user can edit the chord for any degree: root (any of the 12
+  notes), quality (major, minor, diminished, augmented, sus2, sus4, major 7,
+  minor 7, dominant 7, major add9, minor add9), inversion, and octave. Every
+  built-in preset can be reproduced in the editor. An edited set can be saved
+  as a named preset.
 - `CHD-5` All notes of a chord start together (within 3 ms of each other) and
   stop together with the sung note.
 - `CHD-6` Split mode: the sung note goes to a bass instrument and the other
@@ -190,7 +208,9 @@ What follows from this reading:
   has its own octave setting. (In every built-in preset the sung note is the
   chord's lowest note.)
 - `CHD-7` For a given key, scale, preset and sung note, the notes produced are
-  always exactly those in appendix A. (Checked for every key and degree.)
+  always exactly those in appendix A: the sung note (after octave shift) is
+  the lowest, and the others sit above it at the listed distances. (Checked
+  for every key and degree.)
 
 ### 5.7 Modulation from the voice (MOD)
 
@@ -220,8 +240,11 @@ What follows from this reading:
 - `SND-3` Polyphonic instruments play at least 8 notes at once.
 - `SND-4` The vocoder-style instrument shapes its sound with the live voice
   while playing the detected notes or chord.
-- `SND-5` Each instrument exposes the parameters named in `MOD-2`.
-- `SND-6` Output never clips: a limiter keeps the signal at or below −0.1 dBFS.
+- `SND-5` Each instrument exposes the `MOD-2` parameters that apply to it.
+  Melodic instruments: filter cutoff, resonance, reverb amount, volume. The
+  vocoder-style instrument adds vocoder mix. Drum kits: reverb amount, volume.
+- `SND-6` Output never clips: the signal stays at or below −0.1 dBFS, in live
+  playing and in export, whatever is played.
 - `SND-7` Every sound and sample is either generated by the application or
   carries a licence that allows redistribution in this repository. A licence
   record lists each one.
@@ -252,9 +275,11 @@ What follows from this reading:
   bars; loop length of 1, 2, 4, 8 or 16 bars. The time signature is 4/4. [A13]
 - `REC-2` There are at least 4 tracks and up to 8. Each has a name, an
   instrument, volume, mute, solo and a record-arm switch. [A14]
-- `REC-3` Tracks record the performance (notes, velocity, bend, modulation,
-  drum hits), not audio. The exception is a track using the vocoder-style
-  instrument, which also keeps the voice it needs to be reproduced. [A15]
+- `REC-3` A recorded track plays back what was heard when it was performed.
+  After recording, its timing can be re-quantized (`REC-6`), its instrument
+  can be changed and the part plays on the new one, and it can be exported as
+  MIDI (`EXP-4`). A track on the vocoder-style instrument also reproduces the
+  voice's shaping of the sound. [A15]
 - `REC-4` Overdubbing: recording on a track while the loop plays adds to what
   is already there, and all other tracks keep playing.
 - `REC-5` The last recording pass can be undone. A track can be cleared.
@@ -265,8 +290,9 @@ What follows from this reading:
 - `REC-7` Recorded events are placed where the user performed them: test audio
   aligned to the metronome is recorded within ±5 ms of the beat.
   **[provisional]**
-- `REC-8` When split mode (`CHD-6`) is recorded, bass and chords are kept as
-  separate parts that can be exported as separate stems.
+- `REC-8` Recording in split mode (`CHD-6`) records onto two tracks at once,
+  the bass on one and the chords on another. Each is an ordinary track with
+  its own stem and its own MIDI track on export.
 - `REC-9` The metronome is never included in exports.
 
 ### 5.11 Projects (PRJ)
@@ -295,11 +321,13 @@ What follows from this reading:
 - `EXP-6` Export does not depend on real-time playback and finishes in less
   time than the audio lasts, for a 4-track, 8-bar project. **[provisional]**
 - `EXP-7` Exporting the same project twice gives identical WAV files.
-- `EXP-8` Exported WAV and MIDI files are accepted by an independent reader in
-  the tests. Exported MP3 decodes with an independent decoder to within 50 ms
-  of the WAV's length.
-- `EXP-9` When the limiter is not acting, the stems added together match the
-  full mix. **[provisional]**
+- `EXP-8` Exported WAV and MIDI files are read back by an independent reader in
+  the tests and contain what was exported. Exported MP3 decodes with an
+  independent decoder to within 50 ms of the WAV's length, and the loudness of
+  every one-second stretch is within 1 dB of the WAV's. **[provisional]**
+- `EXP-9` When the mix is quiet enough that `SND-6` changes nothing, the stems
+  added together equal the full mix, with any difference at least 60 dB below
+  the mix.
 
 ### 5.13 Interface (UI)
 
@@ -313,7 +341,8 @@ What follows from this reading:
   pointer, highlights the nearest note, and marks the notes of the active
   scale.
 - `UI-5` The pitch wheel redraws at 30 frames per second or more and trails the
-  sound by no more than 50 ms. **[provisional]**
+  sound by no more than 50 ms, measured on the reference machine from the
+  application's own timing log. **[provisional]**
 - `UI-6` The interface is usable at a window size of 1280 by 720. [A18]
 - `UI-7` The visual design is original (`ORG-1`).
 
@@ -332,16 +361,19 @@ per cycle, so low notes cannot be as fast as high ones.
   less at the median for notes at 150 Hz and above, and 40 ms or less between
   82 Hz and 150 Hz. **[provisional]**
 - `LAT-3` Round trip on the reference machine (Q1) at a 128-sample buffer and
-  48 kHz: 25 ms or less for triggers, 45 ms or less for pitched notes.
-  **[provisional]**
+  48 kHz: 25 ms or less for triggers, 45 ms or less for pitched notes at
+  150 Hz and above, 60 ms or less between 82 Hz and 150 Hz. Measured by
+  loopback: a test sound is played into the input and the output is recorded
+  beside it, so the gap can be read from the recording. **[provisional]**
 
 ### Performance and reliability (PERF)
 
 - `PERF-1` A 10-minute session with 4 looping tracks and live voice has no
-  audio dropouts at a 256-sample buffer on the reference machine.
-  **[provisional]**
+  audio dropouts at a 256-sample buffer on the reference machine, according
+  to the application's own dropout counter. **[provisional]**
 - `PERF-2` In that session the audio work uses no more than 30% of one
-  processor core. **[provisional]**
+  processor core, according to the application's own load meter.
+  **[provisional]**
 
 ### Privacy (PRIV)
 
@@ -367,11 +399,27 @@ loudspeaker. This shapes what can be proven automatically.
   recordings of singing, humming, beatboxing, vowels and room noise, each with
   its expected result and its licence.
 - `TEST-3` Every numbered criterion above has either an automated test or a
-  written manual check. Each **[provisional]** number is measured by an
-  automated test that reports the actual figure.
-- `TEST-4` Anything that needs a real microphone and ears (round-trip latency,
-  how it feels to play, how it sounds) is checked by the owner on their own
-  machine, against a written checklist.
+  written manual check. Provisional numbers are measured, not judged: by an
+  automated test that reports the actual figure, except `LAT-3`, `PERF-1`,
+  `PERF-2` and `UI-5`, which need real hardware.
+- `TEST-4` Those four are measured by the owner on the reference machine, by
+  the method each one names. How it feels to play and how it sounds are also
+  checked by the owner, against a written checklist.
+
+**Scoring.** How the accuracy figures are counted, so that two people get the
+same number from the same files:
+
+- Settings for `PIT-3` and `PIT-4`: chromatic scale, stickiness 50%, bend Off.
+- A corpus note is **correct** when one note of the labelled pitch starts
+  within 100 ms after the labelled start and no other note starts before the
+  labelled end. A wrong pitch, a missing note, or a note split in two all
+  count as incorrect.
+- A corpus trigger take is **correct** when the right slot fires once,
+  **missed** when nothing fires, and **wrong** in every other case (another
+  slot fires, or more than one fires). Missed and wrong takes together are
+  the errors, so `TRG-6` allows at most 10% errors, of which at most half may
+  be misses. Triggers firing when they should not are covered by `SET-4` and
+  `TRG-8`.
 
 ### Licensing (LIC)
 
@@ -395,8 +443,9 @@ task.
 - MIDI input.
 - Time signatures other than 4/4, tempo changes within a project, and songs
   longer than one loop.
-- Mixing beyond volume, mute and solo (no panning, equaliser or per-track
-  effects).
+- Mixing beyond volume, mute and solo: no panning, no equaliser, and no
+  effects added at the mixer. (Each instrument keeps its own built-in
+  parameters, such as its reverb amount.)
 - Removing loudspeaker sound from the microphone. Headphones are recommended.
 - Phones, tablets and the web.
 - Linux as a supported platform for users.
@@ -425,11 +474,12 @@ Defaults chosen where the requirements did not say. Tell me any that are wrong.
 | A12 | On an operating system that cannot create a MIDI port for other software, sending to an existing port is acceptable. | Windows has historically needed a separately installed driver for this. To be confirmed in the architecture phase. |
 | A13 | 4/4 only, tempo 40 to 240. | Keeps the recorder small; covers most popular music. |
 | A14 | 4 to 8 tracks, with volume, mute and solo. | The requirements give four as an example; a mix export needs basic level control. |
-| A15 | Tracks store the performance, not audio. | MIDI export needs the performance anyway, quantize can be changed afterwards, and projects stay small. |
+| A15 | A recorded part can be re-quantized and moved to another instrument afterwards; the raw voice is not kept as a track of its own. | MIDI export and adjustable quantize were asked for, and both need the part to stay editable. How it is stored is an architecture decision. |
 | A16 | MP3 at 192 or 320 kbps, constant bitrate. | Two common quality levels; avoids a long options list. |
 | A17 | Export is one pass of the loop plus up to 10 seconds of tail. | There is no song arrangement, so the loop is the piece. |
 | A18 | Minimum window size 1280 by 720. | Fits small laptops. |
 | A19 | macOS and Windows are the supported platforms. | "Cross-platform" was not defined; these are where desktop music software is used most. |
+| A20 | With bend on, an unbroken slide is a bend of the same note, not a new note. | Otherwise a slide would re-strike the instrument at every scale step, which defeats the purpose of bend. |
 
 ## 9. Questions for the owner
 
@@ -440,7 +490,7 @@ become part of the spec.
 | --- | --- | --- | --- |
 | Q1 | Which operating system and machine do you use? Is A19 right? | macOS and Windows; your machine is the "reference machine" for `LAT-3` and `PERF-1`. | Decides the platform targets and gives the latency numbers a real machine to be measured on. |
 | Q2 | Do you accept the reading in section 3 (original application, own names, look and sounds)? What should it be called? | Yes. A name can wait until the interface work. | Changes naming, design and where sounds come from. |
-| Q3 | Before the architecture phase, may I spend a short, fixed amount of time on throwaway experiments to measure whether the **[provisional]** numbers are reachable? | Yes: experiments on recorded audio only, reported as measurements, with the code kept out of the product. | About a fifth of the criteria (23 of 116) rest on numbers nobody has measured. The architecture should be chosen knowing them. |
+| Q3 | Before the architecture phase, may I spend a short, fixed amount of time on throwaway experiments to measure whether the provisional numbers are reachable? | Yes: experiments on recorded audio only, reported as measurements, with the code kept out of the product. This covers the engine numbers; the four that need real hardware (`TEST-3`) are measured on your machine once the walking skeleton runs. | About a fifth of the criteria (21 of 118) rest on numbers nobody has measured. The architecture should be chosen knowing them. |
 | Q4 | Is the build order in section 10 right? | Yes. | Decides what you can use first. |
 | Q5 | Is it acceptable that live microphone testing is done by you (`TEST-4`)? | Yes; there is no alternative from a cloud session. | Sets what "seen working" means for real-time features. |
 | Q6 | Will you record the singing, beatboxing and vowel files for the test corpus, and may they be published in this public repository? | Yes, or I use generated signals plus openly licensed recordings where they exist. | Accuracy criteria need real voices, and anything committed here is public. |
@@ -453,12 +503,14 @@ first and makes each step something you can use.
 
 | Step | You can then | Requirements |
 | --- | --- | --- |
-| 1 | Sing and hear an instrument follow you, in key | SET, PIT, KEY-1 to KEY-3, STK, one instrument, LAT, TEST |
-| 2 | Beatbox and hear drums | TRG, drum kits |
-| 3 | Layer parts, save, and export a WAV | REC, PRJ, EXP-1, EXP-2, EXP-5 to EXP-7 |
-| 4 | Sing chords, split bass and chords, bend notes | CHD, BND |
-| 5 | Shape the sound with your voice; more sounds | MOD, remaining SND, ARP |
-| 6 | Connect to other music software; remaining export formats; auto key | MID, EXP-3, EXP-4, KEY-4, KEY-5 |
+| 1 | Sing and hear an instrument follow you, in key | SET, PIT, KEY-1 to KEY-3, STK, one instrument, LAT, PERF, TEST, UI-1 to UI-7 for the Play tab |
+| 2 | Beatbox and hear drums | TRG, drum kits, Triggers tab |
+| 3 | Layer parts, save, and export a WAV | REC-1 to REC-7, REC-9, PRJ, EXP-1, EXP-2, EXP-5 to EXP-7, EXP-9, the WAV part of EXP-8, transport bar |
+| 4 | Sing chords, split bass and chords, bend notes | CHD, BND, REC-8, Chords tab |
+| 5 | Shape the sound with your voice; more sounds | MOD, remaining SND, ARP, Assign tab |
+| 6 | Connect to other music software; remaining export formats; auto key | MID, EXP-3, EXP-4, the MP3 and MIDI parts of EXP-8, KEY-4, KEY-5 |
+
+ORG, PRIV, PLAT and LIC apply at every step.
 
 ## 11. Risks
 
@@ -493,6 +545,20 @@ Chords are named by scale degree. Upper case is major, lower case is minor,
 | Triads | i (Am) | ii° (B°) | III (C) | iv (Dm) | v (Em) | VI (F) | VII (G) |
 | Pop Basic | i (Am) | VII/3 (G/B) | III (C) | iv (Dm) | v (Em) | VI (F) | VII (G) |
 | Pop Advanced | i7 (Am7) | VII7/3 (G7/B) | IIImaj7 (Cmaj7) | iv7 (Dm7) | v7 (Em7) | VImaj7 (Fmaj7) | VII7 (G7) |
+
+**Voicing.** The sung note is always the lowest note of the chord. The other
+notes sit above it at these distances, in semitones:
+
+| Chord as written above | Semitones above the sung note |
+| --- | --- |
+| Major triad (I, IV, V, III, VI, VII) | 4, 7 |
+| Minor triad (ii, iii, vi, i, iv, v) | 3, 7 |
+| Diminished triad (vii°, ii°) | 3, 6 |
+| Major triad on its third (V/3, VII/3) | 3, 8 |
+| Major seventh (Imaj7, IVmaj7, IIImaj7, VImaj7) | 4, 7, 11 |
+| Minor seventh (ii7, iii7, vi7, i7, iv7, v7) | 3, 7, 10 |
+| Dominant seventh (V7, VII7) | 4, 7, 10 |
+| Dominant seventh on its third (V7/3, VII7/3) | 3, 6, 8 |
 
 The two "Pop" presets are this project's own definitions. They replace the
 diminished chord, which sounds out of place in most popular music, with a
