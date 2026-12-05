@@ -472,9 +472,10 @@ same number from the same files:
 - For `BND-4` and `BND-5`, the instrument's pitch at each moment is compared
   with the voice's pitch a fixed time earlier. That time is the same for the
   whole recording: whichever value from 0 to 25 ms gives the smallest error
-  on it. (Measured delays were 5 to 20 ms across the pitch range.) A detector must hear a stretch
-  of sound before it can name its pitch, so some delay is unavoidable;
-  `LAT-2` limits it at the start of a note, and this limits it during one.
+  on it. (Measured delays were 5 to 20 ms across the pitch range.) A detector
+  must hear a stretch of sound before it can name its pitch, so some delay is
+  unavoidable; `LAT-2` limits it at the start of a note, and this limits it
+  during one.
 
 ### Licensing (LIC)
 
