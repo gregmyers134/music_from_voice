@@ -1,0 +1,892 @@
+{
+ "detection_delay_ms_after_sound_starts": {
+  "median": 0.0,
+  "p95": 11.61,
+  "n": 2906
+ },
+ "detection_time_minus_dataset_label_ms": {
+  "median": 4.54,
+  "p5": 1.13,
+  "p95": 29.02
+ },
+ "isolated_same_session": {
+  "train=3 listen_ms=0": {
+   "people": 28,
+   "takes": 2885,
+   "correct_pct": 54.6,
+   "wrong_pct": 35.4,
+   "missed_pct": 10.0,
+   "extra_per_min": 10.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    24.2,
+    54.7,
+    73.9
+   ]
+  },
+  "train=3 listen_ms=5": {
+   "people": 28,
+   "takes": 2885,
+   "correct_pct": 65.6,
+   "wrong_pct": 24.4,
+   "missed_pct": 10.0,
+   "extra_per_min": 10.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    32.6,
+    64.7,
+    85.1
+   ]
+  },
+  "train=3 listen_ms=10": {
+   "people": 28,
+   "takes": 2885,
+   "correct_pct": 66.2,
+   "wrong_pct": 23.8,
+   "missed_pct": 10.0,
+   "extra_per_min": 10.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    38.9,
+    66.8,
+    84.5
+   ]
+  },
+  "train=3 listen_ms=20": {
+   "people": 28,
+   "takes": 2885,
+   "correct_pct": 70.1,
+   "wrong_pct": 20.0,
+   "missed_pct": 10.0,
+   "extra_per_min": 10.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    38.9,
+    71.4,
+    88.3
+   ]
+  },
+  "train=3 listen_ms=40": {
+   "people": 28,
+   "takes": 2885,
+   "correct_pct": 75.0,
+   "wrong_pct": 15.0,
+   "missed_pct": 10.0,
+   "extra_per_min": 10.05,
+   "people_meeting_90_correct_5_missed": 2,
+   "correct_pct_worst_median_best": [
+    45.1,
+    75.3,
+    94.3
+   ]
+  },
+  "train=3 listen_ms=80": {
+   "people": 28,
+   "takes": 2885,
+   "correct_pct": 77.1,
+   "wrong_pct": 12.9,
+   "missed_pct": 10.0,
+   "extra_per_min": 10.05,
+   "people_meeting_90_correct_5_missed": 3,
+   "correct_pct_worst_median_best": [
+    35.8,
+    79.9,
+    94.3
+   ]
+  },
+  "train=5 listen_ms=0": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 57.5,
+   "wrong_pct": 32.3,
+   "missed_pct": 10.1,
+   "extra_per_min": 10.19,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    37.9,
+    59.5,
+    78.0
+   ]
+  },
+  "train=5 listen_ms=5": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 67.2,
+   "wrong_pct": 22.7,
+   "missed_pct": 10.1,
+   "extra_per_min": 10.19,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    41.4,
+    67.5,
+    88.1
+   ]
+  },
+  "train=5 listen_ms=10": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 69.5,
+   "wrong_pct": 20.3,
+   "missed_pct": 10.1,
+   "extra_per_min": 10.19,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    45.5,
+    70.0,
+    88.4
+   ]
+  },
+  "train=5 listen_ms=20": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 72.3,
+   "wrong_pct": 17.5,
+   "missed_pct": 10.1,
+   "extra_per_min": 10.19,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    42.6,
+    76.3,
+    90.5
+   ]
+  },
+  "train=5 listen_ms=40": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 77.5,
+   "wrong_pct": 12.3,
+   "missed_pct": 10.1,
+   "extra_per_min": 10.19,
+   "people_meeting_90_correct_5_missed": 4,
+   "correct_pct_worst_median_best": [
+    40.4,
+    78.5,
+    95.2
+   ]
+  },
+  "train=5 listen_ms=80": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 79.1,
+   "wrong_pct": 10.7,
+   "missed_pct": 10.1,
+   "extra_per_min": 10.19,
+   "people_meeting_90_correct_5_missed": 3,
+   "correct_pct_worst_median_best": [
+    44.7,
+    80.9,
+    96.1
+   ]
+  },
+  "train=12 listen_ms=0": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 59.8,
+   "wrong_pct": 30.0,
+   "missed_pct": 10.2,
+   "extra_per_min": 10.6,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    33.3,
+    59.2,
+    83.3
+   ]
+  },
+  "train=12 listen_ms=5": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 69.8,
+   "wrong_pct": 20.0,
+   "missed_pct": 10.2,
+   "extra_per_min": 10.6,
+   "people_meeting_90_correct_5_missed": 1,
+   "correct_pct_worst_median_best": [
+    36.7,
+    70.5,
+    91.8
+   ]
+  },
+  "train=12 listen_ms=10": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 71.1,
+   "wrong_pct": 18.8,
+   "missed_pct": 10.2,
+   "extra_per_min": 10.6,
+   "people_meeting_90_correct_5_missed": 1,
+   "correct_pct_worst_median_best": [
+    42.4,
+    73.0,
+    91.8
+   ]
+  },
+  "train=12 listen_ms=20": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 75.1,
+   "wrong_pct": 14.7,
+   "missed_pct": 10.2,
+   "extra_per_min": 10.6,
+   "people_meeting_90_correct_5_missed": 2,
+   "correct_pct_worst_median_best": [
+    34.8,
+    77.9,
+    92.5
+   ]
+  },
+  "train=12 listen_ms=40": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 78.5,
+   "wrong_pct": 11.3,
+   "missed_pct": 10.2,
+   "extra_per_min": 10.6,
+   "people_meeting_90_correct_5_missed": 4,
+   "correct_pct_worst_median_best": [
+    31.8,
+    76.8,
+    97.8
+   ]
+  },
+  "train=12 listen_ms=80": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 80.6,
+   "wrong_pct": 9.2,
+   "missed_pct": 10.2,
+   "extra_per_min": 10.6,
+   "people_meeting_90_correct_5_missed": 6,
+   "correct_pct_worst_median_best": [
+    34.8,
+    82.8,
+    98.6
+   ]
+  }
+ },
+ "improvisation": {
+  "train=5 listen_ms=0": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 52.7,
+   "wrong_pct": 39.5,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    19.7,
+    51.5,
+    85.7
+   ]
+  },
+  "train=5 listen_ms=5": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 58.3,
+   "wrong_pct": 33.8,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    18.2,
+    57.3,
+    79.1
+   ]
+  },
+  "train=5 listen_ms=10": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 58.4,
+   "wrong_pct": 33.8,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    22.7,
+    58.5,
+    85.1
+   ]
+  },
+  "train=5 listen_ms=20": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 60.7,
+   "wrong_pct": 31.5,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    25.8,
+    63.1,
+    83.5
+   ]
+  },
+  "train=5 listen_ms=40": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 62.4,
+   "wrong_pct": 29.7,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    38.3,
+    64.6,
+    85.5
+   ]
+  },
+  "train=5 listen_ms=80": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 66.9,
+   "wrong_pct": 25.2,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    45.1,
+    68.0,
+    85.5
+   ]
+  },
+  "train=12 listen_ms=0": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 54.6,
+   "wrong_pct": 37.5,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    20.0,
+    54.7,
+    86.1
+   ]
+  },
+  "train=12 listen_ms=5": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 57.7,
+   "wrong_pct": 34.4,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    30.0,
+    57.5,
+    82.9
+   ]
+  },
+  "train=12 listen_ms=10": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 61.4,
+   "wrong_pct": 30.8,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    30.0,
+    61.5,
+    83.0
+   ]
+  },
+  "train=12 listen_ms=20": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 63.8,
+   "wrong_pct": 28.3,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    38.5,
+    64.5,
+    84.0
+   ]
+  },
+  "train=12 listen_ms=40": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 63.7,
+   "wrong_pct": 28.5,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    38.5,
+    66.7,
+    86.8
+   ]
+  },
+  "train=12 listen_ms=80": {
+   "people": 28,
+   "takes": 1652,
+   "correct_pct": 67.4,
+   "wrong_pct": 24.8,
+   "missed_pct": 7.9,
+   "extra_per_min": 9.05,
+   "people_meeting_90_correct_5_missed": 1,
+   "correct_pct_worst_median_best": [
+    45.1,
+    70.3,
+    90.1
+   ]
+  }
+ },
+ "three_sounds_only": {
+  "train=3 listen_ms=0": {
+   "people": 28,
+   "takes": 2156,
+   "correct_pct": 69.3,
+   "wrong_pct": 23.6,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    34.8,
+    70.3,
+    89.9
+   ]
+  },
+  "train=3 listen_ms=5": {
+   "people": 28,
+   "takes": 2156,
+   "correct_pct": 78.7,
+   "wrong_pct": 14.2,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 4,
+   "correct_pct_worst_median_best": [
+    46.4,
+    80.1,
+    97.5
+   ]
+  },
+  "train=3 listen_ms=10": {
+   "people": 28,
+   "takes": 2156,
+   "correct_pct": 79.5,
+   "wrong_pct": 13.4,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 6,
+   "correct_pct_worst_median_best": [
+    50.0,
+    79.7,
+    98.6
+   ]
+  },
+  "train=3 listen_ms=20": {
+   "people": 28,
+   "takes": 2156,
+   "correct_pct": 82.1,
+   "wrong_pct": 10.8,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 9,
+   "correct_pct_worst_median_best": [
+    49.3,
+    85.1,
+    98.6
+   ]
+  },
+  "train=3 listen_ms=40": {
+   "people": 28,
+   "takes": 2156,
+   "correct_pct": 84.8,
+   "wrong_pct": 8.1,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 10,
+   "correct_pct_worst_median_best": [
+    43.5,
+    88.7,
+    98.6
+   ]
+  },
+  "train=3 listen_ms=80": {
+   "people": 28,
+   "takes": 2156,
+   "correct_pct": 85.5,
+   "wrong_pct": 7.4,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 9,
+   "correct_pct_worst_median_best": [
+    37.7,
+    88.0,
+    98.6
+   ]
+  },
+  "train=5 listen_ms=0": {
+   "people": 28,
+   "takes": 1988,
+   "correct_pct": 72.2,
+   "wrong_pct": 20.7,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 2,
+   "correct_pct_worst_median_best": [
+    38.2,
+    75.0,
+    92.3
+   ]
+  },
+  "train=5 listen_ms=5": {
+   "people": 28,
+   "takes": 1988,
+   "correct_pct": 80.0,
+   "wrong_pct": 12.8,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 6,
+   "correct_pct_worst_median_best": [
+    49.2,
+    82.7,
+    97.3
+   ]
+  },
+  "train=5 listen_ms=10": {
+   "people": 28,
+   "takes": 1988,
+   "correct_pct": 81.4,
+   "wrong_pct": 11.4,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 7,
+   "correct_pct_worst_median_best": [
+    46.0,
+    82.9,
+    97.3
+   ]
+  },
+  "train=5 listen_ms=20": {
+   "people": 28,
+   "takes": 1988,
+   "correct_pct": 83.7,
+   "wrong_pct": 9.2,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 8,
+   "correct_pct_worst_median_best": [
+    49.2,
+    86.5,
+    98.5
+   ]
+  },
+  "train=5 listen_ms=40": {
+   "people": 28,
+   "takes": 1988,
+   "correct_pct": 86.3,
+   "wrong_pct": 6.5,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 10,
+   "correct_pct_worst_median_best": [
+    46.0,
+    90.3,
+    98.9
+   ]
+  },
+  "train=5 listen_ms=80": {
+   "people": 28,
+   "takes": 1988,
+   "correct_pct": 86.8,
+   "wrong_pct": 6.1,
+   "missed_pct": 7.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 8,
+   "correct_pct_worst_median_best": [
+    42.9,
+    89.1,
+    98.5
+   ]
+  },
+  "train=12 listen_ms=0": {
+   "people": 28,
+   "takes": 1400,
+   "correct_pct": 73.6,
+   "wrong_pct": 19.1,
+   "missed_pct": 7.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 2,
+   "correct_pct_worst_median_best": [
+    44.2,
+    74.7,
+    97.4
+   ]
+  },
+  "train=12 listen_ms=5": {
+   "people": 28,
+   "takes": 1400,
+   "correct_pct": 83.1,
+   "wrong_pct": 9.7,
+   "missed_pct": 7.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 9,
+   "correct_pct_worst_median_best": [
+    47.7,
+    82.8,
+    98.1
+   ]
+  },
+  "train=12 listen_ms=10": {
+   "people": 28,
+   "takes": 1400,
+   "correct_pct": 84.8,
+   "wrong_pct": 8.0,
+   "missed_pct": 7.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 7,
+   "correct_pct_worst_median_best": [
+    50.0,
+    85.6,
+    98.1
+   ]
+  },
+  "train=12 listen_ms=20": {
+   "people": 28,
+   "takes": 1400,
+   "correct_pct": 86.4,
+   "wrong_pct": 6.4,
+   "missed_pct": 7.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 9,
+   "correct_pct_worst_median_best": [
+    50.0,
+    89.3,
+    98.1
+   ]
+  },
+  "train=12 listen_ms=40": {
+   "people": 28,
+   "takes": 1400,
+   "correct_pct": 87.2,
+   "wrong_pct": 5.6,
+   "missed_pct": 7.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 11,
+   "correct_pct_worst_median_best": [
+    42.9,
+    90.5,
+    100.0
+   ]
+  },
+  "train=12 listen_ms=80": {
+   "people": 28,
+   "takes": 1400,
+   "correct_pct": 87.7,
+   "wrong_pct": 5.1,
+   "missed_pct": 7.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 10,
+   "correct_pct_worst_median_best": [
+    52.4,
+    89.3,
+    98.2
+   ]
+  }
+ },
+ "nearest_neighbour_variant": {
+  "train=5 listen_ms=0": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 56.0,
+   "wrong_pct": 33.8,
+   "missed_pct": 10.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    38.3,
+    56.0,
+    78.6
+   ]
+  },
+  "train=5 listen_ms=5": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 68.7,
+   "wrong_pct": 21.2,
+   "missed_pct": 10.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    42.0,
+    73.8,
+    85.0
+   ]
+  },
+  "train=5 listen_ms=10": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 68.8,
+   "wrong_pct": 21.1,
+   "missed_pct": 10.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    43.7,
+    69.7,
+    85.0
+   ]
+  },
+  "train=5 listen_ms=20": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 71.3,
+   "wrong_pct": 18.6,
+   "missed_pct": 10.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    47.1,
+    74.7,
+    89.5
+   ]
+  },
+  "train=5 listen_ms=40": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 77.0,
+   "wrong_pct": 12.8,
+   "missed_pct": 10.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 4,
+   "correct_pct_worst_median_best": [
+    45.7,
+    78.2,
+    93.8
+   ]
+  },
+  "train=5 listen_ms=80": {
+   "people": 28,
+   "takes": 2661,
+   "correct_pct": 80.0,
+   "wrong_pct": 9.9,
+   "missed_pct": 10.1,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 3,
+   "correct_pct_worst_median_best": [
+    40.2,
+    82.6,
+    95.1
+   ]
+  },
+  "train=12 listen_ms=0": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 58.5,
+   "wrong_pct": 31.3,
+   "missed_pct": 10.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    31.7,
+    58.5,
+    81.9
+   ]
+  },
+  "train=12 listen_ms=5": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 70.9,
+   "wrong_pct": 19.0,
+   "missed_pct": 10.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 0,
+   "correct_pct_worst_median_best": [
+    39.4,
+    71.5,
+    87.5
+   ]
+  },
+  "train=12 listen_ms=10": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 71.7,
+   "wrong_pct": 18.1,
+   "missed_pct": 10.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 1,
+   "correct_pct_worst_median_best": [
+    39.4,
+    71.7,
+    90.4
+   ]
+  },
+  "train=12 listen_ms=20": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 75.5,
+   "wrong_pct": 14.3,
+   "missed_pct": 10.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 2,
+   "correct_pct_worst_median_best": [
+    42.4,
+    75.2,
+    93.1
+   ]
+  },
+  "train=12 listen_ms=40": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 80.1,
+   "wrong_pct": 9.7,
+   "missed_pct": 10.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 7,
+   "correct_pct_worst_median_best": [
+    45.8,
+    79.2,
+    97.2
+   ]
+  },
+  "train=12 listen_ms=80": {
+   "people": 28,
+   "takes": 1877,
+   "correct_pct": 81.6,
+   "wrong_pct": 8.3,
+   "missed_pct": 10.2,
+   "extra_per_min": 0.0,
+   "people_meeting_90_correct_5_missed": 6,
+   "correct_pct_worst_median_best": [
+    48.5,
+    81.0,
+    97.7
+   ]
+  }
+ },
+ "detection_by_gap_since_previous_hit_ms": {
+  "under_100": {
+   "hits": 7,
+   "detected_pct": 85.7
+  },
+  "under_150": {
+   "hits": 221,
+   "detected_pct": 78.7
+  },
+  "under_250": {
+   "hits": 300,
+   "detected_pct": 89.0
+  },
+  "250_and_over": {
+   "hits": 1096,
+   "detected_pct": 95.7
+  }
+ },
+ "rejection_n5_L10": {
+  "reject_if_distance_over_1.5": {
+   "test_hits_rejected_pct": 13.8
+  },
+  "reject_if_distance_over_2.0": {
+   "test_hits_rejected_pct": 1.3
+  },
+  "reject_if_distance_over_2.5": {
+   "test_hits_rejected_pct": 0.2
+  },
+  "reject_if_distance_over_3.0": {
+   "test_hits_rejected_pct": 0.0
+  }
+ }
+}

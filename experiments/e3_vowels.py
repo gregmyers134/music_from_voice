@@ -73,7 +73,7 @@ def report(rows):
             tot[b][0] += int(np.sum(r["ok"][sel])); tot[b][1] += int(np.sum(sel))
     allok = sum(int(r["ok"].sum()) for r in rows); alln = sum(len(r["ok"]) for r in rows)
     return dict(singers=len(rows), frames=alln, correct_pct=round(100 * allok / alln, 1),
-                singers_at_85_or_more=sum(a >= 85 for a in acc),
+                singers_at_85_or_more=int(sum(a >= 85 for a in acc)),
                 per_singer_worst_median_best=[round(min(acc), 1), round(float(np.median(acc)), 1), round(max(acc), 1)],
                 by_sung_pitch={f"{b[0]}-{b[1]}Hz": dict(frames=tot[b][1], correct_pct=round(100 * tot[b][0] / max(tot[b][1], 1), 1)) for b in BANDS})
 

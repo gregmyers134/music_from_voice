@@ -1,0 +1,787 @@
+{
+ "mean_key_coverage": 0.828,
+ "tuning_offsets_cents": [
+  -18.0,
+  20.0,
+  -10.0,
+  10.0,
+  0.0,
+  34.0,
+  -6.0,
+  -24.0,
+  -8.0,
+  -12.0,
+  20.0,
+  4.0,
+  2.0,
+  -44.0,
+  2.0,
+  38.0,
+  -36.0,
+  -34.0,
+  -2.0,
+  2.0,
+  30.0,
+  -32.0,
+  6.0,
+  -42.0,
+  -40.0,
+  -48.0,
+  -20.0,
+  8.0,
+  26.0,
+  16.0,
+  -26.0,
+  -44.0,
+  -42.0,
+  -6.0,
+  -44.0,
+  22.0,
+  -36.0,
+  -12.0,
+  -16.0,
+  46.0
+ ],
+ "rows": [
+  {
+   "setting": "lock=False tuned=False confirm=2 stick=0.5 hold_ms=None",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 28.6,
+    "missing": 8.2,
+    "split": 50.5,
+    "wrong": 10.9,
+    "late": 1.9,
+    "octave": 0.2
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=2 stick=1.0 hold_ms=None",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 26.6,
+    "missing": 19.2,
+    "split": 21.8,
+    "wrong": 21.9,
+    "late": 10.5,
+    "octave": 0.6
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=2 stick=1.0 hold_ms=100",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 21.4,
+    "missing": 25.1,
+    "split": 15.1,
+    "wrong": 24.8,
+    "late": 13.6,
+    "octave": 0.9
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=2 stick=1.0 hold_ms=150",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 20.5,
+    "missing": 32.0,
+    "split": 10.5,
+    "wrong": 27.4,
+    "late": 9.7,
+    "octave": 1.0
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=8 stick=0.5 hold_ms=None",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 36.5,
+    "missing": 10.7,
+    "split": 38.8,
+    "wrong": 11.7,
+    "late": 2.3,
+    "octave": 0.3
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=8 stick=1.0 hold_ms=None",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 34.6,
+    "missing": 21.4,
+    "split": 13.0,
+    "wrong": 20.0,
+    "late": 11.0,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=8 stick=1.0 hold_ms=100",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 29.7,
+    "missing": 27.3,
+    "split": 7.7,
+    "wrong": 21.9,
+    "late": 13.3,
+    "octave": 0.5
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=8 stick=1.0 hold_ms=150",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 28.8,
+    "missing": 33.8,
+    "split": 4.7,
+    "wrong": 23.2,
+    "late": 9.5,
+    "octave": 0.6
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=16 stick=0.5 hold_ms=None",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 35.1,
+    "missing": 19.5,
+    "split": 30.6,
+    "wrong": 8.6,
+    "late": 6.3,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=16 stick=1.0 hold_ms=None",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 32.9,
+    "missing": 29.4,
+    "split": 8.6,
+    "wrong": 14.3,
+    "late": 14.8,
+    "octave": 0.5
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=16 stick=1.0 hold_ms=100",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 28.8,
+    "missing": 34.7,
+    "split": 4.7,
+    "wrong": 14.9,
+    "late": 16.8,
+    "octave": 0.5
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=False confirm=16 stick=1.0 hold_ms=150",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 28.1,
+    "missing": 40.5,
+    "split": 2.7,
+    "wrong": 15.4,
+    "late": 13.3,
+    "octave": 0.5
+   },
+   "human": {
+    "correct": 62.6,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 16.0,
+    "late": 1.4,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=2 stick=0.5 hold_ms=None",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 29.7,
+    "missing": 7.2,
+    "split": 50.2,
+    "wrong": 10.3,
+    "late": 2.6,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=2 stick=1.0 hold_ms=None",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 26.9,
+    "missing": 18.6,
+    "split": 22.4,
+    "wrong": 19.7,
+    "late": 12.3,
+    "octave": 0.7
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=2 stick=1.0 hold_ms=100",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 21.5,
+    "missing": 25.1,
+    "split": 16.1,
+    "wrong": 22.9,
+    "late": 14.3,
+    "octave": 0.8
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=2 stick=1.0 hold_ms=150",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 20.9,
+    "missing": 31.8,
+    "split": 11.1,
+    "wrong": 25.8,
+    "late": 10.3,
+    "octave": 0.8
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=8 stick=0.5 hold_ms=None",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 37.8,
+    "missing": 10.1,
+    "split": 38.2,
+    "wrong": 11.0,
+    "late": 2.9,
+    "octave": 0.3
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=8 stick=1.0 hold_ms=None",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 34.5,
+    "missing": 21.1,
+    "split": 13.8,
+    "wrong": 17.9,
+    "late": 12.7,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=8 stick=1.0 hold_ms=100",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 29.3,
+    "missing": 27.5,
+    "split": 8.9,
+    "wrong": 20.1,
+    "late": 14.3,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=8 stick=1.0 hold_ms=150",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 28.7,
+    "missing": 33.8,
+    "split": 5.1,
+    "wrong": 22.3,
+    "late": 10.1,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=16 stick=0.5 hold_ms=None",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 36.1,
+    "missing": 19.0,
+    "split": 30.0,
+    "wrong": 7.3,
+    "late": 7.6,
+    "octave": 0.3
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=16 stick=1.0 hold_ms=None",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 32.9,
+    "missing": 29.2,
+    "split": 9.2,
+    "wrong": 11.9,
+    "late": 16.9,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=16 stick=1.0 hold_ms=100",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 28.1,
+    "missing": 35.1,
+    "split": 5.5,
+    "wrong": 13.0,
+    "late": 18.3,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=False tuned=True confirm=16 stick=1.0 hold_ms=150",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 27.8,
+    "missing": 40.7,
+    "split": 2.7,
+    "wrong": 14.3,
+    "late": 14.5,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 63.0,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 15.5,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=2 stick=0.5 hold_ms=None",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 43.5,
+    "missing": 9.1,
+    "split": 40.4,
+    "wrong": 4.9,
+    "late": 2.1,
+    "octave": 0.3
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=2 stick=1.0 hold_ms=None",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 39.3,
+    "missing": 17.3,
+    "split": 21.7,
+    "wrong": 11.8,
+    "late": 9.9,
+    "octave": 0.7
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=2 stick=1.0 hold_ms=100",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 31.2,
+    "missing": 22.6,
+    "split": 16.0,
+    "wrong": 14.3,
+    "late": 16.0,
+    "octave": 0.9
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=2 stick=1.0 hold_ms=150",
+   "confirm_ms": 5.8,
+   "detector": {
+    "correct": 29.6,
+    "missing": 28.2,
+    "split": 12.6,
+    "wrong": 17.1,
+    "late": 12.5,
+    "octave": 1.0
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=8 stick=0.5 hold_ms=None",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 51.0,
+    "missing": 10.9,
+    "split": 30.3,
+    "wrong": 5.7,
+    "late": 2.2,
+    "octave": 0.2
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=8 stick=1.0 hold_ms=None",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 46.9,
+    "missing": 19.1,
+    "split": 13.7,
+    "wrong": 10.4,
+    "late": 9.9,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=8 stick=1.0 hold_ms=100",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 38.5,
+    "missing": 24.4,
+    "split": 9.4,
+    "wrong": 12.2,
+    "late": 15.5,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=8 stick=1.0 hold_ms=150",
+   "confirm_ms": 23.2,
+   "detector": {
+    "correct": 37.3,
+    "missing": 29.7,
+    "split": 6.3,
+    "wrong": 14.7,
+    "late": 11.9,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=16 stick=0.5 hold_ms=None",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 49.9,
+    "missing": 17.3,
+    "split": 23.7,
+    "wrong": 4.3,
+    "late": 4.7,
+    "octave": 0.4
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=None",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 45.8,
+    "missing": 25.2,
+    "split": 9.4,
+    "wrong": 7.3,
+    "late": 12.3,
+    "octave": 0.6
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=100",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 37.9,
+    "missing": 30.5,
+    "split": 6.2,
+    "wrong": 8.2,
+    "late": 17.2,
+    "octave": 0.6
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=150",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 36.8,
+    "missing": 35.4,
+    "split": 3.6,
+    "wrong": 10.3,
+    "late": 13.9,
+    "octave": 0.5
+   },
+   "human": {
+    "correct": 65.8,
+    "missing": 13.2,
+    "split": 6.8,
+    "wrong": 12.7,
+    "late": 1.6,
+    "octave": 0.0
+   }
+  },
+  {
+   "setting": "lock=True tuned=True confirm=16 stick=1.0 hold_ms=150 post=200ms",
+   "confirm_ms": 46.4,
+   "detector": {
+    "correct": 49.1,
+    "missing": 28.5,
+    "split": 4.4,
+    "wrong": 13.8,
+    "late": 4.2,
+    "octave": 0.6
+   },
+   "human": {
+    "correct": 57.4,
+    "missing": 9.5,
+    "split": 17.8,
+    "wrong": 14.2,
+    "late": 1.0,
+    "octave": 0.0
+   }
+  }
+ ]
+}

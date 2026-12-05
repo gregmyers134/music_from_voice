@@ -1,0 +1,21 @@
+{
+ "singing_into_triggers": {
+  "minutes": 34.8,
+  "triggers_per_min_no_rejection": 60.3,
+  "triggers_per_min_rejecting_unlike_sounds": 36.1,
+  "triggers_per_min_stricter_rejection": 12.1,
+  "note": "rejection levels 2.0 and 1.5 discard 1.3% and 13.8% of genuine hits (E2)"
+ },
+ "beatbox_into_pitch": {
+  "confirm_5.8ms": {
+   "minutes": 9.3,
+   "notes_per_min": 128.7,
+   "hits_followed_by_a_note_pct": 31.5
+  },
+  "confirm_23.2ms": {
+   "minutes": 9.3,
+   "notes_per_min": 63.3,
+   "hits_followed_by_a_note_pct": 17.1
+  }
+ }
+}
