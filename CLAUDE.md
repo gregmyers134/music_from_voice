@@ -26,7 +26,9 @@ become a chord, and the layers are recorded, saved and exported.
 - Supported platforms are macOS and Windows; the owner's Mac is the reference
   machine. Cloud sessions have no microphone or loudspeaker, so live audio is
   tested by the owner and the engine must be testable on recorded files.
-- The architecture does not exist yet.
+- `docs/architecture.md` is the approved architecture: the stack and the
+  shape of the code, with decision records 0001 to 0003 in `docs/adr/`. Read
+  it before writing any code. No code exists yet.
 
 **Current phase:** see the "Phase tracker" at the top of `TASKS.md`.
 
@@ -36,14 +38,14 @@ Fill these in as the phases produce them. Do not guess or pre-empt them.
 
 | Item | Status |
 | --- | --- |
-| Stack (language, frameworks, runtime) | _TBD: decided in the architecture phase, with an ADR_ |
+| Stack (language, frameworks, runtime) | Decided 2026-12-05: Rust, with `cpal`, `midir` and `egui` (ADRs 0001 and 0002) |
 | Install / setup command | _TBD_ |
 | Build command | _TBD_ |
 | Run command | _TBD_ |
 | Test command | _TBD_ |
 | Lint / format command | _TBD_ |
 | CI (what runs, where) | _TBD: set up in the walking skeleton_ |
-| Directory layout | _TBD: only `docs/adr/` exists so far_ |
+| Directory layout | Decided in `docs/architecture.md`, section 4.1 (five parts). Created in the walking skeleton; only `docs/` exists so far |
 
 ## Phases
 
@@ -95,6 +97,7 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 | Process and docs scaffolding (CLAUDE.md, TASKS.md, ADR template) | Checkpoint | 2026-12-04 | The owner asked directly for a pull request and a stop, rather than picking from a proposal |
 | Phase documents (the spec) | Checkpoint | 2026-12-05 | Applied as the docs default; the owner reviewed and merged without objecting |
 | Throwaway measurement experiments (report merged, code not) | Checkpoint | 2026-12-05 | Picked by the owner from a proposal |
+| Architecture (stack proposal, module outline, decision records) | Checkpoint | 2026-12-05 | Picked by the owner; Hands-on was recommended. The pull request is the owner's confirmation before any scaffolding |
 
 ## Decisions
 
@@ -261,6 +264,11 @@ Checked on 2026-12-04.
   - The default workflow token is read-only, and Actions may not create or
     approve pull requests. A workflow that needs more must ask for it in its
     own `permissions:` block.
+- A session can squash-merge a pull request through the API (`PUT
+  repos/{owner}/{repo}/pulls/{n}/merge`) when the owner asks it to; this
+  worked on 2026-12-05. It is done only on the owner's explicit request or
+  under Autonomous mode. When pull requests are stacked, merge the lowest
+  first, then merge `main` into the next branch before merging it.
 - Cloud sessions are given one branch to work on. The owner has given
   standing permission for further task-named branches (see "Git"). Pushing a
   second branch (`claude/spec`) from a session worked on 2026-12-05.
