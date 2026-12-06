@@ -37,7 +37,9 @@ become a chord, and the layers are recorded, saved and exported.
   licence. `docs/manual-checks.md` is the owner's checklist for what only a
   real machine can show.
 
-**Current phase:** see the "Phase tracker" at the top of `TASKS.md`.
+**Current phase:** see the "Phase tracker" at the top of `TASKS.md`. The plan of
+milestones and tasks is under "Milestones" in the same file; tasks are named
+like `T1.5` (task 5 of Milestone 1).
 
 ## Stack and commands
 
@@ -106,6 +108,7 @@ task ("using Checkpoint, as for earlier docs work"), so the owner can override.
 | Throwaway measurement experiments (report merged, code not) | Checkpoint | 2026-12-05 | Picked by the owner from a proposal |
 | Architecture (stack proposal, module outline, decision records) | Checkpoint | 2026-12-05 | Picked by the owner; Hands-on was recommended. The pull request is the owner's confirmation before any scaffolding |
 | Walking skeleton (first code, build setup and CI) | Checkpoint | 2026-12-05 | Picked by the owner from a proposal |
+| Milestones (the task plan in `TASKS.md`) | Checkpoint | 2026-12-06 | Picked by the owner from a proposal |
 
 ## Decisions
 
