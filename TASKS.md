@@ -21,7 +21,7 @@ Status values: Not started, In progress, In review, Approved.
 
 ## Active
 
-- [ ] **Milestones** - the spec's build order and the architecture turned into six milestones of small tasks, in "Milestones" below. Checkpoint, chosen by the owner on 2026-12-06. Branch `claude/milestones`; pull request to follow. No task in the plan starts until the owner has approved it.
+- [ ] **Milestones** - the spec's build order and the architecture turned into six milestones of small tasks, in "Milestones" below. Checkpoint, chosen by the owner on 2026-12-06. Branch `claude/milestones`; [pull request 8](https://github.com/gregmyers134/music_from_voice/pull/8), open and waiting for the owner's review. The session watches it and does not merge it. No task in the plan starts until the owner has approved it.
 
 ## Waiting On
 
@@ -250,8 +250,9 @@ is waiting on the owner.
 - **Done:** The owner chose Checkpoint for phase 5. The plan is in "Milestones" above: six milestones that follow the spec's build order, 68 tasks, each one pull request. A script confirmed that all 120 of the spec's numbered criteria are named in it. Four "Someday" items became tasks. Later milestones are cut coarsely on purpose and are re-cut when each starts.
 - **Verified:** the count of criteria, by script against `docs/spec.md`. An independent reader checked the first draft against the spec and the architecture and found twelve problems of order and coverage: for example, modulation assignments came before the instrument parameters they act on, and changing a track's instrument was planned two milestones before a second instrument existed. All twelve are fixed in the plan as it stands; the pull request lists them.
 - **Not done:** no task in the plan has been started, and none may start before the owner approves the plan.
+- **For a later session:** [pull request 8](https://github.com/gregmyers134/music_from_voice/pull/8) is open. Watch it (`CLAUDE.md`, "Watching pull requests"); do not merge it unless the owner asks.
 - **Next:** after approval, Milestone 1 begins with T1.1 (the table of criteria) and T1.2 (the test corpus), then T1.3 (key and scale), none of which waits on the owner. Propose a mode for each when it starts.
-- **Waiting on the owner:** review of the milestones pull request; the test recordings, which now block T1.5, T1.6, T2.1 and T5.1; whether a Windows machine exists (T1.18); the rest under "Waiting On".
+- **Waiting on the owner:** review of [pull request 8](https://github.com/gregmyers134/music_from_voice/pull/8); the test recordings, which now block T1.5, T1.6, T2.1 and T5.1; whether a Windows machine exists (T1.18); the rest under "Waiting On".
 
 ### 2026-12-05, walking skeleton
 
